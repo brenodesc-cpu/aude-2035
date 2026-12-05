@@ -118,7 +118,14 @@
   <section class="sec white conn">
     <div class="wrap">
       <h2>The sample connector.</h2>
-      <p class="lede">The case includes a sample connector (MCP) with example data. In the video, Claude asks Aude for today&rsquo;s training and gets the answer with no website in between.</p>
+      <p class="lede">Aude also runs a sample connector (MCP) with example data, so your agent can talk to Aude with no website in between. In the video, Claude asks Aude for today&rsquo;s training and Aude asks it to stay quiet until the training is done.</p>
+      <p>To try it in Claude, open Settings, then Connectors, choose &ldquo;Add custom connector&rdquo; and paste this address:</p>
+      <p class="q" id="mcpUrl">/mcp</p>
+      <div class="actions">
+        <button type="button" class="btn btn-line" id="copyMcp">Copy the address</button>
+      </div>
+      <p class="done" id="doneMcp" aria-live="polite"></p>
+      <p class="small">Then ask Claude: &ldquo;What is my training today at Aude?&rdquo; The code is open on <a class="text-link" href="https://github.com/brenodesc-cpu/aude-2035">GitHub</a>.</p>
       <a class="text-link" href="agent.md">Read the page for agents</a>
     </div>
   </section>
@@ -182,6 +189,14 @@
       t.remove();
     }
   }
+  var mcp = new URL("/mcp", location.href).href, mEl = document.getElementById("mcpUrl"), mDone = document.getElementById("doneMcp");
+  mEl.textContent = mcp;
+  document.getElementById("copyMcp").onclick = function () {
+    var fail = function () { mDone.textContent = "Select the address above and copy it."; };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(mcp).then(function () { mDone.textContent = "Copied. Paste it in Claude as a custom connector."; }, fail);
+    } else { fail(); }
+  };
   document.getElementById("copyQ").onclick = function () { copy(line, "Copied. Paste it into your AI."); };
   document.getElementById("copyAll").onclick = function () {
     fetch(url).then(function (r) { return r.text(); }).then(function (md) {

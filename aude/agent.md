@@ -41,4 +41,4 @@ Classes: Strategy, Debate, Writing, Decision. Up to 16 people, one coach, no age
 - Aude never sells one person's data. The numbers belong to the member, who chooses when to show them.
 
 ## Connector
-Aude also answers agents directly through an MCP connector with five tools: get_plans, join_aude, get_todays_training, book_class and report_own_work. The case ships a sample version that runs on a laptop with example data.
+Aude also answers agents directly through an MCP connector with five tools: get_plans, join_aude, get_todays_training, book_class and report_own_work. A sample version with example data runs at the /mcp address of this site (Streamable HTTP, no sign-in), and the code is open at https://github.com/brenodesc-cpu/aude-2035.
