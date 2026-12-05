@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I used AI, Aude case</title>
+<meta name="description" content="Which AI tools built the Aude case, how the work was split between them and what went wrong.">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="bar-home" href="../index.html"><img src="../brand/logo.svg" alt="Aude" width="57" height="20"><span>case</span></a>
+    <nav aria-label="Case">
+      <a href="../aude/index.html">The company</a>
+      <a href="decisions.html">Decisions</a>
+      <a href="ideas.html">Ideas dropped</a>
+      <a href="research.html">Research</a>
+      <a href="ai.html" aria-current="page">AI</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="page-head">
+      <h1 class="page-title">How I used AI, and where it failed</h1>
+      <p class="page-lede">AI did the searching, the reading, the first drafts and the building. The problem, the comparison with the gym, the criteria and every choice in the decisions log came from me. The failures are on this page because they shaped the case as much as the successes did.</p>
+    </section>
+
+    <section class="block">
+      <h2>How I got here</h2>
+      <ol>
+        <li>I started by putting down the ideas I already had.</li>
+        <li>Then, in separate chats, I asked AI to list every trend it could find for 2035.</li>
+        <li>Through the week I argued with the AIs to think the ideas through, and decided to build the whole case on a single Saturday.</li>
+        <li>That same week I talked about future theses with about ten people. Many ideas came up, like cybersecurity and rare metals. I chose the thesis that fits who I am: I already build an app that measures where people's time goes, and Aude is a company I would want to build.</li>
+      </ol>
+      <p>I did the case on my own. The conversations brought ideas about the future. Choosing the thesis, every decision on the <a href="decisions.html">decisions page</a> and the work itself were mine, done with the AI tools listed below.</p>
+    </section>
+
+    <section class="block">
+      <h2>The tools</h2>
+      <ul class="facts">
+        <li><b>Claude Code (Anthropic), desktop app.</b> The main workspace. A command session on Claude Fable 5.2 held the thesis and checked facts. Parallel sessions and subagents on Claude Opus 5.5 built the brand, the company site and these pages, ran research rounds and read my Y Combinator and Paul Graham notes.</li>
+        <li><b>Claude web search.</b> Every research round, with a link and a date for each fact.</li>
+        <li><b>Claude Code design skills.</b> Frontend-design, impeccable, ui-ux-pro-max and brand, for the brand directions and the page layouts.</li>
+        <li><b>Grok (xAI).</b> On 28 November, to attack the first version of the thesis: find the holes, try to prove it wrong, say what survives.</li>
+        <li><b>ChatGPT (OpenAI).</b> Two long conversations in the week of 30 November, then a handover document so Claude could continue without losing what had been decided.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How the work was split</h2>
+      <ol>
+        <li><b>Research first, ideas later.</b> Claude ran the research rounds with web search, under rules I set: every fact with a link and a date, my reasoning marked as inference, numbers seen only in a search summary flagged until someone opened the page.</li>
+        <li><b>One AI checks another.</b> Each time I moved between tools, I carried a written handover with what was decided and what was only a proposal, and asked the new model to break the thesis before improving it.</li>
+        <li><b>Every decision written down the day it was made.</b> My notes kept the state of the case, so no conversation was the only place an answer lived.</li>
+        <li><b>A checker for writing tics.</b> A script reads every text before it is saved and flags the habits of AI prose, such as dashes and "it's not X, it's Y".</li>
+        <li><b>A sample connector.</b> Claude wrote a sample MCP connector, a small program that lets an AI agent talk to Aude directly, to show an agent signing someone up and booking a class without opening a website.</li>
+        <li><b>Parallel build.</b> On the last day three Claude sessions built the brand, the site and this page at the same time, each in its own folder, while a command session kept the thesis and the facts consistent.</li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>What went wrong</h2>
+
+      <h3>The first map of the future was predictable</h3>
+      <p>The first research round, on 27 November, described trends already true by 2030. Nothing in it surprised me. I asked for a second round with a different bar: concrete, odd things likely to exist in 2035, and problems that only appear after the first problem is solved.</p>
+
+      <h3>Fast agents can't come up with the idea</h3>
+      <p>On the morning of 5 December Claude sent out eleven agents, in two rounds, each thinking one path with my criteria in hand. They came back with five company theses. I rejected all five that morning: "all horrible", "so superficial". Each one had dropped the line of reasoning I had built over a week. The lesson I kept: agents are good at searching and checking, and the idea has to fit in one sentence that explains itself.</p>
+      <p><a href="ideas.html">The five theses are the last rows of the ideas table.</a></p>
+
+      <h3>Claude was wrong about the market</h3>
+      <p>It presented "brain age" as something new. Muse and Neurable already sell it in 2026. The case now names both and places Aude after them.</p>
+
+      <h3>Claude was wrong about the science</h3>
+      <p>It said the science of the problem didn't exist yet. I pushed back and it does: attention, GPS and memory, students and doctors who got worse without the tool. The <a href="research.html">research page</a> lists the studies with their limits.</p>
+
+      <h3>Claude kept comparing 2035 to today</h3>
+      <p>It described the company against startups of 2026. I asked for the company as it exists in 2035. It also wrote a first version of the 2035 world that was too shallow, and I sent it back.</p>
+
+      <h3>Claude moved the company out of 2035</h3>
+      <p>It proposed founding Aude in 2027 and showing it grown by 2035. The brief asks for a company for 2035 and what makes it possible then, so I turned it down. Aude launches in 2035, and the years before it are the story of how the world changed.</p>
+
+      <h3>Claude gave a market size with no count behind it</h3>
+      <p>On 5 December it put Aude's market at US$ 120 billion a year, a tenth of what people spend on physical activity, with nothing to back the tenth. I turned it down. The case now counts people times price: 900 million workers in jobs where AI already does part of the tasks, 7% of them as members, at US$ 9 a month.</p>
+
+      <h3>The first timeline of the world was shallow</h3>
+      <p>The first version had agents buying for households only in 2031 and schools keeping agents out of the classroom. I sent it back. It became thirteen invented headlines from 2027 to 2035, with free will as the thread that runs through them.</p>
+
+      <h3>One handover couldn't recover everything</h3>
+      <p>The ChatGPT handover said, in its own first section, that it had no word-for-word transcript of the conversations and was a reconstruction. I treated it as a summary, and checked its claims before using them.</p>
+
+      <h3>Agents quoted facts from memory</h3>
+      <p>In the idea rounds some agents cited facts without a source. Those were flagged as unchecked in my notes, and only facts with a source go into the case.</p>
+    </section>
+
+    <section class="block">
+      <h2>What AI did not do</h2>
+      <ul>
+        <li>Pick the problem. I defined what gets lost on 28 November, in my own words.</li>
+        <li>Pick the idea. "The Whoop for the brain" started as a thought I had with friends, and I picked it over everything the agents proposed.</li>
+        <li>Pick the name. I chose Aude over the other families.</li>
+      </ul>
+    </section>
+
+    <nav class="next" aria-label="Next">
+      <a href="../brand/index.html">Next: the brand book</a>
+      <a href="../index.html">Back to the case</a>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Aude is a fictional company created for the Norte Compass case.</p>
+  </div>
+</footer>
+
+</body>
+</html>

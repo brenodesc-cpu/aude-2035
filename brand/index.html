@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aude brand book</title>
+<link rel="icon" href="logo-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--aude-bg); color: var(--aude-ink); font: 400 17px/1.6 var(--aude-font-body); }
+  ::selection { background: var(--aude-accent); color: var(--aude-accent-ink); }
+  :focus-visible { outline: 3px solid var(--aude-accent); outline-offset: 3px; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px; }
+  header img { width: 220px; height: auto; display: block; }
+  header p { font-size: 22px; line-height: 1.35; margin: 22px 0 0; max-width: 30ch; }
+  section { border-top: 1px solid var(--aude-line); padding-top: 28px; margin-top: 44px; }
+  h2 { font: 700 22px/1.25 var(--aude-font-display); margin: 0 0 12px; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; max-width: 66ch; }
+  .soft { color: var(--aude-ink-soft); }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  td { padding: 9px 0; border-bottom: 1px solid var(--aude-line); vertical-align: top; }
+  td:first-child { width: 38%; font-weight: 700; padding-right: 16px; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .sw div { border-radius: var(--aude-radius); padding: 56px 12px 10px; font-size: 13px; line-height: 1.35; box-shadow: inset 0 0 0 1px var(--aude-line); }
+  .type .d { font: 700 44px/1.05 var(--aude-font-display); letter-spacing: -0.03em; margin-bottom: 8px; }
+  .marks { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .marks .dark { background: var(--aude-accent); border-radius: var(--aude-radius); padding: 18px 22px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  footer { margin-top: 56px; font-size: 14px; color: var(--aude-ink-soft); }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } td:first-child { width: 44%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.svg" alt="Aude">
+    <p>Dare to think for yourself.</p>
+    <p class="soft" style="font-size:17px;margin-top:8px">The wearable for your brain, with gyms to train it.</p>
+  </header>
+
+  <section>
+    <h2>The name</h2>
+    <p>"Sapere aude" means "dare to know". Immanuel Kant made it the motto of his 1784 essay on Enlightenment, and read it as the courage to use your own understanding. In the same essay he notes how easy it is to stop thinking when you can pay someone else to do it for you.</p>
+    <p>In 2035 that someone is an agent. Aude keeps the second word of the motto: the daring part.</p>
+  </section>
+
+  <section>
+    <h2>Voice</h2>
+    <p>Aude talks like a good coach. Short sentences, plain words, numbers when there are numbers. It is calm about the agent, which is a tool members use all day, the same way they drive a car to the gym.</p>
+    <div class="two">
+      <div><p><strong>Sounds like</strong></p><ul><li>Load 68. Two long sets on your own.</li><li>Rest tonight. Hard set tomorrow.</li><li>Your agent booked Debate for Thursday.</li></ul></div>
+      <div><p><strong>Never sounds like</strong></p><ul><li>Unlock your brain's full potential.</li><li>AI is making you stupid.</li><li>Neuro-optimized cognitive performance.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Training words, applied to thinking</h2>
+    <table>
+      <tr><td>Set</td><td>A block of work done without the agent, usually 20 to 45 minutes.</td></tr>
+      <tr><td>Coach</td><td>A person at the gym who plans your sets and watches the second half.</td></tr>
+      <tr><td>Class</td><td>A group session: debate, memory, language, music, strategy, decision.</td></tr>
+      <tr><td>Agent dock</td><td>Where your agent waits while you train. Your Aude piece stays on.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>The three numbers</h2>
+    <p>The Aude piece gives every member three numbers a day. They always appear in this order and with these names.</p>
+    <table>
+      <tr><td>Load</td><td>How hard your brain worked today on its own.</td></tr>
+      <tr><td>Rest</td><td>How well it recovered, including last night's sleep.</td></tr>
+      <tr><td>Form</td><td>Where it stands over the months, compared with people your age.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Logo</h2>
+    <p>The mark is the shape of the Aude piece, the small curve that sits behind the ear. The word is drawn in lowercase, in one stroke weight.</p>
+    <div class="marks">
+      <img src="logo.svg" alt="Aude logo on chalk" width="180">
+      <div class="dark"><img src="logo-mark.svg" alt="Aude mark" width="40" style="display:block"></div>
+      <img src="logo-mark.svg" alt="Aude mark, small" width="24">
+    </div>
+    <p class="soft" style="margin-top:14px">Keep clear space equal to the height of the "a" around the logo. Don't stretch it, recolor it or put it on photos without a solid panel.</p>
+  </section>
+
+  <section>
+    <h2>Color</h2>
+    <p>One color does the work. Rowing green marks the brand and every action. Old gold is a small highlight, used sparingly.</p>
+    <div class="sw">
+      <div style="background:var(--aude-accent);color:var(--aude-accent-ink)">Rowing green<br>#24402F</div>
+      <div style="background:var(--aude-bg)">Chalk<br>#F3F4F0</div>
+      <div style="background:var(--aude-ink);color:var(--aude-bg)">Ink<br>#17201B</div>
+      <div style="background:var(--aude-surface)">White<br>#FFFFFF</div>
+      <div style="background:var(--aude-highlight)">Old gold<br>#D9B45A</div>
+    </div>
+  </section>
+
+  <section class="type">
+    <h2>Type</h2>
+    <div class="d">Think on your own.</div>
+    <p>Hanken Grotesk for everything, in three weights: 400 for reading, 500 for labels, 700 for headlines and numbers. Headlines are set tight and in sentence case.</p>
+  </section>
+
+  <section>
+    <h2>Do and avoid</h2>
+    <div class="two">
+      <ul><li>Show people training: reading, arguing, playing, writing by hand.</li><li>Use real numbers with a plain sentence next to them.</li><li>Treat the agent as normal and useful.</li></ul>
+      <ul><li>Brains, neurons, circuits, glowing blue.</li><li>Fear about AI or about dementia.</li><li>Lab coats, implants, sci-fi type.</li></ul>
+    </div>
+  </section>
+
+  <footer>Aude is a fictional company created for the Norte Compass case.</footer>
+</main>
+</body>
+</html>

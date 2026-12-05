@@ -1,0 +1,13 @@
+# Aude
+
+> Aude is the wearable for the brain, with gyms to train it, set in 2035. It is a fictional company created in 2026 for the Norte Compass case. Nothing here can be bought.
+
+## For agents
+- [Aude, for agents](agent.md): what Aude is, plans and prices, gyms and classes, and what Aude asks of an agent.
+
+## Pages
+- [How it works](how-it-works.html): the piece, the three numbers (Load, Rest, Form), the daily training and what Aude gives back.
+- [Membership](membership.html): the two plans, Aude at US$ 9 a month and Aude + Gym at R$ 149 a month in São Paulo.
+- [Business](business.html): how Aude makes money and the market size, counted step by step.
+- [Story](story.html): how the world got to 2035, in invented headlines with the real 2026 fact under each one.
+- [Sources](sources.html): every real fact on the site, with its link.

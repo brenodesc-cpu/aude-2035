@@ -1,0 +1,18 @@
+/* Aude brand tokens. Final values, chosen by Breno on 05/12/2026 (sample 3: rowing green).
+   Keep the variable NAMES: the site and the hub import this file. */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --aude-bg: #f3f4f0;          /* chalk: page background */
+  --aude-surface: #ffffff;     /* cards and panels */
+  --aude-ink: #17201b;         /* text */
+  --aude-ink-soft: #5e665f;    /* secondary text */
+  --aude-accent: #24402f;      /* rowing green: the brand color */
+  --aude-accent-ink: #f3f4f0;  /* text on the green */
+  --aude-line: #dde0d8;        /* rules and borders */
+  --aude-highlight: #d9b45a;   /* old gold: small highlights only, never text on white */
+  --aude-font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --aude-font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --aude-font-mono: ui-monospace, Menlo, monospace;
+  --aude-radius: 10px;
+}

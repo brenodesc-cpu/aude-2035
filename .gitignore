@@ -1,0 +1,7 @@
+.DS_Store
+briefs/
+content/
+.vercel/
+brand/amostras.html
+brand/direcoes.html
+__pycache__/

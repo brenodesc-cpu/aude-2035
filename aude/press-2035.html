@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterlight, March 5, 2035: a wearable that measures how much you think alone</title>
+<meta name="description" content="An invented news story dated March 5, 2035, Aude's launch day, in an invented magazine.">
+<link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  /* Quarterlight, the invented magazine: its own type, the Aude colors */
+  .mag { --serif: "Newsreader", Georgia, serif; --col: 660px; }
+  .notice {
+    background: var(--aude-accent); color: var(--aude-accent-ink);
+    text-align: center; font-size: 15px; padding: 12px var(--pad);
+  }
+  .notice b { font-weight: 500; }
+
+  .masthead { padding: clamp(40px, 6vw, 72px) 0 0; text-align: center; }
+  .masthead .name {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(56px, 11vw, 148px);
+    letter-spacing: -0.04em; line-height: .9; margin: 0;
+  }
+  .masthead .name span { color: var(--aude-highlight); }
+  .masthead .bar {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-top: clamp(18px, 2.4vw, 28px); padding: 10px 0;
+    border-top: 3px solid var(--aude-ink); border-bottom: 1px solid var(--aude-ink);
+    font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+  }
+
+  .story { padding: clamp(48px, 7vw, 88px) 0 clamp(72px, 9vw, 120px); }
+  .story header { max-width: 900px; margin: 0 auto; text-align: center; }
+  .story h1 {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 5.6vw, 70px);
+    letter-spacing: -0.025em; line-height: 1.04; text-wrap: balance;
+  }
+  .story .dek { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; color: var(--aude-ink-soft); margin: 22px auto 0; max-width: 40ch; text-wrap: balance; }
+  .story .byline { margin-top: 26px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--aude-ink-soft); }
+
+  .art { margin: clamp(40px, 6vw, 72px) auto; max-width: 1000px; }
+  .art .frame { background: var(--aude-surface); border-radius: 4px; overflow: hidden; }
+  .art svg { display: block; width: 100%; height: auto; }
+  .art figcaption { font-size: 14px; color: var(--aude-ink-soft); margin-top: 10px; }
+
+  .text { max-width: var(--col); margin: 0 auto; font-family: var(--serif); font-size: clamp(19px, 1.8vw, 21px); line-height: 1.62; }
+  .text p + p { margin-top: 1.05em; }
+  .text > p:first-child::first-letter {
+    float: left; font-weight: 600; font-size: 4.1em; line-height: .82; margin: .06em .1em 0 0; color: var(--aude-accent);
+  }
+  .text h2 {
+    font-family: var(--aude-font-body); font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    margin: 2.4em 0 .8em; line-height: 1.3;
+  }
+  .pull {
+    margin: 1.6em 0; padding-left: 22px; border-left: 3px solid var(--aude-highlight);
+    font-size: clamp(25px, 2.8vw, 32px); line-height: 1.25; font-style: italic; letter-spacing: -0.01em;
+  }
+  .pull cite { display: block; margin-top: 12px; font: 400 14px/1.4 var(--aude-font-body); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--aude-ink-soft); }
+  .endnote { max-width: var(--col); margin: clamp(48px, 6vw, 72px) auto 0; padding-top: 22px; border-top: 1px solid var(--aude-line); font-size: 15px; color: var(--aude-ink-soft); }
+  .story .next { max-width: var(--col); margin-left: auto; margin-right: auto; }
+
+  /* illustration */
+  .il-ring { fill: none; stroke: color-mix(in srgb, var(--aude-ink-soft) 55%, transparent); stroke-width: 1.6; stroke-dasharray: 2 9; stroke-linecap: round; }
+  .il-room { fill: color-mix(in srgb, var(--aude-accent) 7%, var(--aude-bg)); }
+  .il-bubble { fill: var(--aude-accent); }
+  .il-dot { fill: var(--aude-accent-ink); }
+  .il-bud { fill: var(--aude-surface); stroke: var(--aude-ink-soft); stroke-width: 1.6; }
+  .il-gold { fill: var(--aude-highlight); }
+  .il-shadow { fill: color-mix(in srgb, var(--aude-ink) 16%, transparent); }
+  .drift { animation: drift 7s ease-in-out infinite; }
+  .drift.b { animation-duration: 9s; animation-delay: -3s; }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(10px, -8px); } }
+
+  @media (max-width: 600px) {
+    .masthead .bar { justify-content: center; font-size: 12px; }
+    .notice { font-size: 14px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- shared drawing of the Aude piece, same as the homepage -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="pieceBody" gradientUnits="userSpaceOnUse" cx="40" cy="150" r="119.75">
+      <stop offset=".67" style="stop-color: color-mix(in srgb, var(--aude-accent) 70%, var(--aude-ink))"/>
+      <stop offset=".695" style="stop-color: var(--aude-accent)"/>
+      <stop offset=".78" style="stop-color: color-mix(in srgb, var(--aude-accent) 90%, var(--aude-bg))"/>
+      <stop offset=".95" style="stop-color: var(--aude-accent)"/>
+      <stop offset="1" style="stop-color: color-mix(in srgb, var(--aude-accent) 78%, var(--aude-ink))"/>
+    </radialGradient>
+    <linearGradient id="pieceLight" gradientUnits="userSpaceOnUse" x1="70" y1="46" x2="150" y2="254">
+      <stop offset="0" style="stop-color: var(--aude-bg); stop-opacity: .16"/>
+      <stop offset=".5" style="stop-color: var(--aude-bg); stop-opacity: 0"/>
+      <stop offset="1" style="stop-color: var(--aude-ink); stop-opacity: .22"/>
+    </linearGradient>
+    <filter id="soften" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <symbol id="piece" viewBox="60 30 120 240">
+      <path d="M93.9 65.8 A100 100 0 0 1 93.9 234.2" fill="none" stroke="url(#pieceBody)" stroke-width="39.5" stroke-linecap="round"/>
+      <path d="M93.9 65.8 A100 100 0 0 1 93.9 234.2" fill="none" stroke="url(#pieceLight)" stroke-width="39.5" stroke-linecap="round"/>
+      <path d="M102.1 52.2 A116 116 0 0 1 102.1 247.8" pathLength="100" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="70 100" stroke-dashoffset="-15"/>
+      <path d="M112.5 75 A104 104 0 0 1 135.6 115" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" filter="url(#soften)"/>
+      <circle cx="139.2" cy="150" r="2.6" style="fill: var(--aude-highlight)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Aude, home">
+      <svg viewBox="0 0 182 64" role="img" aria-hidden="true">
+        <path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" style="stroke: var(--aude-ink)" stroke-width="7.5" transform="translate(10 0)">
+          <circle cx="47" cy="37" r="11.25"/>
+          <path d="M58.25 22 V52"/>
+          <path d="M70.75 22 V37 A11.25 11.25 0 0 0 93.25 37 M93.25 22 V52"/>
+          <circle cx="117" cy="37" r="11.25"/>
+          <path d="M128.25 6 V52"/>
+          <path d="M140.75 37 H163.25 A11.25 11.25 0 1 0 160.6 44.2"/>
+        </g>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="business.html">Business</a></li>
+        <li><a href="app.html">App</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-solid" href="membership.html">Join</a>
+  </div>
+</header>
+
+<p class="notice"><b>Invented news from 2035.</b> Quarterlight is a made-up magazine, and everyone quoted is fictional.</p>
+
+<main class="mag">
+  <div class="wrap">
+
+    <div class="masthead">
+      <p class="name">Quarterlight<span>.</span></p>
+      <div class="bar"><span>Work, people and machines</span><span>Monday, March 5, 2035</span></div>
+    </div>
+
+    <article class="story">
+      <header>
+        <h1>A new wearable measures how much you think without your agent. 18,000 people signed up before it shipped.</h1>
+        <p class="dek">Aude&rsquo;s piece sits behind the ear and gives one score each morning. For members who want to raise it, three gyms open today in São Paulo.</p>
+        <p class="byline">By Helena Marsh, São Paulo</p>
+      </header>
+
+      <figure class="art" data-reveal>
+        <div class="frame">
+          <svg viewBox="0 0 1000 480" role="img" aria-label="Illustration: the Aude piece inside a quiet circle, with an agent's message bubble and a pair of earbuds left outside it">
+            <circle class="il-room" cx="430" cy="240" r="190"/>
+            <circle class="il-ring" cx="430" cy="240" r="190"/>
+            <ellipse class="il-shadow" cx="436" cy="372" rx="46" ry="6"/>
+            <use href="#piece" x="376" y="96" width="120" height="240"/>
+            <g class="drift">
+              <path class="il-bubble" d="M716 92 H828 A36 36 0 0 1 828 164 H748 L724 182 L728 162 A36 36 0 0 1 716 92 Z"/>
+              <circle class="il-dot" cx="748" cy="128" r="6"/><circle class="il-dot" cx="772" cy="128" r="6"/><circle class="il-dot" cx="796" cy="128" r="6"/>
+            </g>
+            <g class="drift b">
+              <path class="il-bud" d="M736 310 A22 22 0 1 1 758 350 L756 384 A8 8 0 0 1 740 384 L742 346 A22 22 0 0 1 736 310 Z"/>
+              <path class="il-bud" d="M812 318 A22 22 0 1 0 790 358 L792 392 A8 8 0 0 0 808 392 L806 354 A22 22 0 0 0 812 318 Z"/>
+            </g>
+            <circle class="il-gold" cx="620" cy="240" r="5"/>
+          </svg>
+        </div>
+        <figcaption>Illustration for Quarterlight.</figcaption>
+      </figure>
+
+      <div class="text">
+        <p>Aude launches today with a small green piece worn behind the ear. It reads how hard the brain works during the day and how it rests at night, and every morning it gives a score from 0 to 100 for the heavy thinking a person did alone, without an agent. The company calls that score Load.</p>
+        <p>Aude was founded in January by Breno Cavalcanti, 30. It says 48,000 people joined the waiting list and 18,000 signed up as founding members before launch, most of them through their agents. The basic plan, called simply Aude, costs US$&nbsp;9 a month, or R$&nbsp;49 in Brazil, with the piece included and mailed worldwide. Twelve thousand of the founders chose only that.</p>
+
+        <blockquote class="pull">&ldquo;People think they are sharp because their agent is sharp. The score shows them how much of the day was theirs.&rdquo;<cite>Teresa Vidal, head coach</cite></blockquote>
+
+        <p>Lucas Ferreira, 29, a lawyer in São Paulo, joined the week the waiting list opened. &ldquo;My agent writes my drafts, reads the case law and plans my week. I approve things all day,&rdquo; he says. &ldquo;I wanted to know how much of my own head I still use.&rdquo; His agent signed him up and booked his first class.</p>
+
+        <h2>The gyms</h2>
+        <p>The other 6,000 founders pay R$&nbsp;149 for Aude + Gym, which adds three gyms opening today in Pinheiros, Paulista and Tatuapé. Classes take up to 16 people, and agents stay at the door. Every class is measured before and after, and the company says what works goes into the daily training of members at home.</p>
+        <p>Vidal ran the trial classes in January and February. She describes the gyms as the place where Aude has to prove the training moves the score.</p>
+
+        <h2>The doubts</h2>
+        <p>Dr. Ana Ribeiro, a neurologist in São Paulo, says a piece behind the ear reads the brain less precisely than a full cap of sensors, and that one day says little. &ldquo;I&rsquo;d like to see five years of curves before I tell a patient what the number means,&rdquo; she says. Aude plans to publish its first study, with measures taken before and after classes, in 2036.</p>
+        <p>The company&rsquo;s plan for next year is 150,000 members and six gyms, in São Paulo and Rio, with the first employers paying for their teams.</p>
+      </div>
+
+      <p class="endnote">Quarterlight is an invented magazine and every person quoted here is invented. This story is part of Aude, a fictional company created for the Norte Compass case.</p>
+      <div class="next"><a href="story.html">&larr; How the world got here</a><a href="sources.html">What is real &rarr;</a></div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Dare to think for yourself.</p>
+    <ul>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="beyond.html">Beyond</a></li>
+      <li><a href="business.html">Business</a></li>
+      <li><a href="story.html">Story</a></li>
+      <li><a href="press-2035.html" aria-current="page">Press 2035</a></li>
+      <li><a href="app.html">App</a></li>
+      <li><a href="agents.html">For agents</a></li>
+      <li><a href="sources.html">Sources</a></li>
+      <li><a href="../index.html">Back to the case</a></li>
+    </ul>
+    <div class="base">
+      <p>Aude is a fictional company created for the Norte Compass case.</p>
+      <svg viewBox="0 0 182 64" role="img" aria-label="Aude">
+        <path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" style="stroke: var(--aude-ink)" stroke-width="7.5" transform="translate(10 0)">
+          <circle cx="47" cy="37" r="11.25"/>
+          <path d="M58.25 22 V52"/>
+          <path d="M70.75 22 V37 A11.25 11.25 0 0 0 93.25 37 M93.25 22 V52"/>
+          <circle cx="117" cy="37" r="11.25"/>
+          <path d="M128.25 6 V52"/>
+          <path d="M140.75 37 H163.25 A11.25 11.25 0 1 0 160.6 44.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</footer>
+
+<script src="base.js"></script>
+</body>
+</html>

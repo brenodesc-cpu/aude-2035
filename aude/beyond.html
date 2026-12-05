@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aude, beyond the member</title>
+<meta name="description" content="Companies, health insurers, schools and governments. Who pays after the member, and from when. All of it is a plan.">
+<link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  .c-acc { fill: var(--aude-accent); }
+  .c-soft { fill: var(--soft-fill); }
+
+  /* the road of payers */
+  .road { list-style: none; padding: 0; margin: clamp(48px, 7vw, 80px) auto 0; max-width: 900px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+  .road::before, .road::after { content: ""; position: absolute; top: 11px; height: 0; }
+  .road::before { left: 10%; width: 20%; border-top: 2px solid var(--aude-accent); }
+  .road::after { left: 30%; right: 10%; border-top: 2px dashed color-mix(in srgb, var(--aude-accent) 50%, transparent); }
+  .road li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 4px; }
+  .road .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--aude-bg); border: 2px solid var(--aude-accent); }
+  .road li:first-child .dot { background: var(--aude-accent); }
+  .road b { font-weight: 500; font-size: clamp(18px, 2vw, 24px); letter-spacing: -0.02em; margin-top: 14px; }
+  .road span { font-size: 16px; line-height: 1.3; text-wrap: balance; }
+  .road em { font-style: normal; font-size: 14px; color: var(--aude-ink-soft); margin-top: 4px; }
+  html.js .road li { opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .8s var(--ease); }
+  html.js .road.in li { opacity: 1; transform: none; }
+  html.js .road li:nth-child(2) { transition-delay: .12s; }
+  html.js .road li:nth-child(3) { transition-delay: .24s; }
+  html.js .road li:nth-child(4) { transition-delay: .36s; }
+  html.js .road li:nth-child(5) { transition-delay: .48s; }
+  @media (max-width: 600px) {
+    .road { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 280px; }
+    .road::before, .road::after { top: auto; left: 11px; width: 0; height: auto; border-top: 0; }
+    .road::before { top: 12px; height: 20%; border-left: 2px solid var(--aude-accent); }
+    .road::after { top: 20%; bottom: 40px; right: auto; border-left: 2px dashed color-mix(in srgb, var(--aude-accent) 50%, transparent); }
+    .road li { display: grid; grid-template-columns: 24px auto minmax(0, 1fr); align-items: baseline; gap: 0 14px; text-align: left; padding: 0; }
+    .road .dot { align-self: center; }
+    .road b { margin-top: 0; }
+    .road em { grid-column: 3; margin-top: 0; }
+  }
+
+  /* one path per section */
+  .path .split { align-items: center; }
+  @media (min-width: 821px) { .path.flip .split > figure { order: -1; } }
+  .path dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 20px; margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--aude-line); max-width: 40ch; }
+  .path dt { font-size: 15px; color: var(--aude-ink-soft); padding-top: 2px; }
+  .path dd { margin: 0; font-weight: 500; }
+  .fig { text-align: center; }
+  .fig svg { display: block; width: min(280px, 100%); height: auto; margin: 0 auto; overflow: visible; }
+  .fig .big-num { margin-top: 28px; }
+  .fig svg.wide { width: min(380px, 100%); }
+  .fig p { color: var(--aude-ink-soft); max-width: 30ch; margin: 12px auto 0; text-wrap: balance; }
+  .fig .srcs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 12px; }
+  .also { font-size: 15px; color: var(--aude-ink-soft); margin-top: 22px; max-width: 40ch; }
+  .also a { text-underline-offset: 4px; }
+
+  /* gauge */
+  .g-face { fill: var(--aude-surface); stroke: var(--aude-ink); stroke-width: 2.2; }
+  .sec.white .g-face { fill: var(--aude-bg); }
+  .g-tick { fill: none; stroke: var(--aude-ink-soft); stroke-width: 2; stroke-linecap: round; }
+  .g-needle { stroke: var(--aude-accent); stroke-width: 4; stroke-linecap: round; transform-origin: 130px 110px; transform: rotate(20deg); }
+  .g-hub { fill: var(--aude-ink); }
+  .g-tube { fill: none; stroke: var(--aude-ink-soft); stroke-width: 2.2; stroke-linecap: round; }
+  .g-bulb { fill: var(--aude-accent); }
+  html.js .g-needle { transform: rotate(-135deg); transition: transform 1.8s var(--ease) .3s; }
+  html.js .fig.in .g-needle { transform: rotate(20deg); }
+
+  /* answer sheets */
+  .s-back { fill: var(--aude-bg); stroke: var(--aude-ink-soft); stroke-width: 1.4; }
+  .s-front { fill: var(--aude-surface); stroke: var(--aude-ink); stroke-width: 2.2; }
+  .s-line { stroke: var(--aude-line); stroke-width: 3; stroke-linecap: round; }
+  .s-bub { fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.4; }
+  .s-fill { fill: var(--aude-accent); }
+  html.js .s-fill { opacity: 0; transition: opacity .4s; }
+  html.js .fig.in .s-fill { opacity: 1; }
+
+  /* dot fields */
+  html.js .field { opacity: 0; transition: opacity 1.2s .2s; }
+  html.js .fig.in .field { opacity: 1; }
+
+  /* the rule */
+  .rule-sec .chat { margin-top: clamp(40px, 5vw, 56px); }
+  .rule-sec .lede { margin: 40px auto 0; }
+
+  /* the web of payers */
+  .web { max-width: 640px; margin: clamp(40px, 6vw, 72px) auto 0; }
+  .web svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .w-spoke { stroke: color-mix(in srgb, var(--aude-accent) 45%, transparent); stroke-width: 2; stroke-dasharray: 4 6; }
+  .w-core { fill: var(--aude-surface); stroke: var(--aude-accent); stroke-width: 2; }
+  .w-node { fill: var(--aude-bg); stroke: var(--aude-accent); stroke-width: 2.5; }
+  .w-node.on { fill: var(--aude-accent); }
+  .w-lbl { font: 500 26px var(--aude-font-body); fill: var(--aude-ink); letter-spacing: -0.01em; }
+  .w-core-lbl { font: 500 15px var(--aude-font-body); fill: var(--aude-ink-soft); }
+  html.js .web .w-spoke { stroke-dashoffset: 200; transition: stroke-dashoffset 1.6s var(--ease); }
+  html.js .web.in .w-spoke { stroke-dashoffset: 0; }
+  html.js .web .w-group { opacity: 0; transition: opacity .8s .5s; }
+  html.js .web.in .w-group { opacity: 1; }
+  .groups { margin-top: clamp(48px, 7vw, 88px); text-align: left; }
+  .group { background: var(--aude-surface); border-radius: 24px; padding: 28px 28px 20px; }
+  .group h3 { margin: 0 0 6px; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+  .group ul { list-style: none; padding: 0; margin: 0; }
+  .group li { padding: 14px 0; border-top: 1px solid var(--aude-line); display: grid; gap: 2px; }
+  .group li:first-child { border-top: 0; }
+  .group li b { font-weight: 500; }
+  .group li span { font-size: 15px; color: var(--aude-ink-soft); }
+  .group li em { font-style: normal; font-size: 13px; color: var(--aude-accent); font-weight: 500; }
+  .already { margin-top: clamp(40px, 5vw, 64px); text-align: left; }
+  .already h3 { margin: 0 0 4px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .already p { font-size: 15px; color: var(--aude-ink-soft); margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- shared drawing of the Aude piece -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="pieceBody" gradientUnits="userSpaceOnUse" cx="40" cy="150" r="119.75">
+      <stop offset=".67" style="stop-color: color-mix(in srgb, var(--aude-accent) 70%, var(--aude-ink))"/>
+      <stop offset=".695" style="stop-color: var(--aude-accent)"/>
+      <stop offset=".78" style="stop-color: color-mix(in srgb, var(--aude-accent) 90%, var(--aude-bg))"/>
+      <stop offset=".95" style="stop-color: var(--aude-accent)"/>
+      <stop offset="1" style="stop-color: color-mix(in srgb, var(--aude-accent) 78%, var(--aude-ink))"/>
+    </radialGradient>
+    <linearGradient id="pieceLight" gradientUnits="userSpaceOnUse" x1="70" y1="46" x2="150" y2="254">
+      <stop offset="0" style="stop-color: var(--aude-bg); stop-opacity: .16"/>
+      <stop offset=".5" style="stop-color: var(--aude-bg); stop-opacity: 0"/>
+      <stop offset="1" style="stop-color: var(--aude-ink); stop-opacity: .22"/>
+    </linearGradient>
+    <filter id="soften" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <symbol id="piece" viewBox="60 30 120 240">
+      <path d="M93.9 65.8 A100 100 0 0 1 93.9 234.2" fill="none" stroke="url(#pieceBody)" stroke-width="39.5" stroke-linecap="round"/>
+      <path d="M93.9 65.8 A100 100 0 0 1 93.9 234.2" fill="none" stroke="url(#pieceLight)" stroke-width="39.5" stroke-linecap="round"/>
+      <path d="M102.1 52.2 A116 116 0 0 1 102.1 247.8" pathLength="100" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="70 100" stroke-dashoffset="-15"/>
+      <path d="M112.5 75 A104 104 0 0 1 135.6 115" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" filter="url(#soften)"/>
+      <circle cx="139.2" cy="150" r="2.6" style="fill: var(--aude-highlight)"/>
+    </symbol>
+    <!-- dot fields for the waffle and the 366 public gyms -->
+    <pattern id="dotAcc20" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="7" style="fill: var(--aude-accent)"/></pattern>
+    <pattern id="dotSoft20" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="7" style="fill: var(--soft-fill)"/></pattern>
+    <pattern id="dotAcc10" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" style="fill: var(--aude-accent)"/></pattern>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Aude, home">
+      <svg viewBox="0 0 182 64" role="img" aria-hidden="true">
+        <path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" style="stroke: var(--aude-ink)" stroke-width="7.5" transform="translate(10 0)">
+          <circle cx="47" cy="37" r="11.25"/>
+          <path d="M58.25 22 V52"/>
+          <path d="M70.75 22 V37 A11.25 11.25 0 0 0 93.25 37 M93.25 22 V52"/>
+          <circle cx="117" cy="37" r="11.25"/>
+          <path d="M128.25 6 V52"/>
+          <path d="M140.75 37 H163.25 A11.25 11.25 0 1 0 160.6 44.2"/>
+        </g>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="business.html">Business</a></li>
+        <li><a href="app.html">App</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-solid" href="membership.html">Join</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- the road of payers -->
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Once the mind has a number, others will pay for it.</h1>
+      <p class="lede">Members come first. Everyone after them is a plan.</p>
+      <ol class="road" data-reveal aria-label="Who pays, by year">
+        <li><i class="dot"></i><b>2035</b><span>Members</span><em>launch</em></li>
+        <li><i class="dot"></i><b>2036</b><span>Companies</span><em>plan</em></li>
+        <li><i class="dot"></i><b>2037</b><span>Health insurers</span><em>plan, after the study</em></li>
+        <li><i class="dot"></i><b>2038</b><span>Schools</span><em>plan</em></li>
+        <li><i class="dot"></i><b>2040</b><span>Governments</span><em>plan</em></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- the web: the number at the center, six groups around -->
+  <section class="sec center">
+    <div class="wrap">
+      <h2>One number, six kinds of payer.</h2>
+      <p class="lede">The member always decides what to show. Aude never sells one person&rsquo;s data.</p>
+      <figure class="web" data-reveal><svg viewBox="40 0 560 470" role="img" aria-label="The Aude number at the center, with six groups that pay around it: members, companies, health, education, government and licensing"><line class="w-spoke" x1="320" y1="230" x2="320" y2="55"/><line class="w-spoke" x1="320" y1="230" x2="472" y2="142"/><line class="w-spoke" x1="320" y1="230" x2="472" y2="318"/><line class="w-spoke" x1="320" y1="230" x2="320" y2="405"/><line class="w-spoke" x1="320" y1="230" x2="168" y2="318"/><line class="w-spoke" x1="320" y1="230" x2="168" y2="142"/><circle class="w-core" cx="320" cy="230" r="92"/><use href="#piece" x="300" y="166" width="40" height="80" transform="rotate(6 320 206)"/><text class="w-core-lbl" x="320" y="276" text-anchor="middle">Load · Rest · Form</text><g class="w-group"><circle class="w-node on" cx="320" cy="55" r="11"/><text class="w-lbl" x="320" y="33" text-anchor="middle">Members</text><circle class="w-node" cx="472" cy="142" r="11"/><text class="w-lbl" x="492" y="152" text-anchor="start">Companies</text><circle class="w-node" cx="472" cy="318" r="11"/><text class="w-lbl" x="492" y="326" text-anchor="start">Health</text><circle class="w-node" cx="320" cy="405" r="11"/><text class="w-lbl" x="320" y="447" text-anchor="middle">Education</text><circle class="w-node" cx="168" cy="318" r="11"/><text class="w-lbl" x="148" y="326" text-anchor="end">Government</text><circle class="w-node" cx="168" cy="142" r="11"/><text class="w-lbl" x="148" y="152" text-anchor="end">Licensing</text></g></svg></figure>
+      <div class="grid3 groups"><div class="group"><h3>Members</h3><ul><li><b>The piece</b><span>The member, US$ 9 a month (R$ 49 in Brazil)</span><em>2035</em></li><li><b>The gym</b><span>The member, R$ 149 a month in São Paulo, piece included</span><em>2035</em></li><li><b>A personal coach</b><span>The member, one level above the gym</span></li><li><b>Family</b><span>Parents, one plan for their children&rsquo;s pieces</span></li></ul></div><div class="group"><h3>Companies</h3><ul><li><b>Team benefit</b><span>The company, per employee with the piece</span><em>2036, plan</em></li><li><b>An Aude room at work</b><span>The company, monthly, for a room Aude runs</span></li><li><b>High-risk roles</b><span>The company, per person on shift</span></li><li><b>Hiring</b><span>The company, per check the candidate authorizes</span></li><li><b>Team snapshot</b><span>The company, per report with no names</span></li></ul></div><div class="group"><h3>Health</h3><ul><li><b>Health plans</b><span>The insurer, per member who keeps the number up</span><em>2037, plan, after the study</em></li><li><b>Life and old-age care insurance</b><span>The insurer, a discount for keeping the number up</span></li><li><b>Doctors</b><span>The clinic, per report with years of the curve</span></li><li><b>Drug trials</b><span>The drug maker, per study</span></li></ul></div><div class="group"><h3>Education</h3><ul><li><b>Schools</b><span>The school, per student</span><em>2038, plan</em></li><li><b>Credential</b><span>Universities and selection processes, per check the student authorizes</span></li><li><b>Coach training</b><span>The coach, for the course and the certificate</span></li></ul></div><div class="group"><h3>Government</h3><ul><li><b>National program</b><span>The government, per citizen with the piece</span><em>2040, plan</em></li><li><b>Neighborhood gyms</b><span>The government, per gym where the market doesn&rsquo;t go</span></li><li><b>City snapshot</b><span>City halls and ministries, per report with no names</span></li><li><b>Armed forces</b><span>The defense ministry, by contract</span></li></ul></div><div class="group"><h3>Licensing</h3><ul><li><b>Aude classes in other gyms</b><span>The gym, a monthly license</span></li><li><b>The number in other devices</b><span>The headphone maker, per device that measures the Aude way</span></li><li><b>Paid check of the number</b><span>Whoever checks, per check the member authorizes</span></li></ul></div></div>
+      <div class="grid2 already">
+        <div><h3>Classes licensed to gyms</h3><p>Les Mills already licenses its workouts to gyms around the world. <a class="src" href="https://www.lesmills.com/clubs-and-facilities/research-insights/case-studies/les-mills-50-years-strong">Les Mills</a></p></div>
+        <div><h3>Drug trials</h3><p>Cogstate has measured cognition in more than 125 Alzheimer&rsquo;s trials for drug makers. <a class="src" href="https://www.cogstate.com/alzheimers-disease-and-dementia/">Cogstate</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 companies -->
+  <section class="sec white path flip">
+    <div class="wrap split">
+      <div>
+        <h2>Companies need people who can still check the agent.</h2>
+        <p class="lede">In 2035 the work left for people is saying what they want and checking what the agent did. Years of your own effort, on record, can&rsquo;t be written by an agent the night before.</p>
+        <dl>
+          <dt>Who pays</dt><dd>The company, per employee on the team benefit and per check at hiring</dd>
+          <dt>From</dt><dd>2036, plan</dd>
+        </dl>
+        <p class="also"><a href="https://en.wikipedia.org/wiki/Wellhub">Companies already pay for the body: Wellhub sells gym access as a benefit and passed 5 million subscribers.</a></p>
+      </div>
+      <figure class="fig" data-reveal>
+        <svg class="field" viewBox="0 0 200 200" role="img" aria-label="52 of 100 dots filled">
+          <rect x="0" y="0" width="200" height="100" fill="url(#dotAcc20)"/>
+          <rect x="0" y="100" width="40" height="20" fill="url(#dotAcc20)"/>
+          <rect x="40" y="100" width="160" height="20" fill="url(#dotSoft20)"/>
+          <rect x="0" y="120" width="200" height="80" fill="url(#dotSoft20)"/>
+        </svg>
+        <div class="big-num">52%</div>
+        <p>of employers use interviews run by AI.</p>
+        <div class="srcs"><a class="src" href="https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications">Greenhouse</a></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2 health insurers -->
+  <section class="sec path">
+    <div class="wrap split">
+      <div>
+        <h2>Doctors ask for your Form like your blood pressure.</h2>
+        <p class="lede">A falling curve at 40 is a reason to act long before any diagnosis. Insurers come in after the first published study of the measures before and after classes, planned for 2036.</p>
+        <dl>
+          <dt>Who pays</dt><dd>The health insurer, per member who keeps the number up</dd>
+          <dt>From</dt><dd>2037, plan, after the study</dd>
+        </dl>
+        <p class="also"><a href="https://www.johnhancock.com/vitality.html">Since 2015 John Hancock has given life insurance discounts to people who prove exercise with a watch.</a></p>
+        <p class="also"><a href="https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program">In 2016 Lumosity paid US$ 2 million to settle FTC charges that it promised brain effects without evidence. That is why insurers wait for the study.</a></p>
+      </div>
+      <figure class="fig" data-reveal>
+        <svg viewBox="30 10 230 230" role="img" aria-label="A blood pressure gauge">
+          <path class="g-tube" d="M130 200 C134 222 170 230 206 224"/>
+          <ellipse class="g-bulb" cx="226" cy="222" rx="22" ry="14"/>
+          <circle class="g-face" cx="130" cy="110" r="92"/>
+          <path class="g-tick" d="M69.2 170.8 L79.1 160.9 M55.5 153.0 L60.7 150.0 M46.9 132.3 L52.7 130.7 M44.0 110.0 L58.0 110.0 M46.9 87.7 L52.7 89.3 M55.5 67.0 L60.7 70.0 M69.2 49.2 L79.1 59.1 M87.0 35.5 L90.0 40.7 M107.7 26.9 L109.3 32.7 M130.0 24.0 L130.0 38.0 M152.3 26.9 L150.7 32.7 M173.0 35.5 L170.0 40.7 M190.8 49.2 L180.9 59.1 M204.5 67.0 L199.3 70.0 M213.1 87.7 L207.3 89.3 M216.0 110.0 L202.0 110.0 M213.1 132.3 L207.3 130.7 M204.5 153.0 L199.3 150.0 M190.8 170.8 L180.9 160.9"/>
+          <line class="g-needle" x1="130" y1="122" x2="130" y2="44"/>
+          <circle class="g-hub" cx="130" cy="110" r="6"/>
+        </svg>
+        <div class="big-num">1906</div>
+        <p>Life insurers start measuring blood pressure and help make it a routine exam.</p>
+        <div class="srcs"><a class="src" href="https://profiles.nlm.nih.gov/spotlight/risk-factors/feature/collecting-and-applying-data-to-reduce-risks-life-insurance-companies-and-public-health-agencies-1900-1950">US National Library of Medicine</a></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 schools -->
+  <section class="sec white path flip">
+    <div class="wrap split">
+      <div>
+        <h2>Schools add a class for the mind.</h2>
+        <p class="lede">It does for the mind what physical education does for the body. The data belongs to the family: teachers see the class, never the child.</p>
+        <dl>
+          <dt>Who pays</dt><dd>The school, per student. Universities and selection processes, per check the student authorizes</dd>
+          <dt>From</dt><dd>2038, plan</dd>
+        </dl>
+        <p class="also"><a href="https://www.scmp.com/news/china/society/article/3035983/chinese-primary-school-stops-using-headbands-study-pupils">In 2019 a school in China put attention headbands on pupils, and the local government made it stop.</a></p>
+      </div>
+      <figure class="fig" data-reveal>
+        <svg viewBox="20 0 230 240" role="img" aria-label="A stack of answer sheets">
+          <rect class="s-back" x="82" y="14" width="150" height="200" rx="6" transform="rotate(7 157 114)"/>
+          <rect class="s-back" x="70" y="18" width="150" height="200" rx="6" transform="rotate(3 145 118)"/>
+          <rect class="s-front" x="56" y="22" width="150" height="200" rx="6"/>
+          <path class="s-line" d="M76 44 H150"/>
+          <g class="s-bub">
+            <circle cx="104" cy="76" r="7"/><circle cx="128" cy="76" r="7"/><circle cx="152" cy="76" r="7"/><circle cx="176" cy="76" r="7"/>
+            <circle cx="104" cy="104" r="7"/><circle cx="128" cy="104" r="7"/><circle cx="152" cy="104" r="7"/><circle cx="176" cy="104" r="7"/>
+            <circle cx="104" cy="132" r="7"/><circle cx="128" cy="132" r="7"/><circle cx="152" cy="132" r="7"/><circle cx="176" cy="132" r="7"/>
+            <circle cx="104" cy="160" r="7"/><circle cx="128" cy="160" r="7"/><circle cx="152" cy="160" r="7"/><circle cx="176" cy="160" r="7"/>
+            <circle cx="104" cy="188" r="7"/><circle cx="128" cy="188" r="7"/><circle cx="152" cy="188" r="7"/><circle cx="176" cy="188" r="7"/>
+          </g>
+          <path class="s-line" d="M76 76 H86 M76 104 H86 M76 132 H86 M76 160 H86 M76 188 H86"/>
+          <circle class="s-fill" cx="128" cy="76" r="7" style="transition-delay:.3s"/>
+          <circle class="s-fill" cx="176" cy="104" r="7" style="transition-delay:.55s"/>
+          <circle class="s-fill" cx="104" cy="132" r="7" style="transition-delay:.8s"/>
+          <circle class="s-fill" cx="152" cy="160" r="7" style="transition-delay:1.05s"/>
+          <circle class="s-fill" cx="128" cy="188" r="7" style="transition-delay:1.3s"/>
+        </svg>
+        <div class="big-num">1.5 <small>million</small></div>
+        <p>US Army recruits took an intelligence test in the First World War. Schools and companies followed.</p>
+        <div class="srcs"><a class="src" href="https://en.wikipedia.org/wiki/Army_Alpha">Army Alpha</a><a class="src" href="https://behavioralscientist.org/psychologists-go-war/">Behavioral Scientist</a></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 governments -->
+  <section class="sec path">
+    <div class="wrap split">
+      <div>
+        <h2>Governments follow the brain fitness of their people.</h2>
+        <p class="lede">A country tracks it the way it tracks vaccination and blood pressure, and pays for gyms in neighborhoods the market doesn&rsquo;t serve.</p>
+        <dl>
+          <dt>Who pays</dt><dd>The government, per citizen followed and per public gym</dd>
+          <dt>From</dt><dd>2040, plan</dd>
+        </dl>
+        <p class="also"><a href="https://blog.google/products/fitbit/singapore-health-promotion-board">Singapore hired Fitbit in 2019 for a national health program built on wristbands.</a></p>
+      </div>
+      <figure class="fig" data-reveal>
+        <svg class="field wide" viewBox="0 0 300 130" role="img" aria-label="366 dots">
+          <rect x="0" y="0" width="300" height="120" fill="url(#dotAcc10)"/>
+          <rect x="0" y="120" width="60" height="10" fill="url(#dotAcc10)"/>
+        </svg>
+        <div class="big-num">366</div>
+        <p>public fitness spaces accredited at once by Brazil&rsquo;s Health Ministry, in May 2025.</p>
+        <div class="srcs"><a class="src" href="https://www.gov.br/saude/pt-br/composicao/saps/academia-da-saude">gov.br</a><a class="src" href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt6912_06_05_2025.html">Ordinance</a></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- the rule -->
+  <section class="agent rule-sec">
+    <div class="wrap">
+      <h2>Nothing leaves without the member&rsquo;s yes.</h2>
+      <div class="chat" data-reveal>
+        <p class="msg you">Send my Form to the insurer. Just this quarter.</p>
+        <div class="slot">
+          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="msg bot">Sent. They see this quarter&rsquo;s Form and nothing else.</p>
+        </div>
+      </div>
+      <p class="lede">Aude never sells a person&rsquo;s data with their name on it.</p>
+      <div class="next"><a href="membership.html">&larr; Membership</a><a href="business.html">The business &rarr;</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Dare to think for yourself.</p>
+    <ul>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="beyond.html">Beyond</a></li>
+      <li><a href="business.html">Business</a></li>
+      <li><a href="story.html">Story</a></li>
+      <li><a href="press-2035.html">Press 2035</a></li>
+      <li><a href="app.html">App</a></li>
+      <li><a href="agents.html">For agents</a></li>
+      <li><a href="sources.html">Sources</a></li>
+      <li><a href="../index.html">Back to the case</a></li>
+    </ul>
+    <div class="base">
+      <p>Aude is a fictional company created for the Norte Compass case.</p>
+      <svg viewBox="0 0 182 64" role="img" aria-label="Aude">
+        <path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" style="stroke: var(--aude-ink)" stroke-width="7.5" transform="translate(10 0)">
+          <circle cx="47" cy="37" r="11.25"/>
+          <path d="M58.25 22 V52"/>
+          <path d="M70.75 22 V37 A11.25 11.25 0 0 0 93.25 37 M93.25 22 V52"/>
+          <circle cx="117" cy="37" r="11.25"/>
+          <path d="M128.25 6 V52"/>
+          <path d="M140.75 37 H163.25 A11.25 11.25 0 1 0 160.6 44.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</footer>
+
+<script src="base.js"></script>
+</body>
+</html>

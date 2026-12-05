@@ -1,0 +1,81 @@
+{
+  "company": {
+    "name": "Aude",
+    "what": "The wearable for the brain, with gyms to train it. A small piece worn behind the ear measures how hard the person's brain works each day.",
+    "tagline": "Dare to think for yourself.",
+    "sample_notice": "Sample data from Aude, a fictional company created for the Norte Compass case."
+  },
+  "numbers_explained": {
+    "Load": "0 to 100. How hard the brain worked yesterday on its own, without an agent.",
+    "Rest": "How the brain recovered, sleep included, as a percentage.",
+    "Form": "The brain's age against the person's own age. It moves slowly, over months."
+  },
+  "plans": [
+    {
+      "name": "Aude",
+      "price": "US$ 9 a month (R$ 49 in Brazil)",
+      "includes": "The piece, the three numbers and the daily training at home. Mailed worldwide."
+    },
+    {
+      "name": "Aude + Gym",
+      "price": "R$ 149 a month, in São Paulo",
+      "includes": "Everything in Aude, plus unlimited classes in the three gyms."
+    }
+  ],
+  "plan_terms": [
+    "Launch: March 5, 2035.",
+    "12-month commitment.",
+    "Founding members keep their price for as long as they stay.",
+    "The piece is replaced free every three years."
+  ],
+  "gyms": ["Aude Pinheiros", "Aude Paulista", "Aude Tatuapé"],
+  "gym_city": "São Paulo",
+  "class_types": ["Strategy", "Debate", "Writing", "Decision"],
+  "class_rules": "Up to 16 people, one coach, no agents in the room.",
+  "member": {
+    "name": "the member",
+    "role": "Sample member, a product manager in São Paulo",
+    "status": "Founding member",
+    "plan": "Aude + Gym"
+  },
+  "today": {
+    "date": "Tuesday, May 15, 2035",
+    "numbers": {
+      "Load": "68 (week average 61)",
+      "Rest": "84%",
+      "Form": "−2 years"
+    },
+    "yesterday_yours": {"decisions": 7, "pages": 2, "minutes_read": 40},
+    "training": {
+      "title": "Write for 20 minutes on your own",
+      "time": "07:30",
+      "place": "At home",
+      "load": "+24 Load"
+    },
+    "class": {
+      "type": "Strategy",
+      "time": "18:30",
+      "gym": "Aude Paulista",
+      "coach": "Teresa",
+      "people": 16,
+      "load": "+38 Load"
+    },
+    "decisions_own": [
+      "Which of two candidates to hire for their team.",
+      "Whether to move their mother closer to them.",
+      "What to say in Friday's review of their own work."
+    ],
+    "asks_of_agent": [
+      "Stay quiet from 07:30 until the member finishes.",
+      "No drafts and no hints.",
+      "Do not prepare a recommendation for the three decisions."
+    ]
+  },
+  "week_classes": [
+    {"type": "Strategy", "day": "Tue", "time": "18:30", "gym": "Aude Paulista", "coach": "Teresa", "max_people": 16},
+    {"type": "Debate", "day": "Wed", "time": "19:00", "gym": "Aude Pinheiros", "max_people": 16},
+    {"type": "Writing", "day": "Thu", "time": "07:00", "gym": "Aude Paulista", "max_people": 16},
+    {"type": "Decision", "day": "Sat", "time": "10:00", "gym": "Aude Tatuapé", "max_people": 16}
+  ],
+  "asks_before_acting": "Ask before you act. Signing up, booking and sharing data all need the person's yes."
+}

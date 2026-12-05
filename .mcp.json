@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aude": {
+      "command": "python3",
+      "args": ["mcp/aude_server.py"]
+    }
+  }
+}
