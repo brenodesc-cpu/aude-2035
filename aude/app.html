@@ -259,6 +259,7 @@
             <button role="tab" id="t-wall" data-v="wall" aria-controls="v-wall" aria-selected="false" tabindex="-1">Class wall</button>
           </div>
         </div>
+        <p class="small" style="margin-top: 22px"><a class="text-link" href="check.html">Take the 40-second check yourself</a></p>
       </div>
 
       <div class="phone">
@@ -280,18 +281,18 @@
               <p class="plan-tag">Founding member, Aude + Gym</p>
 
               <div class="seg" role="group" aria-label="Your three numbers">
-                <button type="button" data-n="0" aria-pressed="true">Load</button>
+                <button type="button" data-n="0" aria-pressed="true">Form</button>
                 <button type="button" data-n="1" aria-pressed="false">Rest</button>
-                <button type="button" data-n="2" aria-pressed="false">Form</button>
+                <button type="button" data-n="2" aria-pressed="false">Load</button>
               </div>
 
               <div class="readings">
                 <div class="rd on" data-n="0">
-                  <div class="ring" style="--off: 32">
+                  <div class="ring" style="--off: 26">
                     <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44" pathLength="100"/></svg>
-                    <div class="ring-in"><div class="num">68</div><span>yesterday, out of 100</span></div>
+                    <div class="ring-in"><div class="num">74</div><span>today, out of 100</span></div>
                   </div>
-                  <svg class="week" viewBox="0 0 140 44" role="img" aria-label="Load over the last seven days, average 61">
+                  <svg class="week" viewBox="0 0 140 44" role="img" aria-label="Form over the last seven mornings, 90-day average 68">
                     <line class="avg" x1="0" y1="19.6" x2="140" y2="19.6"/>
                     <rect class="bar" x="4" y="20.8" width="12" height="23.2" rx="3"/>
                     <rect class="bar" x="24" y="18.4" width="12" height="25.6" rx="3"/>
@@ -301,18 +302,18 @@
                     <rect class="bar" x="104" y="17.2" width="12" height="26.8" rx="3"/>
                     <rect class="bar last" x="124" y="16.8" width="12" height="27.2" rx="3"/>
                   </svg>
-                  <p class="note">Week average 61. Your brain worked hard on its own.</p>
+                  <p class="note">Above your 90-day average of 68. A sharp morning.</p>
                 </div>
                 <div class="rd" data-n="1">
                   <div class="ring" style="--off: 16">
                     <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44" pathLength="100"/></svg>
                     <div class="ring-in"><div class="num">84<small>%</small></div><span>last night</span></div>
                   </div>
-                  <p class="note">Recovered well, sleep included. Today can be a hard day.</p>
+                  <p class="note">Slept 7 h 20, read by the piece. Today can be a hard day.</p>
                 </div>
                 <div class="rd" data-n="2">
                   <div class="form-box">
-                    <div class="num">&minus;2<small>yrs</small></div>
+                    <div class="num">95<small>min</small></div>
                     <svg class="scale" viewBox="0 0 100 30" aria-hidden="true">
                       <line class="base" x1="4" y1="15" x2="96" y2="15"/>
                       <line class="tick" x1="10" y1="12" x2="10" y2="18"/><line class="tick" x1="18" y1="12" x2="18" y2="18"/>
@@ -324,30 +325,30 @@
                       <circle class="you" cx="34" cy="15" r="4.6"/>
                     </svg>
                   </div>
-                  <p class="note">Two years younger than your age of 34.</p>
+                  <p class="note">Trained this week. The line is last week&rsquo;s 140.</p>
                 </div>
               </div>
 
-              <p class="yours"><b>Yesterday, yours:</b> 7 decisions, 2 pages, 40 minutes of reading.</p>
+              <p class="yours"><b>This week:</b> 3 sessions at home, 1 class, 95 minutes.</p>
 
               <div class="box">
                 <h3>Today&rsquo;s training</h3>
                 <button type="button" class="todo" data-i="0" aria-pressed="false">
                   <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Write for 20 minutes on your own</b><small id="todo0">07:30 at home, time set by your agent</small></span>
-                  <span class="plus">+24</span>
+                  <span class="tx"><b>Writing session, 20 minutes</b><small id="todo0">07:30 at home, time set by your agent</small></span>
+                  <span class="plus">+20</span>
                 </button>
                 <button type="button" class="todo" data-i="1" aria-pressed="false">
                   <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
                   <span class="tx"><b>Strategy class <span class="gym-tag">Gym</span></b><small id="todo1">18:30 at Aude Paulista with Coach Teresa</small></span>
-                  <span class="plus">+38</span>
+                  <span class="plus">+50</span>
                 </button>
               </div>
 
               <div class="box today">
-                <div class="row"><h3>Load today</h3><b id="todayNum">0</b></div>
-                <div class="meter" aria-hidden="true"><i id="todayBar"></i><span class="avg" style="left: 61%"></span></div>
-                <small>Tick the training as you do it. The gold line is your week.</small>
+                <div class="row"><h3>Load this week</h3><b id="todayNum">95</b></div>
+                <div class="meter" aria-hidden="true"><i id="todayBar"></i><span class="avg" style="left: 70%"></span></div>
+                <small>Minutes. Tick the training as you do it. The gold line is last week.</small>
               </div>
             </div>
           </div>
@@ -479,10 +480,10 @@
     });
   });
 
-  var todos = [{ add: 24, done: false, off: false }, { add: 38, done: false, off: false }];
+  var todos = [{ add: 20, done: false, off: false }, { add: 50, done: false, off: false }];
   var todoEls = document.querySelectorAll(".todo");
   function renderToday() {
-    var sum = 0;
+    var sum = 95;
     todos.forEach(function (t, i) {
       var el = todoEls[i];
       el.classList.toggle("done", t.done);
@@ -490,9 +491,8 @@
       el.disabled = t.off;
       if (t.done && !t.off) sum += t.add;
     });
-    sum = Math.min(100, sum);
     document.getElementById("todayNum").textContent = sum;
-    document.getElementById("todayBar").style.width = sum + "%";
+    document.getElementById("todayBar").style.width = Math.min(100, sum / 2) + "%";
   }
   todoEls.forEach(function (el, i) {
     el.addEventListener("click", function () { if (todos[i].off) return; todos[i].done = !todos[i].done; renderToday(); });
@@ -540,19 +540,19 @@
 
   var prompts = [
     { id: "train", q: "What’s my training today?", run: function () {
-      agentSays("20 minutes of writing on your own. Your morning is free at 07:30.", function () {
-        ask("Hold 07:30 for your training?", "Write on your own, 07:30 to 07:50, at home. I stay quiet until you finish: no drafts and no hints.",
+      agentSays("A 20-minute writing session. Your morning is free at 07:30.", function () {
+        ask("Hold 07:30 for your training?", "Writing session, 07:30 to 07:50, at home. I stay quiet until you finish: no drafts and no hints.",
           function () { agentSays("Done. It’s in your calendar and in Aude."); },
           function () { agentSays("Okay. Tell me a better time and I’ll ask again."); });
       });
     } },
-    { id: "mine", q: "Anything I should decide myself today?", run: function () {
-      agentSays("Aude marks three as yours today: which of the two candidates to hire for your team, whether to move your mother closer to you, and what to say in Friday’s review of your own work.", function () {
-        agentSays("I won’t prepare a recommendation for any of them. If you want the options, ask me.");
+    { id: "mine", q: "How much have I trained this week?", run: function () {
+      agentSays("95 minutes in Aude: three sessions at home and one class. Last week you did 140.", function () {
+        agentSays("Tonight’s class adds 50. That puts you at 145.");
       });
     } },
     { id: "do", q: "Can you write it for me?", run: function () {
-      agentSays("No. I can set the time and keep your phone quiet. The writing has to be yours, or your Load stays where it is.");
+      agentSays("No. I can set the time and keep your phone quiet. While you train, I stay out of it.");
     } },
     { id: "move", q: "Move tonight’s class to Thursday, I have a dinner.", run: function () {
       ask("Move your Aude class?", "Strategy with Coach Teresa, from tonight to Thursday at 18:30, Aude Paulista.",
@@ -586,8 +586,8 @@
   function startChat() {
     chatStarted = true;
     agentSays("Morning, Marina. Aude has your numbers from last night.", function () {
-      ask("Read your Aude numbers?", "Load, Rest and Form for today. Your agent reads them once and keeps nothing else.",
-        function () { agentSays("Load 68, above your week’s 61. Rest 84%. Form &minus;2 yrs. You can push today."); },
+      ask("Read your Aude numbers?", "Form, Rest and Load for today. Your agent reads them once and keeps nothing else.",
+        function () { agentSays("Form 74, above your 90-day 68. Rest 84%. Load 95 minutes this week. You can push today."); },
         function () { agentSays("Okay, I won’t read them. They’re in the Aude app."); });
     });
   }

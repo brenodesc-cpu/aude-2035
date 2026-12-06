@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Aude check, a 40-second sample</title>
+<meta name="description" content="Take a 40-second sample of the Aude morning check: reaction, memory and reasoning, and a sample Form number from your own results.">
+<link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  .check { padding: clamp(28px, 6vh, 72px) 0 clamp(72px, 10vw, 128px); background: radial-gradient(56% 60% at 50% 40%, var(--aude-surface) 0%, var(--aude-bg) 72%); }
+  .stage {
+    position: relative; max-width: 720px; margin: 0 auto; overflow: hidden;
+    min-height: clamp(460px, 68svh, 600px); display: flex; flex-direction: column;
+    background: var(--aude-surface); border-radius: 28px;
+    box-shadow: 0 1px 0 var(--aude-line), 0 40px 80px -48px color-mix(in srgb, var(--aude-ink) 40%, transparent);
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .bar { position: absolute; inset: 0 0 auto; height: 3px; background: var(--aude-line); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--aude-accent); transition: width .5s var(--ease); }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 4vw, 36px) 0; font-size: 14px; color: var(--aude-ink-soft); min-height: 44px; }
+  .step { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px clamp(20px, 5vw, 48px) clamp(28px, 5vw, 44px); }
+  .step.on { display: flex; animation: step-in .4s var(--ease) both; }
+  @keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .step h1 { font-size: clamp(36px, 5.4vw, 60px); max-width: 14ch; }
+  .step h2 { font-size: clamp(28px, 3.6vw, 40px); max-width: 16ch; }
+  .step .lede { margin-top: 16px; max-width: 30ch; }
+  .step .btn { margin-top: 32px; min-width: 180px; min-height: 56px; cursor: pointer; }
+  .step button.btn { border: 0; }
+  .fine { margin-top: 22px; font-size: 13px; color: var(--aude-ink-soft); max-width: 40ch; }
+  .kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--aude-ink-soft); margin-bottom: 14px; }
+
+  /* reaction */
+  .zone { flex: 1; width: 100%; display: grid; place-items: center; cursor: pointer; border-radius: 20px; touch-action: manipulation; outline: none; }
+  .target { width: clamp(150px, 34vw, 210px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--aude-line); display: grid; place-items: center; transition: background-color .08s, border-color .08s; }
+  .target b { font-weight: 500; font-size: 17px; color: var(--aude-ink-soft); }
+  .zone.go .target { background: var(--aude-accent); border-color: var(--aude-accent); }
+  .zone.go .target b { color: var(--aude-accent-ink); }
+  .zone.early .target { border-color: var(--aude-highlight); }
+  .hint { font-size: 15px; color: var(--aude-ink-soft); min-height: 24px; margin-top: 8px; }
+  .dots { display: flex; gap: 8px; margin-top: 10px; }
+  .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--aude-line); }
+  .dots span.done { background: var(--aude-accent); }
+
+  /* memory */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(300px, 78vw); margin-top: 18px; }
+  .grid button { aspect-ratio: 1; border: 0; border-radius: 16px; background: var(--aude-bg); cursor: pointer; transition: background-color .15s; touch-action: manipulation; font: 500 14px/1 var(--aude-font-body); color: transparent; }
+  .grid button.lit { background: var(--aude-accent); }
+  .grid button.tap { background: color-mix(in srgb, var(--aude-accent) 40%, var(--aude-bg)); }
+  .grid button:disabled { cursor: default; }
+
+  /* reasoning */
+  .series { font-size: clamp(34px, 6vw, 54px); font-weight: 500; letter-spacing: -0.03em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .series em { font-style: normal; color: var(--aude-ink-soft); }
+  .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(460px, 100%); margin-top: 28px; }
+  .choices button { min-height: 64px; border: 1px solid var(--aude-line); background: var(--aude-surface); border-radius: 16px; font: 500 22px/1 var(--aude-font-body); color: var(--aude-ink); cursor: pointer; touch-action: manipulation; font-variant-numeric: tabular-nums; }
+  .choices button:hover { border-color: var(--aude-ink); }
+  .clock { width: min(460px, 100%); height: 2px; background: var(--aude-line); margin-top: 22px; }
+  .clock i { display: block; height: 100%; width: 100%; background: var(--aude-ink-soft); transform-origin: left; }
+  @media (max-width: 420px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* result */
+  .step.result { justify-content: flex-start; padding-top: 8px; }
+  .form { position: relative; width: clamp(170px, 32vw, 210px); aspect-ratio: 1; display: grid; place-items: center; }
+  .form svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .form .track { fill: none; stroke: var(--aude-line); stroke-width: 5; }
+  .form .arc { fill: none; stroke: var(--aude-accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.3s var(--ease) .15s; }
+  .form .num { font-size: clamp(54px, 9vw, 72px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+  .form span { display: block; font-size: 14px; color: var(--aude-ink-soft); margin-top: 4px; }
+  .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; margin-top: 26px; text-align: left; }
+  .part { background: var(--aude-bg); border-radius: 18px; padding: 16px 16px 14px; }
+  .part .k { font-size: 13px; color: var(--aude-ink-soft); }
+  .part .v { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .part .v small { font-size: 15px; color: var(--aude-ink-soft); letter-spacing: 0; margin-left: 3px; }
+  .part svg { display: block; width: 100%; height: 26px; margin-top: 10px; overflow: visible; }
+  .part svg text { font: 9px var(--aude-font-body); fill: var(--aude-ink-soft); }
+  .part .sub { font-size: 12px; color: var(--aude-ink-soft); margin-top: 6px; }
+  @media (max-width: 560px) { .parts { grid-template-columns: minmax(0, 1fr); } .part { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; column-gap: 14px; } .part svg { grid-column: 2; grid-row: 1 / span 3; margin: 0; } }
+  .formula { font-size: 13px; color: var(--aude-ink-soft); margin-top: 18px; max-width: 54ch; }
+  .own { font-size: 15px; margin-top: 8px; }
+  .result .actions { margin-top: 22px; }
+  .result .actions .btn { margin-top: 0; min-width: 0; min-height: 50px; }
+  .again { margin-top: 18px; background: none; border: 0; font: 500 15px/1 var(--aude-font-body); color: var(--aude-ink-soft); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 12px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Aude, home">
+      <svg viewBox="0 0 182 64" role="img" aria-hidden="true">
+        <path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" style="stroke: var(--aude-ink)" stroke-width="7.5" transform="translate(10 0)">
+          <circle cx="47" cy="37" r="11.25"/>
+          <path d="M58.25 22 V52"/>
+          <path d="M70.75 22 V37 A11.25 11.25 0 0 0 93.25 37 M93.25 22 V52"/>
+          <circle cx="117" cy="37" r="11.25"/>
+          <path d="M128.25 6 V52"/>
+          <path d="M140.75 37 H163.25 A11.25 11.25 0 1 0 160.6 44.2"/>
+        </g>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="business.html">Business</a></li>
+        <li><a href="app.html">App</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-solid" href="membership.html">Join</a>
+  </div>
+</header>
+
+<main class="check">
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <div class="top"><span id="where">Sample check</span><span id="count"></span></div>
+      <p class="sr" aria-live="polite" id="live"></p>
+
+      <!-- start -->
+      <section class="step on" data-s="start">
+        <h1>The Aude check, a 40&#8209;second sample</h1>
+        <p class="lede">The full check takes 3 minutes every morning.</p>
+        <button class="btn btn-solid" type="button" id="start">Start</button>
+        <p class="fine">A sample from Aude, a fictional company in 2035. It measures nothing clinical.</p>
+      </section>
+
+      <!-- part intro -->
+      <section class="step" data-s="intro">
+        <p class="kicker" id="i-k"></p>
+        <h2 id="i-h"></h2>
+        <p class="lede" id="i-p"></p>
+        <button class="btn btn-solid" type="button" id="go">Ready</button>
+      </section>
+
+      <!-- reaction -->
+      <section class="step" data-s="react">
+        <div class="zone" id="zone" tabindex="-1" aria-label="Reaction area">
+          <div class="target"><b id="t-label">Wait</b></div>
+        </div>
+        <p class="hint" id="r-hint">Tap or press space when it turns green.</p>
+        <div class="dots" id="r-dots" aria-hidden="true"></div>
+      </section>
+
+      <!-- memory -->
+      <section class="step" data-s="mem">
+        <p class="hint" id="m-hint">Watch.</p>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- reasoning -->
+      <section class="step" data-s="reason">
+        <p class="hint">What comes next?</p>
+        <p class="series" id="series"></p>
+        <div class="choices" id="choices"></div>
+        <div class="clock" aria-hidden="true"><i id="clock"></i></div>
+      </section>
+
+      <!-- result -->
+      <section class="step result" data-s="result">
+        <div class="form">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" id="arc" cx="50" cy="50" r="44" pathLength="100"/></svg>
+          <div><div class="num" id="f-num">0</div><span>sample Form</span></div>
+        </div>
+        <div class="parts">
+          <div class="part">
+            <p class="k">Reaction, median</p>
+            <p class="v" id="r-v"></p>
+            <svg id="r-svg" viewBox="0 0 200 26" role="img"></svg>
+            <p class="sub" id="r-sub"></p>
+          </div>
+          <div class="part">
+            <p class="k">Sequence held</p>
+            <p class="v" id="m-v"></p>
+            <svg id="m-svg" viewBox="0 0 200 26" role="img"></svg>
+            <p class="sub" id="m-sub"></p>
+          </div>
+          <div class="part">
+            <p class="k">Reasoning</p>
+            <p class="v" id="q-v"></p>
+            <svg id="q-svg" viewBox="0 0 200 26" role="img"></svg>
+            <p class="sub" id="q-sub"></p>
+          </div>
+        </div>
+        <p class="formula">Sample score, not a clinical measure. Form = 40% reaction (250 ms scores 100, 600 ms scores 0) + 30% memory (sequence held out of 5) + 30% reasoning (right out of 3).</p>
+        <p class="own">Members read Form against their own last 90 days.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="how-it-works.html">See how the piece works</a>
+          <a class="btn btn-line" href="membership.html">Membership</a>
+        </div>
+        <button class="again" type="button" id="again">Try again</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Dare to think for yourself.</p>
+    <ul>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="beyond.html">Beyond</a></li>
+      <li><a href="business.html">Business</a></li>
+      <li><a href="story.html">Story</a></li>
+      <li><a href="press-2035.html">Press 2035</a></li>
+      <li><a href="app.html">App</a></li>
+      <li><a href="agents.html">For agents</a></li>
+      <li><a href="sources.html">Sources</a></li>
+      <li><a href="../index.html">Back to the case</a></li>
+    </ul>
+    <div class="base">
+      <p>Aude is a fictional company set in 2035. This check is a sample.</p>
+      <svg viewBox="0 0 182 64" role="img" aria-label="Aude">
+        <path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/>
+        <g fill="none" style="stroke: var(--aude-ink)" stroke-width="7.5" transform="translate(10 0)">
+          <circle cx="47" cy="37" r="11.25"/>
+          <path d="M58.25 22 V52"/>
+          <path d="M70.75 22 V37 A11.25 11.25 0 0 0 93.25 37 M93.25 22 V52"/>
+          <circle cx="117" cy="37" r="11.25"/>
+          <path d="M128.25 6 V52"/>
+          <path d="M140.75 37 H163.25 A11.25 11.25 0 1 0 160.6 44.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+
+  var TRIALS = 5, SPANS = [4, 5], ITEMS = 3;
+  var TOTAL = TRIALS + SPANS.length + ITEMS;
+  var POOL = [
+    { s: [2, 4, 8, 16], a: "32", c: ["24", "30", "32", "36"] },
+    { s: [1, 4, 9, 16], a: "25", c: ["20", "24", "25", "32"] },
+    { s: [21, 18, 15, 12], a: "9", c: ["6", "8", "9", "10"] },
+    { s: [3, 5, 9, 17], a: "33", c: ["25", "31", "33", "34"] },
+    { s: [1, 1, 2, 3, 5], a: "8", c: ["6", "7", "8", "10"] },
+    { s: [2, 3, 5, 8, 12], a: "17", c: ["15", "16", "17", "18"] },
+    { s: [40, 20, 10, 5], a: "2.5", c: ["0", "2.5", "3", "4"] }
+  ];
+
+  var timers = [];
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function clearAll() { timers.forEach(clearTimeout); timers = []; }
+
+  var st, phase = "start", done = 0, onKey = null, kbd = false;
+  function focus(e) { if (kbd) e.focus({ preventScroll: true }); }
+
+  function show(name) {
+    document.querySelectorAll(".step").forEach(function (s) { s.classList.toggle("on", s.dataset.s === name); });
+    phase = name;
+  }
+  function progress() { $("bar").style.width = Math.min(100, done / TOTAL * 100) + "%"; }
+  function say(t) { $("live").textContent = t; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+
+  // a short screen before each part; it starts by itself if nobody taps
+  function intro(k, h, p, count, next) {
+    $("i-k").textContent = k; $("i-h").textContent = h; $("i-p").textContent = p;
+    $("where").textContent = k; $("count").textContent = count;
+    show("intro");
+    var fired = false;
+    function go() { if (fired) return; fired = true; clearAll(); onKey = null; next(); }
+    $("go").onclick = go;
+    onKey = function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); go(); } };
+    focus($("go"));
+    later(go, 5000);
+  }
+
+  function start() {
+    clearAll();
+    st = { rt: [], early: 0, miss: 0, held: 0, right: 0, answers: [] };
+    done = 0; progress();
+    intro("1 of 3 · Reaction", "Tap when the circle turns green.", "Five times. Wait for it.", "~15 s", reaction);
+  }
+
+  /* 1. reaction: a simple vigilance task */
+  function reaction() {
+    show("react");
+    var zone = $("zone"), label = $("t-label"), hint = $("r-hint"), dots = $("r-dots");
+    dots.innerHTML = ""; for (var i = 0; i < TRIALS; i++) dots.appendChild(document.createElement("span"));
+    var trial = 0, state = "idle", t0 = 0, earlyThis = 0;
+    zone.focus({ preventScroll: true });
+
+    function arm() {
+      clearAll();
+      state = "wait"; zone.className = "zone"; label.textContent = "Wait"; hint.textContent = "Tap or press space when it turns green.";
+      later(fire, 1500 + Math.random() * 2500);
+    }
+    function fire() {
+      state = "go"; zone.className = "zone go"; label.textContent = "Tap"; t0 = performance.now();
+      say("Now");
+      later(function () { if (state === "go") { st.miss++; finish("No tap"); } }, 2000);
+    }
+    function hit() {
+      if (state === "wait") {
+        st.early++; earlyThis++; clearAll();
+        state = "early"; zone.className = "zone early"; label.textContent = "Too soon";
+        if (earlyThis >= 2) { st.miss++; later(function () { finish(null); }, 700); }
+        else later(arm, 900);
+        return;
+      }
+      if (state !== "go") return;
+      var ms = performance.now() - t0;
+      st.rt.push(ms); clearAll();
+      finish(Math.round(ms) + " ms");
+    }
+    function finish(txt) {
+      state = "rest"; zone.className = "zone"; if (txt) label.textContent = txt;
+      dots.children[trial].className = "done";
+      trial++; done++; progress(); earlyThis = 0;
+      $("count").textContent = trial + " / " + TRIALS;
+      later(function () { if (trial < TRIALS) arm(); else memoryIntro(); }, 750);
+    }
+    zone.onpointerdown = function (e) { e.preventDefault(); hit(); };
+    onKey = function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) hit(); } };
+    $("count").textContent = "0 / " + TRIALS;
+    arm();
+  }
+
+  /* 2. memory: a position span on a 3 by 3 grid */
+  function memoryIntro() {
+    onKey = null;
+    intro("2 of 3 · Memory", "Repeat the squares in order.", "Two rounds. The second is longer.", "~12 s", function () { memory(0); });
+  }
+  function memory(round) {
+    show("mem");
+    var len = SPANS[round], grid = $("grid"), hint = $("m-hint");
+    $("count").textContent = (round + 1) + " / " + SPANS.length;
+    grid.innerHTML = "";
+    var cells = [];
+    for (var i = 0; i < 9; i++) {
+      var b = document.createElement("button"); b.type = "button"; b.disabled = true;
+      b.setAttribute("aria-label", "Square " + (i + 1)); b.dataset.i = i; b.textContent = i + 1;
+      grid.appendChild(b); cells.push(b);
+    }
+    var seq = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, len);
+    var input = [], over = false;
+    hint.textContent = "Watch.";
+    say("Watch the squares.");
+    seq.forEach(function (c, k) {
+      later(function () { cells[c].classList.add("lit"); }, 500 + k * 650);
+      later(function () { cells[c].classList.remove("lit"); }, 500 + k * 650 + 450);
+    });
+    later(function () {
+      hint.textContent = "Your turn."; say("Your turn. Tap the squares in order.");
+      cells.forEach(function (b) { b.disabled = false; });
+      focus(cells[0]);
+      later(function () { end(); }, 9000);
+    }, 500 + len * 650);
+
+    function pick(i) {
+      if (over || cells[i].disabled) return;
+      input.push(i);
+      cells[i].classList.add("tap");
+      later(function () { cells[i].classList.remove("tap"); }, 220);
+      if (input[input.length - 1] !== seq[input.length - 1]) { end(); return; }
+      if (input.length === len) { st.held = Math.max(st.held, len); end(); }
+    }
+    function end() {
+      if (over) return; over = true; clearAll();
+      cells.forEach(function (b) { b.disabled = true; b.classList.remove("tap"); });
+      var ok = input.length === len && input.every(function (v, k) { return v === seq[k]; });
+      hint.textContent = ok ? "Right." : "Missed it.";
+      done++; progress();
+      later(function () { if (round + 1 < SPANS.length) memory(round + 1); else reasonIntro(); }, 700);
+    }
+    grid.onclick = function (e) { var b = e.target.closest("button"); if (b) pick(+b.dataset.i); };
+    onKey = function (e) { if (/^[1-9]$/.test(e.key)) pick(+e.key - 1); };
+  }
+
+  /* 3. reasoning: number series against a clock */
+  function reasonIntro() {
+    onKey = null;
+    intro("3 of 3 · Reasoning", "Pick the next number.", "Three series, 8 seconds each.", "~12 s", function () { reason(shuffle(POOL).slice(0, ITEMS), 0); });
+  }
+  function reason(items, n) {
+    show("reason");
+    var it = items[n], over = false, ch = $("choices"), clock = $("clock");
+    $("count").textContent = (n + 1) + " / " + ITEMS;
+    $("series").innerHTML = it.s.join(", ") + ", <em>?</em>";
+    say("Series " + it.s.join(", ") + ". What comes next?");
+    ch.innerHTML = "";
+    it.c.forEach(function (c, k) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = c;
+      b.setAttribute("aria-label", "Option " + (k + 1) + ": " + c);
+      b.onclick = function () { answer(c); };
+      ch.appendChild(b);
+    });
+    focus(ch.firstChild);
+    clock.style.transition = "none"; clock.style.transform = "scaleX(1)";
+    void clock.offsetWidth;
+    if (!reduce) { clock.style.transition = "transform 8s linear"; clock.style.transform = "scaleX(0)"; }
+    later(function () { answer(null); }, 8000);
+    onKey = function (e) { if (/^[1-4]$/.test(e.key)) answer(it.c[+e.key - 1]); };
+
+    function answer(c) {
+      if (over) return; over = true; clearAll(); onKey = null;
+      var ok = c === it.a; if (ok) st.right++;
+      st.answers.push(ok);
+      done++; progress();
+      later(function () { if (n + 1 < ITEMS) reason(items, n + 1); else result(); }, 250);
+    }
+  }
+
+  /* result */
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function median(a) { if (!a.length) return null; var s = a.slice().sort(function (x, y) { return x - y; }); var m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+  function result() {
+    onKey = null; done = TOTAL; progress();
+    $("where").textContent = "Your sample"; $("count").textContent = "";
+    var med = median(st.rt);
+    var R = med == null ? 0 : clamp((600 - med) / 350) * 100;
+    var M = st.held / SPANS[SPANS.length - 1] * 100;
+    var Q = st.right / ITEMS * 100;
+    var form = Math.round(0.4 * R + 0.3 * M + 0.3 * Q);
+
+    // reaction: each tap on a 150 to 700 ms line, median as a tick
+    var rs = $("r-svg"); rs.innerHTML = "";
+    var x = function (ms) { return 4 + clamp((ms - 150) / 550) * 192; };
+    rs.appendChild(el("line", { x1: 4, y1: 10, x2: 196, y2: 10, stroke: "var(--aude-line)", "stroke-width": 2 }));
+    [["150 ms", 4, "start"], ["700 ms", 196, "end"]].forEach(function (l) { var t = el("text", { x: l[1], y: 26, "text-anchor": l[2] }); t.textContent = l[0]; rs.appendChild(t); });
+    st.rt.forEach(function (ms) { rs.appendChild(el("circle", { cx: x(ms), cy: 10, r: 4.5, fill: "var(--aude-accent)", "fill-opacity": 0.45 })); });
+    if (med != null) rs.appendChild(el("line", { x1: x(med), y1: 1, x2: x(med), y2: 19, stroke: "var(--aude-ink)", "stroke-width": 2 }));
+    rs.setAttribute("aria-label", st.rt.length ? "Your taps: " + st.rt.map(function (v) { return Math.round(v) + " ms"; }).join(", ") : "No taps recorded");
+    $("r-v").innerHTML = med == null ? "&ndash;" : Math.round(med) + "<small>ms</small>";
+    var notes = [st.rt.length + " of " + TRIALS + " taps"];
+    if (st.early) notes.push(st.early + " too soon");
+    $("r-sub").textContent = notes.join(", ");
+
+    // memory: squares, filled up to the longest held
+    var ms = $("m-svg"); ms.innerHTML = "";
+    var max = SPANS[SPANS.length - 1];
+    for (var i = 0; i < max; i++) ms.appendChild(el("rect", { x: i * 40 + 4, y: 1, width: 32, height: 24, rx: 6, fill: i < st.held ? "var(--aude-accent)" : "var(--aude-line)" }));
+    ms.setAttribute("aria-label", st.held + " of " + max + " squares held");
+    $("m-v").innerHTML = st.held + "<small>squares</small>";
+    $("m-sub").textContent = "Rounds of " + SPANS.join(" and ");
+
+    // reasoning: one mark per series
+    var qs = $("q-svg"); qs.innerHTML = "";
+    st.answers.forEach(function (ok, k) {
+      var cx = k * 64 + 34;
+      qs.appendChild(el("circle", { cx: cx, cy: 13, r: 11, fill: ok ? "var(--aude-accent)" : "none", stroke: ok ? "var(--aude-accent)" : "var(--aude-line)", "stroke-width": 2 }));
+      if (ok) qs.appendChild(el("path", { d: "M" + (cx - 5) + " 13 l3.5 3.5 l6.5 -7", fill: "none", stroke: "var(--aude-accent-ink)", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    });
+    qs.setAttribute("aria-label", st.right + " of " + ITEMS + " right");
+    $("q-v").innerHTML = st.right + "<small>of " + ITEMS + "</small>";
+    $("q-sub").textContent = "8 seconds each";
+
+    show("result");
+    var arc = $("arc"), num = $("f-num");
+    arc.style.strokeDashoffset = 100;
+    void arc.getBoundingClientRect();
+    requestAnimationFrame(function () { arc.style.strokeDashoffset = 100 - form; });
+    if (reduce) num.textContent = form;
+    else {
+      var t0 = performance.now();
+      (function tick(t) { var p = clamp((t - t0) / 1200); num.textContent = Math.round(form * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    }
+    say("Sample Form " + form + ". Reaction median " + (med == null ? "none" : Math.round(med) + " milliseconds") + ", " + st.held + " squares held, " + st.right + " of " + ITEMS + " right.");
+    window.__audeCheck = { form: form, median: med, held: st.held, right: st.right, early: st.early, miss: st.miss, rt: st.rt };
+  }
+
+  document.addEventListener("keydown", function (e) { kbd = true; if (onKey) onKey(e); });
+  document.addEventListener("pointerdown", function () { kbd = false; }, true);
+  $("start").onclick = start;
+  $("again").onclick = function () { start(); $("stage").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); };
+})();
+</script>
+<script src="base.js"></script>
+</body>
+</html>

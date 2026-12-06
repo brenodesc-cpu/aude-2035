@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="process/hub.css">
 <style>
   .p-hero { padding: clamp(40px, 7vh, 88px) 0 clamp(40px, 6vh, 72px); }
-  .p-hero .wrap { display: grid; grid-template-columns: 1.35fr .65fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .p-hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
   .p-by { font-size: .9375rem; color: var(--aude-ink-soft); margin: 0 0 20px; }
   .p-q { font-family: var(--aude-font-display); font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; margin: 0; font-size: clamp(34px, 4.6vw, 60px); text-wrap: balance; }
   .p-q span { display: block; }
@@ -16,15 +16,21 @@
   .p-q .q-last { color: var(--aude-accent); }
   .p-a { font-size: clamp(19px, 1.8vw, 23px); margin: 28px 0 0; max-width: 30ch; text-wrap: pretty; }
   .p-a b { font-weight: 600; }
-  .p-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .p-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 500; text-decoration: none; }
-  .p-btn.solid { background: var(--aude-accent); color: var(--aude-accent-ink); }
-  .p-btn.solid:hover { color: var(--aude-accent-ink); background: color-mix(in srgb, var(--aude-accent) 86%, var(--aude-ink)); }
-  .p-btn.line { border: 1px solid color-mix(in srgb, var(--aude-ink) 22%, transparent); }
-  .p-btn.wait { color: var(--aude-ink-soft); border: 1px dashed color-mix(in srgb, var(--aude-ink) 28%, transparent); }
   .p-nox { margin: 0; }
-  .p-nox img { display: block; width: 100%; max-width: 440px; height: auto; margin-left: auto; }
-  .p-nox figcaption { font-size: .8125rem; color: var(--aude-ink-soft); text-align: right; margin-top: 8px; }
+  .p-nox img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+  .p-nox figcaption { font-size: .875rem; color: var(--aude-ink-soft); text-align: center; margin-top: 10px; }
+
+  .p-video { padding: 0 0 clamp(48px, 8vh, 96px); }
+  .vsl { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0; padding: 0; border: 0; border-radius: var(--aude-radius); overflow: hidden; background: var(--aude-accent); color: var(--aude-accent-ink); font: inherit; text-align: left; }
+  .vsl img, .vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .vsl-play { position: absolute; left: 50%; top: 50%; width: clamp(64px, 9vw, 104px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--aude-accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--aude-accent-ink) 30%, transparent); transition: transform .2s ease; }
+  .vsl-play::after { content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: .62em 0 .62em 1.05em; border-color: transparent transparent transparent var(--aude-accent-ink); font-size: clamp(16px, 2vw, 24px); }
+  button.vsl { cursor: pointer; }
+  button.vsl:hover .vsl-play, button.vsl:focus-visible .vsl-play { transform: translate(-50%, -50%) scale(1.06); }
+  .vsl.soon .vsl-play { background: transparent; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--aude-accent-ink) 45%, transparent); }
+  .vsl.soon .vsl-play::after { border-left-color: color-mix(in srgb, var(--aude-accent-ink) 55%, transparent); }
+  .vsl-line { position: absolute; left: 0; right: 0; bottom: clamp(16px, 5%, 40px); margin: 0; padding: 0 20px; text-align: center; font-size: clamp(15px, 1.6vw, 19px); color: color-mix(in srgb, var(--aude-accent-ink) 82%, transparent); }
+  .vsl-line b { font-weight: 500; color: var(--aude-accent-ink); }
 
   .p-sec { padding: clamp(48px, 8vh, 96px) 0; border-top: 1px solid var(--aude-line); }
   .p-h2 { font-family: var(--aude-font-display); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; font-size: clamp(28px, 3.2vw, 40px); margin: 0 0 28px; }
@@ -39,8 +45,20 @@
   .stages b { display: block; font-family: var(--aude-font-display); font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.02em; line-height: 1.1; }
   .stages span { display: block; font-size: .9375rem; color: var(--aude-ink-soft); margin-top: 6px; text-wrap: pretty; }
   .stages li:last-child b { color: var(--aude-accent); }
-  .failed { margin: 28px 0 0; font-size: .9375rem; color: var(--aude-ink-soft); max-width: 62ch; }
-  .failed a { color: var(--aude-ink); }
+  .stages a { display: block; text-decoration: none; color: inherit; }
+  .stages a b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+  .stages a:hover b { color: var(--aude-accent); text-decoration-color: currentColor; }
+  .week { margin: 44px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .week > div { border-top: 1px solid var(--aude-ink); padding-top: 14px; }
+  .week h3 { font-family: var(--aude-font-display); font-weight: 500; font-size: 1.125rem; letter-spacing: -0.01em; margin: 0 0 12px; }
+  .week ul { list-style: none; margin: 0 0 14px; padding: 0; }
+  .week li { padding: 7px 0; }
+  .week li + li { border-top: 1px solid var(--aude-line); }
+  .week s { display: block; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+  .week li span { display: block; font-size: .875rem; color: var(--aude-ink-soft); }
+  .week p { margin: 0 0 10px; color: var(--aude-ink-soft); max-width: 34ch; text-wrap: pretty; }
+  .week p b { font-family: var(--aude-font-display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--aude-ink); font-variant-numeric: tabular-nums; }
+  .week a { font-size: .9375rem; color: var(--aude-ink); text-underline-offset: .16em; }
 
   .ledger { margin: 0; }
   .ledger > div { display: grid; grid-template-columns: 10rem 18rem 1fr; gap: 8px 24px; align-items: baseline; padding: 18px 0; }
@@ -50,19 +68,37 @@
   .ledger dd { margin: 0; }
   .ledger .src { font-size: .8125rem; color: var(--aude-ink-soft); }
 
+  .p-go { background: var(--aude-accent); color: var(--aude-accent-ink); padding: clamp(72px, 14vh, 152px) 0; }
+  .p-go h2 { font-family: var(--aude-font-display); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(40px, 6.4vw, 84px); margin: 0; max-width: 14ch; text-wrap: balance; }
+  .p-go p { font-size: clamp(17px, 1.6vw, 20px); margin: 20px 0 0; max-width: 40ch; color: color-mix(in srgb, var(--aude-accent-ink) 80%, transparent); }
+  .go-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-top: clamp(32px, 5vh, 52px); }
+  .go-main { display: inline-flex; align-items: center; gap: .6em; min-height: 72px; padding: 0 40px; border-radius: 999px; background: var(--aude-accent-ink); color: var(--aude-accent); font-family: var(--aude-font-display); font-weight: 500; font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.01em; text-decoration: none; transition: transform .2s ease; }
+  .go-main:hover { color: var(--aude-accent); transform: translateY(-2px); }
+  .go-alt { color: var(--aude-accent-ink); font-size: 1.0625rem; font-weight: 500; }
+  .go-alt:hover { color: var(--aude-accent-ink); text-decoration-thickness: 2px; }
+
   .work { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
   .work a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 20px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--aude-ink) 18%, transparent); text-decoration: none; font-weight: 500; }
   .work a:hover { border-color: var(--aude-ink); color: var(--aude-ink); }
+  .work .gh a { background: var(--aude-ink); color: var(--aude-bg); border-color: var(--aude-ink); }
+  .work .gh a:hover { color: var(--aude-bg); background: color-mix(in srgb, var(--aude-ink) 85%, var(--aude-bg)); }
+  .work-note { margin: 16px 0 0; font-size: .875rem; color: var(--aude-ink-soft); }
 
   @media (max-width: 860px) {
     .p-hero .wrap { grid-template-columns: 1fr; }
-    .p-nox img { max-width: 260px; margin: 0 auto; }
-    .p-nox figcaption { text-align: center; }
+    .p-nox img { max-width: 340px; }
+    .go-main { min-height: 64px; padding: 0 30px; }
+  }
+  @media (max-width: 520px) {
+    .vsl.soon .vsl-play { top: 40%; }
+    .vsl-line { font-size: 14px; bottom: 14px; }
     .stages { grid-template-columns: 1fr; gap: 14px; }
-    .stages li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; align-items: baseline; }
+    .week { grid-template-columns: 1fr; gap: 28px; }
+    .stages a { display: grid; grid-template-columns: 8.75rem 1fr; gap: 12px; align-items: baseline; }
     .stages span { margin-top: 0; }
     .ledger > div { grid-template-columns: 1fr; gap: 4px; }
   }
+  @media (prefers-reduced-motion: reduce) { .vsl-play, .go-main { transition: none; } }
 </style>
 </head>
 <body>
@@ -76,6 +112,7 @@
       <a href="process/ideas.html">Ideas dropped</a>
       <a href="process/research.html">Research</a>
       <a href="process/ai.html">AI</a>
+      <a href="https://github.com/brenodesc-cpu/aude-2035" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
 </header>
@@ -86,36 +123,72 @@
       <div>
         <p class="p-by">Breno Cavalcanti, for the Norte Compass case, December 2026</p>
         <h1 class="p-q">
-          <span>Cars took the effort out of the body, and the gym was born.</span>
+          <span>Modernity took the effort out of the body, and the gym was born.</span>
           <span>Agents are taking it out of the mind.</span>
           <span class="q-last">What is born next?</span>
         </h1>
         <p class="p-a"><b>Aude</b>, the wearable for your brain, with gyms to train it.</p>
-        <div class="p-acts">
-          <a class="p-btn solid" href="aude/index.html">Visit Aude in 2035</a>
-          <!-- Replace this span with <a class="p-btn line" href="VIDEO_URL">Watch the video (3 min)</a> when the video is uploaded. -->
-          <span class="p-btn wait" id="video">Video: link coming</span>
-        </div>
       </div>
       <figure class="p-nox">
-        <img src="img/nox-aude.svg" alt="Nox, Norte's star character, wearing the Aude piece behind the ear" width="380" height="447">
+        <img src="img/nox-aude.svg" alt="Nox, Norte's star character, wearing the Aude piece behind the ear" width="380" height="447" fetchpriority="high">
         <figcaption>Nox, from Norte, wearing an Aude.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="p-video" aria-label="Video">
+    <div class="wrap">
+      <!-- VIDEO: to put the video in, paste the YouTube id into VIDEO_ID in the script at the end of this page.
+           Example: for https://www.youtube.com/watch?v=abc123XYZ00 the id is abc123XYZ00.
+           Empty id = the "Coming soon" poster below. Nothing else needs to change. -->
+      <div class="vsl soon" id="video">
+        <span class="vsl-play" aria-hidden="true"></span>
+        <p class="vsl-line"><b>Video:</b> 3 minutes on how I got here. Coming soon.</p>
+      </div>
     </div>
   </section>
 
   <section class="p-sec" aria-labelledby="how">
     <div class="wrap">
       <h2 class="p-h2" id="how">How I got to Aude, in one week</h2>
-      <svg class="funnel" viewBox="0 0 1000 200" role="img" aria-label="From every trend AI could find, to about ten people, to nineteen ideas dropped, to one conversation, to Aude"><polygon points="0,2.0 20,4.1 40,6.1 60,8.2 80,10.2 100,12.3 120,14.3 140,16.3 160,18.4 180,20.4 200,22.4 220,24.4 240,26.4 260,28.3 280,30.3 300,32.3 320,34.2 340,36.2 360,38.1 380,40.1 400,42.0 420,43.9 440,45.8 460,47.7 480,49.6 500,51.4 520,53.3 540,55.2 560,57.0 580,58.8 600,60.6 620,62.4 640,64.2 660,66.0 680,67.7 700,69.5 720,71.2 740,72.9 760,74.6 780,76.2 800,77.9 820,79.5 840,81.1 860,82.6 880,84.1 900,85.6 920,87.1 940,88.5 940,111.5 920,112.9 900,114.4 880,115.9 860,117.4 840,118.9 820,120.5 800,122.1 780,123.8 760,125.4 740,127.1 720,128.8 700,130.5 680,132.3 660,134.0 640,135.8 620,137.6 600,139.4 580,141.2 560,143.0 540,144.8 520,146.7 500,148.6 480,150.4 460,152.3 440,154.2 420,156.1 400,158.0 380,159.9 360,161.9 340,163.8 320,165.8 300,167.7 280,169.7 260,171.7 240,173.6 220,175.6 200,177.6 180,179.6 160,181.6 140,183.7 120,185.7 100,187.7 80,189.8 60,191.8 40,193.9 20,195.9 0,198.0" class="f-body"/><circle cx="68" cy="43" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="127" cy="35" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="106" cy="79" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="20" cy="101" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="17" cy="88" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="23" cy="29" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="86" cy="152" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="32" cy="53" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="123" cy="168" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="186" cy="36" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="165" cy="70" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="36" cy="35" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="66" cy="152" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="43" cy="114" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="125" cy="81" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="109" cy="32" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="67" cy="114" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="92" cy="68" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="153" cy="129" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="105" cy="159" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="141" cy="68" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="37" cy="98" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="17" cy="129" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="148" cy="111" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="114" cy="93" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="161" cy="165" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="95" cy="126" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="79" cy="127" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="21" cy="147" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="60" cy="86" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="75" cy="162" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="182" cy="51" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="52" cy="97" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="116" cy="63" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="182" cy="127" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="172" cy="140" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="81" cy="84" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="29" cy="123" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="48" cy="43" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="71" cy="27" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="10" cy="39" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="28" cy="77" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="15" cy="166" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="94" cy="97" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="72" cy="62" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="159" cy="51" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="14" cy="179" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="105" cy="45" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="105" cy="175" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="40" cy="146" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="106" cy="144" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="15" cy="61" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="57" cy="132" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="182" cy="93" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="179" cy="169" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="161" cy="97" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="128" cy="146" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="145" cy="97" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="140" cy="51" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="34" cy="17" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="55" cy="66" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="34" cy="170" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="89" cy="49" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="136" cy="157" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="180" cy="66" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="50" cy="176" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="188" cy="146" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="140" cy="28" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="113" cy="131" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="19" cy="48" r="4.2" class="f-dot" style="opacity:0.3"/><circle cx="266" cy="76" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="347" cy="77" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="300" cy="62" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="272" cy="41" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="255" cy="39" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="342" cy="106" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="244" cy="97" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="378" cy="60" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="357" cy="93" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="299" cy="139" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="281" cy="101" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="334" cy="153" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="272" cy="141" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="283" cy="82" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="220" cy="51" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="223" cy="132" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="256" cy="58" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="225" cy="145" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="367" cy="118" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="263" cy="95" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="257" cy="158" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="385" cy="105" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="210" cy="84" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="295" cy="100" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="211" cy="68" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="226" cy="87" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="218" cy="36" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="315" cy="103" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="342" cy="134" r="4.2" class="f-dot" style="opacity:0.38"/><circle cx="315" cy="145" r="4.2" class="f-dot" style="opacity:0.38"/><path d="M529 110l8 8M537 110l-8 8" class="f-x"/><path d="M447 55l8 8M455 55l-8 8" class="f-x"/><path d="M430 83l8 8M438 83l-8 8" class="f-x"/><path d="M425 127l8 8M433 127l-8 8" class="f-x"/><path d="M507 106l8 8M515 106l-8 8" class="f-x"/><path d="M494 57l8 8M502 57l-8 8" class="f-x"/><path d="M550 113l8 8M558 113l-8 8" class="f-x"/><path d="M525 64l8 8M533 64l-8 8" class="f-x"/><path d="M539 78l8 8M547 78l-8 8" class="f-x"/><path d="M419 74l8 8M427 74l-8 8" class="f-x"/><path d="M539 130l8 8M547 130l-8 8" class="f-x"/><path d="M495 87l8 8M503 87l-8 8" class="f-x"/><path d="M492 111l8 8M500 111l-8 8" class="f-x"/><path d="M508 59l8 8M516 59l-8 8" class="f-x"/><path d="M567 76l8 8M575 76l-8 8" class="f-x"/><path d="M582 124l8 8M590 124l-8 8" class="f-x"/><path d="M409 92l8 8M417 92l-8 8" class="f-x"/><path d="M554 128l8 8M562 128l-8 8" class="f-x"/><path d="M444 136l8 8M452 136l-8 8" class="f-x"/><circle cx="648" cy="104" r="4.2" class="f-dot" style="opacity:0.7"/><circle cx="781" cy="89" r="4.2" class="f-dot" style="opacity:0.7"/><circle cx="758" cy="100" r="4.2" class="f-dot" style="opacity:0.7"/><circle cx="770" cy="106" r="4.2" class="f-dot" style="opacity:0.7"/><line x1="200" y1="26" x2="200" y2="174" class="f-sep"/><line x1="400" y1="46" x2="400" y2="154" class="f-sep"/><line x1="600" y1="65" x2="600" y2="135" class="f-sep"/><line x1="800" y1="82" x2="800" y2="118" class="f-sep"/><path d="M948 78 A26 26 0 0 1 948 122" class="f-piece"/></svg>
+      <svg class="funnel" viewBox="0 0 1000 200" role="img" aria-label="From every trend AI could find, to about ten people, to nineteen ideas dropped, to Aude"><polygon class="f-body" points="0,2.0 20,4.2 40,6.3 60,8.3 80,10.3 100,12.3 120,14.2 140,16.2 160,18.1 180,20.0 200,21.9 220,23.8 240,25.6 260,27.5 280,29.4 300,31.2 320,33.1 340,34.9 360,36.8 380,38.6 400,40.4 420,42.2 440,44.1 460,45.9 480,47.7 500,49.5 520,51.3 540,53.1 560,54.9 580,56.7 600,58.5 620,60.3 640,62.0 660,63.8 680,65.6 700,67.4 720,69.1 740,70.9 760,72.7 780,74.4 800,76.2 820,78.0 840,79.7 860,81.5 880,83.2 900,85.0 920,86.8 940,88.5 940,111.5 920,113.2 900,115.0 880,116.8 860,118.5 840,120.3 820,122.0 800,123.8 780,125.6 760,127.3 740,129.1 720,130.9 700,132.6 680,134.4 660,136.2 640,138.0 620,139.7 600,141.5 580,143.3 560,145.1 540,146.9 520,148.7 500,150.5 480,152.3 460,154.1 440,155.9 420,157.8 400,159.6 380,161.4 360,163.2 340,165.1 320,166.9 300,168.8 280,170.6 260,172.5 240,174.4 220,176.2 200,178.1 180,180.0 160,181.9 140,183.8 120,185.8 100,187.7 80,189.7 60,191.7 40,193.7 20,195.8 0,198.0"/><line x1="44" y1="48" x2="128" y2="48" class="f-x"/><line x1="44" y1="69" x2="112" y2="69" class="f-x"/><line x1="44" y1="90" x2="128" y2="90" class="f-x"/><line x1="44" y1="111" x2="112" y2="111" class="f-x"/><line x1="44" y1="132" x2="128" y2="132" class="f-x"/><line x1="44" y1="153" x2="112" y2="153" class="f-x"/><circle cx="242" cy="57" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="303" cy="52" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="282" cy="84" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="193" cy="101" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="195" cy="45" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="261" cy="139" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="205" cy="64" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="299" cy="151" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="364" cy="54" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="342" cy="78" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="209" cy="50" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="239" cy="139" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="216" cy="111" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="301" cy="86" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="284" cy="49" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="240" cy="111" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="266" cy="76" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="330" cy="122" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="280" cy="144" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="318" cy="77" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="210" cy="99" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="189" cy="123" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="324" cy="108" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="311" cy="111" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="290" cy="95" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="338" cy="147" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="270" cy="120" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="254" cy="121" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="193" cy="136" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="234" cy="89" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="292" cy="73" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="183" cy="89" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="359" cy="120" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="349" cy="129" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="255" cy="88" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="221" cy="57" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="182" cy="53" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="201" cy="82" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="187" cy="150" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="269" cy="98" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="246" cy="71" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="336" cy="64" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="213" cy="135" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="248" cy="42" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="187" cy="70" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="230" cy="124" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="360" cy="95" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="356" cy="150" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="338" cy="98" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="303" cy="134" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="257" cy="154" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="317" cy="64" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="206" cy="36" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="229" cy="74" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="206" cy="154" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="264" cy="62" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="286" cy="130" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="357" cy="75" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="223" cy="158" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="366" cy="134" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="316" cy="47" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="194" cy="165" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="229" cy="39" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="255" cy="101" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="315" cy="142" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="332" cy="135" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="286" cy="115" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="298" cy="121" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="273" cy="41" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="368" cy="109" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="277" cy="63" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="318" cy="95" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="532" cy="110" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="445" cy="61" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="564" cy="76" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="480" cy="87" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="447" cy="121" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="514" cy="85" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="496" cy="92" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="423" cy="69" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="431" cy="136" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="561" cy="133" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="476" cy="71" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="436" cy="79" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="498" cy="130" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="531" cy="94" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="469" cy="102" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="462" cy="86" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="404" cy="79" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="486" cy="110" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="398" cy="120" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="559" cy="98" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="501" cy="62" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="465" cy="136" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="546" cy="124" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="567" cy="114" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="512" cy="120" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="448" cy="97" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="545" cy="81" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="447" cy="139" r="4.2" class="f-dot" style="opacity:.42"/><path d="M685 84l8 8M693 84l-8 8" class="f-x"/><path d="M638 92l8 8M646 92l-8 8" class="f-x"/><path d="M714 111l8 8M722 111l-8 8" class="f-x"/><path d="M637 119l8 8M645 119l-8 8" class="f-x"/><path d="M624 74l8 8M632 74l-8 8" class="f-x"/><path d="M610 90l8 8M618 90l-8 8" class="f-x"/><path d="M754 106l8 8M762 106l-8 8" class="f-x"/><path d="M728 81l8 8M736 81l-8 8" class="f-x"/><path d="M714 92l8 8M722 92l-8 8" class="f-x"/><path d="M664 89l8 8M672 89l-8 8" class="f-x"/><path d="M764 87l8 8M772 87l-8 8" class="f-x"/><path d="M661 110l8 8M669 110l-8 8" class="f-x"/><path d="M741 94l8 8M749 94l-8 8" class="f-x"/><path d="M606 73l8 8M614 73l-8 8" class="f-x"/><path d="M601 110l8 8M609 110l-8 8" class="f-x"/><path d="M682 109l8 8M690 109l-8 8" class="f-x"/><path d="M618 121l8 8M626 121l-8 8" class="f-x"/><path d="M654 74l8 8M662 74l-8 8" class="f-x"/><path d="M772 106l8 8M780 106l-8 8" class="f-x"/><line x1="170" y1="23" x2="170" y2="177" class="f-sep"/><line x1="380" y1="43" x2="380" y2="157" class="f-sep"/><line x1="590" y1="62" x2="590" y2="138" class="f-sep"/><line x1="790" y1="79" x2="790" y2="121" class="f-sep"/><circle cx="905" cy="100" r="6" class="f-dot" style="opacity:.9"/><path d="M948 78 A26 26 0 0 1 948 122" class="f-piece"/></svg>
       <ol class="stages">
-        <li><b>Every trend</b><span>AI listed every 2035 trend it could find, in separate chats</span></li>
-        <li><b>10 people</b><span>I talked to about ten people about the future</span></li>
-        <li><b>19 ideas</b><span>dropped, each with the reason it fell</span></li>
-        <li><b>Nov 28</b><span>Talking to Grok: nothing measures the mind the way blood pressure measures the body</span></li>
-        <li><b>Aude</b><span>the idea closest to what I already build: an app that measures where people's time goes</span></li>
+        <li><a href="process/research.html#premises"><b>My premises</b><span>six things I assumed about 2035, at the start of the week</span></a></li>
+        <li><a href="process/research.html#trends"><b>28 trends</b><span>mapped with AI in six themes, each with a source</span></a></li>
+        <li><a href="process/ideas.html#conversations"><b>10 people</b><span>the premises taken into talks, and into Claude, Grok and ChatGPT</span></a></li>
+        <li><a href="process/ideas.html#dropped"><b>19 ideas</b><span>crossed with the premises and dropped one by one</span></a></li>
+        <li><a href="aude/index.html"><b>Aude</b><span>what was left, after I attacked it too</span></a></li>
       </ol>
-      <p class="failed">What failed: eleven AI agents brought me five companies and I rejected all five as shallow, and a US$ 120 billion market with no math behind it, which I rebuilt as people times price. <a href="process/ai.html">How I used AI</a></p>
+      <!-- SLOT:process -->
+      <div class="week">
+        <div>
+          <h3>Ideas that fell</h3>
+          <ul>
+            <li><s>Rare-metal mining</s><span>hundreds of millions before the first sale</span></li>
+            <li><s>Energy for AI</s><span>obvious in 2026, heavy on capital</span></li>
+            <li><s>Security for ordinary people</s><span>grows only by hiring</span></li>
+            <li><s>A league of thinking games</s><span>a logic test again</span></li>
+            <li><s>A firm run like a teaching hospital</s><span>copied in a year</span></li>
+          </ul>
+          <a href="process/ideas.html#dropped">All 19, and ten more from conversations</a>
+        </div>
+        <div>
+          <h3>Then I attacked Aude</h3>
+          <p><b>27</b> of my <b>1,739</b> notes on Y Combinator and Paul Graham, turned against the thesis.</p>
+          <p>It moved the gyms from the business to the proof that training works.</p>
+          <a href="process/research.html#yc">What each note said against it</a>
+        </div>
+        <div>
+          <h3>Where AI failed</h3>
+          <ul>
+            <li><s>Five companies from eleven agents</s><span>all shallow, none followed my line</span></li>
+            <li><s>A US$ 120 billion market</s><span>no count behind it, rebuilt as people times price</span></li>
+            <li><s>&ldquo;Measuring brain age is new&rdquo;</s><span>Muse and Neurable already sell it</span></li>
+          </ul>
+          <a href="process/ai.html#wrong">All nine failures</a>
+        </div>
+      </div>
+      <!-- /SLOT:process -->
     </div>
   </section>
 
@@ -123,47 +196,81 @@
     <div class="wrap">
       <h2 class="p-h2" id="brief">The case on one page</h2>
       <dl class="ledger">
+        <!-- SLOT:problem -->
         <div>
           <dt>The problem</dt>
-          <dd class="big">28.4% to 22.4%</dd>
-          <dd>After three months with AI, doctors found fewer lesions on their own. <span class="src"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">The Lancet Gastroenterology &amp; Hepatology, 2025</a></span></dd>
+          <dd class="big">1 in 4 adults, every day</dd>
+          <dd>In the US, 24% of adults already use an AI chatbot daily. The first studies measure what stays in the head: 83% could not quote the essay they had just written with ChatGPT, and students who practiced math with it scored 17% lower without it. <span class="src"><a href="https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/">Pew, 2026</a>, <a href="https://arxiv.org/abs/2506.08872">MIT, 2025, preprint</a>, <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">PNAS, 2025</a>, <a href="aude/index.html#problem">how it started, in 2025 and 2026</a></span></dd>
+        </div>
+        <!-- /SLOT:problem -->
+        <div>
+          <dt>The pain</dt>
+          <dd class="big">No one feels it slip</dd>
+          <dd>People suspect their mind is getting slower since the agent does everything, and cannot know. In a sleep study, two weeks at 6 hours a night cut performance as much as up to two nights awake, and people rated themselves only a little sleepier. <span class="src"><a href="https://academic.oup.com/sleep/article/26/2/117/2709164">Van Dongen, Sleep, 2003</a></span></dd>
         </div>
         <div>
           <dt>Who it is for</dt>
-          <dd class="big">25 to 40</dd>
-          <dd>People whose job became approving what an agent did, and who can no longer check it.</dd>
+          <dd class="big">Anyone with an agent</dd>
+          <dd>First, adults of 30 to 50 who already pay for a health number and have seen a parent's mind decline.</dd>
         </div>
         <div>
           <dt>What it does</dt>
-          <dd class="big">Load, Rest, Form</dd>
-          <dd>A clip behind the ear gives three numbers every morning and a training plan. The gym adds classes of 16 with no agents in the room. <span class="src"><a href="aude/how-it-works.html">How it works</a></span></dd>
+          <dd class="big">Form, Rest, Load</dd>
+          <dd>A 3-minute check every morning gives Form. The piece behind the ear reads last night's sleep, and Load counts the training you did. The gym adds classes of 16 with no agents in the room. <span class="src"><a href="aude/how-it-works.html">How the piece works</a></span></dd>
+        </div>
+        <div>
+          <dt>What you get</dt>
+          <dd class="big">A mind in shape</dd>
+          <dd>Fit for the decisions that are yours. People go to the gym so the body does not waste away, and they keep the car.</dd>
+        </div>
+        <div>
+          <dt>How it sells</dt>
+          <dd class="big">The first number is free</dd>
+          <dd>Your agent offers the 3-minute check. The number makes people want the membership, as the assessment does at a gym. <span class="src"><a href="aude/check.html">Take a 40-second sample</a></span></dd>
+        </div>
+        <div>
+          <dt>Why people pay</dt>
+          <dd class="big">9 million already do</dd>
+          <dd>That many pay Oura or WHOOP for a daily health number, and 85% of Oura's members still pay after a year. 91% of Americans over 45 would take a simple test for memory loss. <span class="src"><a href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura filing, 2026</a>, <a href="https://thenextweb.com/news/whoop-series-g-575m-valuation-ipo-health-platform">WHOOP, 2026</a>, <a href="https://www.alz.org/news/2025/facts-figures-report-alzheimers-treatment">Alzheimer's Association, 2025</a></span></dd>
         </div>
         <div>
           <dt>Price</dt>
-          <dd class="big">US$ 9 a month</dd>
-          <dd>Mailed worldwide. R$ 149 with the gym, in São Paulo first. <span class="src"><a href="aude/membership.html">Membership</a></span></dd>
+          <dd class="big">US$ 29 a month</dd>
+          <dd>In 2035 money, about US$ 23 in 2026 dollars at 2.5% inflation a year. US$ 89 with the gym, in São Paulo first. <span class="src"><a href="aude/membership.html">Membership</a></span></dd>
         </div>
         <div>
           <dt>Market</dt>
-          <dd class="big">US$ 7 billion a year</dd>
-          <dd>900 million AI-exposed workers, 7% of them members, US$ 108 a year each, from the clip alone. <span class="src"><a href="https://news.un.org/en/story/2025/05/1163486">ILO, 2025</a>, <a href="https://sgbonline.com/hfa-report-gyms-driving-double-digit-revenue-global-growth-in-2025/">HFA, 2026</a>, <a href="aude/business.html">the full count</a></span></dd>
+          <dd class="big">US$ 6.3 billion a year</dd>
+          <dd>900 million AI-exposed workers, 2% of them members, US$ 348 a year each, from the piece alone. <span class="src"><a href="https://news.un.org/en/story/2025/05/1163486">ILO, 2025</a>, <a href="aude/business.html">the full count</a></span></dd>
         </div>
         <div>
           <dt>Why 2035</dt>
           <dd class="big">Niche to everyone</dd>
-          <dd>In 2026 brain sensors sell to people who meditate. By 2035 agents do most of the thinking, and the loss is everyone's. <span class="src"><a href="aude/story.html">The road, in 13 headlines</a></span></dd>
+          <dd>In 2026 ear-worn brain sensors sell for US$ 400 to 500, as a niche. By 2035 agents do most of the thinking, and the loss is everyone's. <span class="src"><a href="aude/story.html">The road, in 13 headlines</a></span></dd>
         </div>
         <div>
           <dt>Agents</dt>
           <dd class="big">Do less</dd>
-          <dd>Your agent reads Aude for you, and Aude asks it to stay quiet while you train. <span class="src"><a href="aude/agents.html">Aude for agents</a></span></dd>
+          <dd>Your agent reads Aude for you, offers the check, and stays quiet while you train. <span class="src"><a href="aude/agents.html">Aude for agents</a></span></dd>
         </div>
         <div>
           <dt>What could kill it</dt>
           <dd class="big">3 risks</dd>
-          <dd>The clip reads too little, the training doesn't move Form, or a big company copies it. <span class="src"><a href="aude/business.html#risks">The answers</a></span></dd>
+          <dd>People stop paying for a score, training does not move Form, or a big company copies it. <span class="src"><a href="aude/business.html#risks">The answers</a></span></dd>
         </div>
       </dl>
+    </div>
+  </section>
+
+  <section class="p-go" aria-labelledby="go">
+    <div class="wrap">
+      <h2 id="go">Now see Aude, as it stands in 2035.</h2>
+      <p>The company's site, written from 2035, and a prototype of the app.</p>
+      <div class="go-acts">
+        <a class="go-main" href="aude/index.html">Visit Aude in 2035 <span aria-hidden="true">→</span></a>
+        <a class="go-alt" href="aude/check.html">Take the 40-second check</a>
+        <a class="go-alt" href="aude/app.html">Try the app</a>
+      </div>
     </div>
   </section>
 
@@ -176,7 +283,9 @@
         <li><a href="process/research.html">Research</a></li>
         <li><a href="process/ai.html">How I used AI</a></li>
         <li><a href="brand/index.html">Brand book</a></li>
+        <li class="gh"><a href="https://github.com/brenodesc-cpu/aude-2035" rel="noopener">All the code, open on GitHub ↗</a></li>
       </ul>
+      <p class="work-note">The repository is public under the MIT license.</p>
     </div>
   </section>
 </main>
@@ -187,6 +296,37 @@
     <p>Nox is Norte's character, drawn here wearing an Aude as a tribute.</p>
   </div>
 </footer>
+
+<script>
+  // The one edit: paste the YouTube video id between the quotes. Leave it empty to show "Coming soon".
+  const VIDEO_ID = "";
+
+  (function () {
+    const box = document.getElementById('video');
+    if (!VIDEO_ID || !box) return;
+    const id = encodeURIComponent(VIDEO_ID);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'vsl';
+    btn.id = 'video';
+    btn.setAttribute('aria-label', 'Play the video: 3 minutes on how I got here');
+    btn.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy"><span class="vsl-play" aria-hidden="true"></span>';
+    btn.addEventListener('click', function () {
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      frame.title = 'Breno Cavalcanti: how I got to Aude';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      const wrap = document.createElement('div');
+      wrap.className = 'vsl';
+      wrap.id = 'video';
+      wrap.appendChild(frame);
+      btn.replaceWith(wrap);
+      frame.focus();
+    }, { once: true });
+    box.replaceWith(btn);
+  })();
+</script>
 
 </body>
 </html>

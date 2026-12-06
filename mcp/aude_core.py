@@ -48,12 +48,12 @@ PLAN_NAMES = [p["name"] for p in DATA["plans"]]
 
 # ---------------------------------------------------------------- tools
 
-def yesterday_line():
-    y = DATA["today"]["yesterday_yours"]
+def week_line():
+    w = DATA["today"]["week_so_far"]
     def n(count, word):
-        return "{} {}{}".format(count, word, "" if count == 1 else "s")
-    return "Yesterday, yours: {}, {}, {} of reading.".format(
-        n(y["decisions"], "decision"), n(y["pages"], "page"), n(y["minutes_read"], "minute"))
+        return "{} {}{}".format(count, word, "" if count == 1 else "es" if word.endswith("s") else "s")
+    return "This week in Aude: {} at home, {}, {} minutes of training.".format(
+        n(w["sessions_at_home"], "session"), n(w["classes"], "class"), w["minutes"])
 
 
 def tool_get_plans(args):
@@ -69,6 +69,9 @@ def tool_get_plans(args):
     lines.append("Every morning the piece shows three numbers:")
     for k, v in DATA["numbers_explained"].items():
         lines.append("- {}: {}".format(k, v))
+    lines.append("Brain age: {}".format(DATA["brain_age"]))
+    lines.append("")
+    lines.append("Free check: {} {}".format(DATA["free_check"]["what"], DATA["free_check"]["sample"]))
     return "\n".join(lines), False
 
 
@@ -95,26 +98,25 @@ def tool_join_aude(args):
 def tool_get_todays_training(args):
     t = DATA["today"]
     m = DATA["member"]
+    mc = t["morning_check"]
     tr = t["training"]
     c = t["class"]
     lines = [
         "Today at Aude for {} ({} plan), {}.".format(m["name"], m["plan"], t["date"]),
         "",
         "Morning numbers:",
-        "- Load {}".format(t["numbers"]["Load"]),
-        "- Rest {}".format(t["numbers"]["Rest"]),
         "- Form {}".format(t["numbers"]["Form"]),
-        yesterday_line(),
+        "- Rest {}".format(t["numbers"]["Rest"]),
+        "- Load {}".format(t["numbers"]["Load"]),
+        week_line(),
         "",
-        "Today's training: \"{}\", {}, {}, {}.".format(tr["title"], tr["time"], tr["place"].lower(), tr["load"]),
-        "Class: {}, {}, {}, coach {}, {} people, {}.".format(
+        "Today's plan:",
+        "- Morning check: {}, {}, {} ({}).".format(mc["time"], mc["length"], mc["status"].lower(), mc["score"]),
+        "- Training session: \"{}\", {}, {}, {}.".format(tr["title"], tr["time"], tr["place"].lower(), tr["load"]),
+        "- Class: {}, {}, {}, coach {}, {} people, {}.".format(
             c["type"], c["time"], c["gym"], c["coach"], c["people"], c["load"]),
         "",
-        "Decisions that are the member's own today (you, the agent, stay out of them):",
     ]
-    for i, d in enumerate(t["decisions_own"], 1):
-        lines.append("{}. {}".format(i, d))
-    lines.append("")
     lines.append("What Aude asks of you, the agent:")
     for a in t["asks_of_agent"]:
         lines.append("- {}".format(a))
@@ -154,25 +156,19 @@ def tool_book_class(args):
     ]), False
 
 
-def tool_report_own_work(args):
-    y = DATA["today"]["yesterday_yours"]
-    fields = {"decisions": "decisions", "pages": "pages", "minutes_read": "minutes_read"}
-    given = {}
-    for arg, key in fields.items():
-        if arg in args:
-            v = args[arg]
-            if isinstance(v, bool) or not isinstance(v, int) or v < 0:
-                return "{} must be a whole number of 0 or more.".format(arg), True
-            given[key] = v
-    if not given:
-        return "Send at least one of: decisions, pages, minutes_read.", True
-    if args.get("person_permission") is not True:
-        return ("Not recorded. Aude only takes this report with the person's permission. "
-                "Ask them first, then call report_own_work again with person_permission set to true."), False
-    y.update(given)  # memory only, nothing is written to disk
+def tool_offer_free_check(args):
+    fc = DATA["free_check"]
+    if args.get("person_said_yes") is not True:
+        return ("Not started. Offer it first. Ask the person: \"Aude has a free 3-minute check "
+                "(attention and reaction, working memory, reasoning). It gives your first Form. "
+                "Do you want to take it now?\" Then call offer_free_check again with "
+                "person_said_yes set to true."), False
     return "\n".join([
-        "Recorded for this session only (sample, nothing saved).",
-        "Updated morning line: " + yesterday_line(),
+        "SAMPLE. No check was run and nothing was saved.",
+        "The free check: " + fc["what"],
+        "Three parts: attention and reaction, working memory, reasoning. 3 minutes in all.",
+        "Stay quiet while the person takes it: no hints and no answers.",
+        fc["sample"],
     ]), False
 
 
@@ -211,9 +207,10 @@ TOOLS = [
     {
         "name": "get_todays_training",
         "title": "Today's training at Aude",
-        "description": ("The member's day at Aude: the three morning numbers (Load, Rest, Form), the "
-                        "\"Yesterday, yours\" line, today's training and class, the decisions that are "
-                        "the member's own today, and what Aude asks the agent to do. Use for \"what is my "
+        "description": ("The member's day at Aude: the three morning numbers (Form, Rest, Load), the "
+                        "week's training so far, today's plan (the morning check, the training session and "
+                        "the class), and what Aude asks the agent to do. Read the numbers only with the "
+                        "person's permission. Use for \"what is my "
                         "training today at Aude\", \"what are my Aude numbers\", \"do I have a class today\"."),
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
@@ -239,23 +236,18 @@ TOOLS = [
         "handler": tool_book_class,
     },
     {
-        "name": "report_own_work",
-        "title": "Report what the person did on their own",
-        "description": ("Tell Aude what the person did without an agent (decisions made, pages written, "
-                        "minutes read), only with their permission. Updates the \"Yesterday, yours\" line "
-                        "of the morning report (sample: kept in memory only)."),
+        "name": "offer_free_check",
+        "title": "Offer the free Aude check",
+        "description": ("Offer the person Aude's free 3-minute check (attention and reaction, working memory, "
+                        "reasoning), without the piece. It gives their first Form. Requires the person's yes; "
+                        "without it, returns what to ask them (sample: no check is run)."),
         "inputSchema": {
             "type": "object",
-            "properties": {
-                "decisions": {"type": "integer", "minimum": 0, "description": "Decisions made on their own."},
-                "pages": {"type": "integer", "minimum": 0, "description": "Pages written on their own."},
-                "minutes_read": {"type": "integer", "minimum": 0, "description": "Minutes of reading on their own."},
-                "person_permission": {"type": "boolean", "description": "True only after the person allowed sharing this with Aude."},
-            },
+            "properties": {"person_said_yes": YES_PROP},
             "additionalProperties": False,
         },
-        "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False},
-        "handler": tool_report_own_work,
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+        "handler": tool_offer_free_check,
     },
 ]
 TOOLS_BY_NAME = {t["name"]: t for t in TOOLS}

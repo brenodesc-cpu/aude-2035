@@ -8,9 +8,9 @@ It runs two ways, both with the Python standard library only. `aude_server.py` s
 
 - `get_plans`: what Aude is, the two plans, prices and the three gyms in São Paulo.
 - `join_aude`: sign the person up for a plan. Asks for the person's yes first, and returns a confirmation marked as a sample.
-- `get_todays_training`: the member's three morning numbers, the "Yesterday, yours" line, today's training and class, the decisions that are the member's own today, and what Aude asks the agent to do.
+- `get_todays_training`: the member's three morning numbers (Form, Rest, Load), the week's training so far, today's plan (the morning check, the training session and the class), and what Aude asks the agent to do.
 - `book_class`: book a Strategy, Debate, Writing or Decision class this week. Asks for the person's yes first, and returns a confirmation marked as a sample.
-- `report_own_work`: tell Aude what the person did on their own, with their permission. Updates the "Yesterday, yours" line in memory only.
+- `offer_free_check`: offer the free 3-minute check, without the piece, which gives the person's first Form. Asks for the person's yes first, and returns a sample.
 
 ## Run the test
 
@@ -46,4 +46,4 @@ curl -s https://YOUR-DEPLOYMENT/api/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_todays_training","arguments":{}}}'
 ```
 
-A POST with a request returns JSON, a notification returns 202 with no body, and GET returns 405. Anything `report_own_work` records lives only in the memory of the function instance that handled it.
+A POST with a request returns JSON, a notification returns 202 with no body, and GET returns 405. Nothing is recorded.

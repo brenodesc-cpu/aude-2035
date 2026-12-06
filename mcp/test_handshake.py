@@ -13,7 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SERVER = os.path.join(HERE, "aude_server.py")
 NOTICE = "Sample data from Aude, a fictional company created for the Norte Compass case."
-EXPECTED_TOOLS = ["get_plans", "join_aude", "get_todays_training", "book_class", "report_own_work"]
+EXPECTED_TOOLS = ["get_plans", "join_aude", "get_todays_training", "book_class", "offer_free_check"]
 
 results = []
 
@@ -97,17 +97,18 @@ def main():
 
         r = c.request("tools/call", {"name": "get_plans", "arguments": {}})
         t = text_of(r)
-        check("get_plans", valid_call(r, c.next_id) and "US$ 9" in t and "R$ 149" in t and "Aude Tatuapé" in t)
+        check("get_plans", valid_call(r, c.next_id) and "US$ 29" in t and "US$ 89" in t and "Aude Tatuapé" in t)
 
         r = c.request("tools/call", {"name": "join_aude", "arguments": {"plan": "Aude + Gym", "person_said_yes": True}})
         check("join_aude", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in text_of(r) and "Nothing was charged" in text_of(r))
 
         r = c.request("tools/call", {"name": "get_todays_training", "arguments": {}})
         t = text_of(r)
-        need = ["Load 68", "Rest 84%", "Form −2 years", "Yesterday, yours: 7 decisions, 2 pages, 40 minutes",
-                "Write for 20 minutes on your own", "07:30", "Strategy, 18:30, Aude Paulista, coach Teresa",
-                "Which of two candidates", "move their mother", "Friday's review",
-                "Stay quiet from 07:30", "No drafts and no hints", "Do not prepare a recommendation"]
+        need = ["Form 74", "Rest 84%", "Load 95 minutes this week",
+                "This week in Aude: 3 sessions at home, 1 class, 95 minutes",
+                "Morning check: 07:01, 3 minutes", "Writing session, 20 minutes", "07:30",
+                "Strategy, 18:30, Aude Paulista, coach Teresa",
+                "Stay quiet from 07:30", "No drafts and no hints"]
         missing = [n for n in need if n not in t]
         check("get_todays_training", valid_call(r, c.next_id) and not missing, "missing: %s" % missing)
 
@@ -115,11 +116,11 @@ def main():
         t = text_of(r)
         check("book_class", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in t and "Aude Pinheiros" in t and "Wed 19:00" in t)
 
-        r = c.request("tools/call", {"name": "report_own_work",
-                                     "arguments": {"decisions": 3, "pages": 1, "minutes_read": 25, "person_permission": True}})
-        check("report_own_work", valid_call(r, c.next_id) and "3 decisions, 1 page, 25 minutes" in text_of(r))
-        r = c.request("tools/call", {"name": "get_todays_training", "arguments": {}})
-        check("report_own_work updates the morning line in memory", "Yesterday, yours: 3 decisions" in text_of(r))
+        r = c.request("tools/call", {"name": "offer_free_check", "arguments": {}})
+        check("offer_free_check without yes asks first", valid_call(r, c.next_id) and "Not started" in text_of(r))
+        r = c.request("tools/call", {"name": "offer_free_check", "arguments": {"person_said_yes": True}})
+        t = text_of(r)
+        check("offer_free_check", valid_call(r, c.next_id) and "first Form" in t and "check.html" in t)
 
         # Bad input must not crash the server.
         r = c.request("no/such/method")

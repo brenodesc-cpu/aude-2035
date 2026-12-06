@@ -44,14 +44,45 @@
   .fact-block p { color: var(--aude-ink-soft); margin-top: 8px; max-width: 34ch; }
   .fact-block .src { display: inline-block; margin-top: 14px; }
 
-  /* 3 launch */
-  .dots { margin: clamp(44px, 6vw, 64px) auto 0; width: min(560px, 100%); }
-  .dots svg { display: block; width: 100%; height: auto; }
-  html.js .dots circle { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .5s, transform .6s var(--ease); }
-  html.js .dots.in circle { opacity: 1; transform: none; }
-  .stats { margin-top: clamp(56px, 7vw, 88px); display: flex; justify-content: center; gap: clamp(48px, 10vw, 160px); text-align: center; }
-  .stats .n { font-size: clamp(40px, 4.4vw, 56px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .stats p { color: var(--aude-ink-soft); margin-top: 10px; font-size: 16px; }
+  /* why people pay */
+  .proof { list-style: none; padding: 0; margin: clamp(48px, 6vw, 72px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(24px, 3vw, 48px); text-align: left; }
+  .proof .n { font-size: clamp(40px, 4.4vw, 56px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+  .proof p { color: var(--aude-ink-soft); font-size: 16px; margin-top: 10px; max-width: 30ch; }
+  .proof .src { display: inline-block; margin-top: 8px; font-size: 13px; }
+  @media (max-width: 900px) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .proof { grid-template-columns: minmax(0, 1fr); } }
+
+  /* how it sells: the funnel */
+  .funnel { list-style: none; padding: 0; margin: clamp(48px, 6vw, 72px) 0 0; display: grid; gap: 26px; }
+  .funnel li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 6px clamp(20px, 3vw, 40px); align-items: center; }
+  .funnel .n { font-size: clamp(30px, 3.4vw, 44px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+  .funnel .n small { display: block; font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--aude-ink-soft); margin-top: 6px; }
+  .funnel .bar { height: 26px; width: max(8px, var(--w)); border-radius: 6px; background: var(--aude-accent); transform-origin: left; }
+  .funnel .free .bar { background: color-mix(in srgb, var(--aude-accent) 30%, var(--aude-bg)); }
+  .funnel .gold .bar { background: var(--aude-highlight); }
+  .funnel .t { color: var(--aude-ink-soft); font-size: 15px; margin-top: 8px; }
+  .funnel .t b { color: var(--aude-ink); font-weight: 500; }
+  html.js .funnel .bar { transform: scaleX(0); transition: transform 1.2s var(--ease) .15s; }
+  html.js .funnel.in .bar { transform: none; }
+  .assume { margin-top: clamp(32px, 4vw, 44px); font-size: 15px; color: var(--aude-ink-soft); max-width: 64ch; }
+  .assume .src { font-size: 13px; margin-left: 6px; }
+  @media (max-width: 640px) { .funnel li { grid-template-columns: minmax(0, 1fr); } }
+
+  /* one member, in money */
+  .ledger { list-style: none; padding: 0; margin: clamp(48px, 6vw, 72px) 0 0; border-top: 1px solid var(--aude-line); }
+  .ledger li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 6px clamp(16px, 3vw, 40px); align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--aude-line); }
+  .ledger .k { font-weight: 500; }
+  .ledger .k em { display: block; font-style: normal; font-weight: 400; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--aude-ink-soft); margin-top: 4px; }
+  .ledger .k em.a { color: color-mix(in srgb, var(--aude-highlight) 70%, var(--aude-ink)); }
+  .ledger .m { color: var(--aude-ink-soft); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .ledger .m .src { font-size: 13px; margin-left: 6px; white-space: nowrap; }
+  .ledger .r { font-size: clamp(26px, 2.8vw, 36px); font-weight: 500; letter-spacing: -0.03em; text-align: right; white-space: nowrap; }
+  .ledger li.total .r { color: var(--aude-accent); }
+  .ledger .r small { font-size: .5em; letter-spacing: 0; }
+  @media (max-width: 720px) {
+    .ledger li { grid-template-columns: minmax(0, 1fr) auto; }
+    .ledger .m { grid-column: 1 / -1; grid-row: 2; }
+  }
 
   /* 4 the plan: members per year */
   .growth { list-style: none; padding: 0; margin: clamp(48px, 6vw, 72px) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(10px, 2vw, 28px); align-items: end; }
@@ -109,16 +140,18 @@
   .chain .total .v { color: var(--aude-accent); }
   .chain .total .v span { display: inline-block; padding-bottom: 6px; border-bottom: 4px solid var(--aude-highlight); }
   .chain .total p { color: var(--aude-ink); }
+  .premise { margin-top: 12px; font-size: 13px; }
+  .premise .src { margin-left: 6px; }
   .range { margin-top: clamp(32px, 4vw, 48px); font-size: 16px; color: var(--aude-ink-soft); max-width: 62ch; }
   /* the plan against the market */
   .scale { margin-top: clamp(64px, 8vw, 104px); }
   .scale h3 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; max-width: 30ch; text-wrap: balance; }
   .track63 { position: relative; height: 28px; margin-top: 56px; border-radius: 6px; background: color-mix(in srgb, var(--aude-ink-soft) 14%, transparent); }
-  .track63 .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 9.52%; border-radius: 6px 0 0 6px; background: var(--aude-accent); }
-  .track63 .tick { position: absolute; left: 11.9%; top: -8px; bottom: -8px; width: 3px; border-radius: 2px; background: var(--aude-highlight); }
+  .track63 .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 33.3%; border-radius: 6px 0 0 6px; background: var(--aude-accent); }
+  .track63 .tick { position: absolute; left: 41.7%; top: -8px; bottom: -8px; width: 3px; border-radius: 2px; background: var(--aude-highlight); }
   .track63 .lab { position: absolute; font-size: 15px; line-height: 1.3; white-space: nowrap; }
   .track63 .lab-plan { left: 0; bottom: calc(100% + 10px); }
-  .track63 .lab-now { left: 11.9%; top: calc(100% + 12px); transform: translateX(-12px); color: var(--aude-ink-soft); }
+  .track63 .lab-now { left: 41.7%; top: calc(100% + 12px); transform: translateX(-12px); color: var(--aude-ink-soft); }
   .track63 .lab-all { right: 0; bottom: calc(100% + 10px); color: var(--aude-ink-soft); }
   .scale .srcs { margin-top: 52px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
   .scale .src { font-size: 13px; }
@@ -135,6 +168,8 @@
   }
   @media (max-width: 560px) {
     .track63 .lab-all { display: none; }
+    .track63 .lab-now { white-space: normal; width: 50%; }
+    .scale .srcs { margin-top: 76px; }
   }
 
   /* 7 risks */
@@ -234,8 +269,52 @@
     </div>
   </section>
 
-  <!-- 2 a few gyms teach every piece -->
+  <!-- 2 why people pay -->
   <section class="sec white">
+    <div class="wrap">
+      <h2>People already pay for a number.</h2>
+      <p class="lede">People suspect the agent is slowing their mind, and nothing tells them if it is true.</p>
+      <ul class="proof">
+        <li><div class="n">5M</div><p>pay Oura for a sleep score. About 85% still pay a year on.</p><a class="src" href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura IPO filing, Sep 2026</a></li>
+        <li><div class="n">US$ 1.1B</div><p>WHOOP&rsquo;s yearly bookings, at a US$&nbsp;10.1B valuation.</p><a class="src" href="https://thenextweb.com/news/whoop-series-g-575m-valuation-ipo-health-platform">WHOOP Series G, Mar 2026</a></li>
+        <li><div class="n">13.1M</div><p>pay Duolingo to train a few minutes a day.</p><a class="src" href="https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26share.htm">Duolingo, Q3 2026</a></li>
+        <li><div class="n">33.9M</div><p>Brain Age copies, 19.01M and 14.88M, to 2016 with bundles.</p><a class="src" href="https://www.nintendo.co.jp/ir/en/sale/software/ds.html">Nintendo</a></li>
+        <li><div class="n">91%</div><p>of US adults over 45 would take a simple test. 79% want to know before symptoms.</p><a class="src" href="https://www.alz.org/news/2025/facts-figures-report-alzheimers-treatment">Alzheimer&rsquo;s Association, 2025</a></li>
+        <li><div class="n">49%</div><p>of UK adults fear dementia most.</p><a class="src" href="https://www.ipsos.com/en-uk/just-six-ten-realise-dementia-cause-death-new-ipsos-polling-alzheimers-research-uk-shows">Alzheimer&rsquo;s Research UK, 2023</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 how it sells -->
+  <section class="sec">
+    <div class="wrap">
+      <h2>It sells with a free number.</h2>
+      <p class="lede">Your agent offers a 3-minute check. The Form sells the membership, as a fitness assessment sells a gym.</p>
+      <ol class="funnel" data-reveal aria-label="Launch: 225,000 free checks, 18,000 founding members, 6,000 with the gym">
+        <li class="free"><div class="n">225,000<small>free checks at launch, through agents</small></div><div><div class="bar" style="--w: 100%"></div><p class="t">The connector is live. <a class="src" href="agents.html">For agents</a></p></div></li>
+        <li><div class="n">18,000<small>founding members, US$ 29</small></div><div><div class="bar" style="--w: 8%"></div><p class="t"><b>8% of checks</b>, our assumption</p></div></li>
+        <li class="gold"><div class="n">6,000<small>add the gym, US$ 89</small></div><div><div class="bar" style="--w: 2.7%"></div><p class="t"><b>1 member in 3</b>, our assumption, in São Paulo</p></div></li>
+      </ol>
+      <p class="assume">8% is near Duolingo&rsquo;s paid share, 13.1M of 153.1M monthly users. Credit Karma reached 140M+ members on a free score. <a class="src" href="https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26share.htm">Duolingo</a><a class="src" href="https://www.creditkarma.com/about">Credit Karma</a></p>
+    </div>
+  </section>
+
+  <!-- 4 one member, in money -->
+  <section class="sec white">
+    <div class="wrap">
+      <h2>One member, in money.</h2>
+      <ol class="ledger">
+        <li><div class="k">Price</div><div class="m">US$ 29 &times; 12 months</div><div class="r">US$ 348<small class="muted"> /yr</small></div></li>
+        <li><div class="k">Stay<em class="a">Assumption</em></div><div class="m">Oura keeps 85% a year: 1.35% leave a month, 1&nbsp;&divide;&nbsp;1.35%<a class="src" href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura filing</a></div><div class="r">74 months</div></li>
+        <li><div class="k">Lifetime value</div><div class="m">74 months &times; US$ 29</div><div class="r">US$ 2,150</div></li>
+        <li><div class="k">The piece<em class="a">Assumption</em></div><div class="m">Parts priced like an Oura ring, under 39% of US$ 349. The first one is paid back in month&nbsp;5, and a new one comes every three years.<a class="src" href="https://techinsights.com/ko/node/59803">TechInsights</a></div><div class="r">US$ 136</div></li>
+        <li class="total"><div class="k">Left per member<em class="a">Assumption</em></div><div class="m">US$ 2,150 at Oura&rsquo;s real gross margin, 52%, after parts, shipping, support and servers.<a class="src" href="https://the5krunner.com/2026/09/04/oura-ipo-s1-revenue/">the5krunner</a></div><div class="r">US$ 1,120</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5 a few gyms teach every piece -->
+  <section class="sec">
     <div class="wrap split">
       <figure class="draw fan" data-reveal>
         <svg viewBox="20 20 440 320" role="img" aria-label="One gym feeding what it learns to many members training at home">
@@ -259,34 +338,6 @@
           <p>in the 2040 plan. Each pays back in under three years, half full.</p>
           <a class="src" href="https://alz.org/us-pointer/study-results">U.S. POINTER: guided training beat training alone.</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 launch -->
-  <section class="sec center">
-    <div class="wrap">
-      <h2>18,000 founding members at launch.</h2>
-      <figure class="dots" data-reveal>
-        <svg viewBox="0 0 540 124" role="img" aria-label="18 dots, one per thousand founding members: 12 with the piece only, 6 with the gym">
-          <g class="c-acc">
-            <circle cx="30" cy="32" r="22" style="transition-delay:.00s"/><circle cx="90" cy="32" r="22" style="transition-delay:.04s"/><circle cx="150" cy="32" r="22" style="transition-delay:.08s"/>
-            <circle cx="210" cy="32" r="22" style="transition-delay:.12s"/><circle cx="270" cy="32" r="22" style="transition-delay:.16s"/><circle cx="330" cy="32" r="22" style="transition-delay:.20s"/>
-            <circle cx="390" cy="32" r="22" style="transition-delay:.24s"/><circle cx="450" cy="32" r="22" style="transition-delay:.28s"/><circle cx="510" cy="32" r="22" style="transition-delay:.32s"/>
-            <circle cx="30" cy="92" r="22" style="transition-delay:.36s"/><circle cx="90" cy="92" r="22" style="transition-delay:.40s"/><circle cx="150" cy="92" r="22" style="transition-delay:.44s"/>
-          </g>
-          <g class="c-gold">
-            <circle cx="210" cy="92" r="22" style="transition-delay:.48s"/><circle cx="270" cy="92" r="22" style="transition-delay:.52s"/><circle cx="330" cy="92" r="22" style="transition-delay:.56s"/>
-            <circle cx="390" cy="92" r="22" style="transition-delay:.60s"/><circle cx="450" cy="92" r="22" style="transition-delay:.64s"/><circle cx="510" cy="92" r="22" style="transition-delay:.68s"/>
-          </g>
-        </svg>
-      </figure>
-      <ul class="key">
-        <li><i class="k-acc"></i>12,000 piece only</li>
-        <li><i class="k-gold"></i>6,000 with the gym</li>
-      </ul>
-      <div class="stats">
-        <div><div class="n">48,000</div><p>on the waiting list</p></div>
       </div>
     </div>
   </section>
@@ -338,11 +389,11 @@
   <!-- 5 revenue -->
   <section class="sec center">
     <div class="wrap">
-      <h2>R$ 5 billion a year by 2040.</h2>
-      <div class="rev" data-reveal role="img" aria-label="Planned revenue: R$ 18 million in 2035, R$ 120 million in 2036, R$ 5 billion a year by 2040. Circle area follows revenue.">
-        <figure><div class="disc" style="--d: clamp(10px, 1.5vw, 15px)"></div><div class="n">R$ 18M</div><div class="y">2035</div></figure>
-        <figure class="plan"><div class="disc" style="--d: clamp(24px, 3.7vw, 37px)"></div><div class="n">R$ 120M</div><div class="y">2036</div></figure>
-        <figure class="plan"><div class="disc" style="--d: clamp(170px, 24vw, 240px)"></div><div class="n">R$ 5B</div><div class="y">2040</div></figure>
+      <h2>US$ 3 billion a year by 2040.</h2>
+      <div class="rev" data-reveal role="img" aria-label="Planned revenue: US$ 11 million in 2035, US$ 65 million in 2036, US$ 3 billion a year by 2040. Circle area follows revenue.">
+        <figure><div class="disc" style="--d: clamp(10px, 1.4vw, 14px)"></div><div class="n">US$ 11M</div><div class="y">2035</div></figure>
+        <figure class="plan"><div class="disc" style="--d: clamp(25px, 3.6vw, 36px)"></div><div class="n">US$ 65M</div><div class="y">2036</div></figure>
+        <figure class="plan"><div class="disc" style="--d: clamp(170px, 24vw, 240px)"></div><div class="n">US$ 3B</div><div class="y">2040</div></figure>
       </div>
       <ul class="key">
         <li><i class="k-acc"></i>Launch year</li>
@@ -355,22 +406,23 @@
   <section class="sec white mkt">
     <div class="wrap">
       <h2>Market size, step by step.</h2>
-      <ol class="chain" aria-label="900 million workers times 7% is 63 million members, times US$ 108 a year is about US$ 7 billion a year">
+      <ol class="chain" aria-label="900 million workers times 2% is 18 million members, times US$ 348 a year is about US$ 6.3 billion a year">
         <li><div class="v">900<small>M</small></div><div class="t"><p>workers in jobs where AI already does part of the work</p><a class="src" href="https://news.un.org/en/story/2025/05/1163486">ILO, 2025</a><a class="src" href="https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_AGE_NB_A&amp;ref_area=X01&amp;sex=SEX_T&amp;classif1=AGE_YTHADULT_YGE15&amp;timefrom=2023&amp;timeto=2026&amp;type=label&amp;format=.csv">ILO data</a></div></li>
-        <li class="op"><div class="v">&times;&thinsp;7%</div><div class="t"><p>the share of Brazilians who pay for a gym</p><a class="src" href="https://www.healthandfitness.org/one-in-four-americans-belonged-to-a-gym-in-2024/">HFA, 2025</a><a class="src" href="https://sgbonline.com/hfa-report-gyms-driving-double-digit-revenue-global-growth-in-2025/">HFA, 2026</a></div></li>
-        <li><div class="v"><i>=</i>63<small>M</small></div><div class="t"><p>members</p></div></li>
-        <li class="op"><div class="v">&times;&thinsp;US$&nbsp;108</div><div class="t"><p>US$ 9 a month</p></div></li>
-        <li class="total"><div class="v"><i>&asymp;</i><span>US$&nbsp;7<small>bn</small></span></div><div class="t"><p>a year, piece only</p></div></li>
+        <li class="op"><div class="v">&times;&thinsp;2%</div><div class="t"><p>one in fifty, our assumption. 7% of Brazilians pay for a gym</p><a class="src" href="https://www.healthandfitness.org/one-in-four-americans-belonged-to-a-gym-in-2024/">HFA, 2025</a><a class="src" href="https://sgbonline.com/hfa-report-gyms-driving-double-digit-revenue-global-growth-in-2025/">HFA, 2026</a></div></li>
+        <li><div class="v"><i>=</i>18<small>M</small></div><div class="t"><p>members</p></div></li>
+        <li class="op"><div class="v">&times;&thinsp;US$&nbsp;348</div><div class="t"><p>US$ 29 a month</p></div></li>
+        <li class="total"><div class="v"><i>&asymp;</i><span>US$&nbsp;6.3<small>bn</small></span></div><div class="t"><p>a year, piece only</p></div></li>
       </ol>
-      <p class="range">At 3%: US$ 3 billion. At 25%, the American gym share: US$ 24 billion.</p>
+      <p class="range">At 7%, the Brazilian gym share: US$ 22 billion. At 25%, the American one: US$ 78 billion.</p>
+      <p class="range premise">Prices are 2035 money. In 2026 money, US$ 29 is about US$ 23 and US$ 89 about US$ 71 (2.5% a year). <a class="src" href="https://budget.house.gov/imo/media/doc/cbo_baseline_february_2026.pdf">CBO</a> <a class="src" href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm">Fed</a> <a class="src" href="https://www.imf.org/-/media/files/publications/weo/2026/october/english/ch1.pdf">IMF</a></p>
 
       <div class="scale" data-reveal>
         <h3>The 2040 plan is 6 million members.</h3>
-        <div class="track63" role="img" aria-label="Out of 63 million possible members, the 2040 plan is 6 million. Whoop and Oura had about 7.5 million paying members in 2026.">
+        <div class="track63" role="img" aria-label="Out of 18 million possible members, the 2040 plan is 6 million. Whoop and Oura had about 7.5 million paying members in 2026.">
           <span class="fill"></span><span class="tick"></span>
           <span class="lab lab-plan">Aude 2040 plan, 6M</span>
           <span class="lab lab-now">Whoop + Oura members paying in 2026, 7.5M</span>
-          <span class="lab lab-all">63M</span>
+          <span class="lab lab-all">18M</span>
         </div>
         <div class="srcs"><a class="src" href="https://www.mubadala.com/en/news/whoop-raises-dollar-575-million-at-dollar-10-billion-valuation-to-advance-global-health-platform">Whoop, Mar 2026</a><a class="src" href="https://www.sec.gov/Archives/edgar/data/2133022/000119312526396051/d119865ds1a.htm">Oura filing, Sep 2026</a></div>
       </div>
@@ -383,7 +435,9 @@
       <h2>What could kill it.</h2>
       <ul class="risks">
         <li><b>The piece reads too little.</b><span>In 2023, 12 ear sensors got effort right 95% of the time. The piece must match. <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10565859/">Study</a></span></li>
-        <li><b>Training doesn&rsquo;t move Form.</b><span>The 2036 study is the test. <a class="src" href="https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program">Lumosity, FTC 2016</a></span></li>
+        <li><b>Healthy people may not pay for a mind score.</b><span>No product yet keeps people paying for a daily mind score.</span></li>
+        <li><b>Promising a cure.</b><span>Lumosity paid US$ 2 million to the FTC in 2016, and a 2024 jury found Prevagen&rsquo;s memory claims unproven. Aude sells a measure and a place to train, and promises no cure. <a class="src" href="https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program">FTC, 2016</a><a class="src" href="https://ag.ny.gov/press-release/2024/attorney-general-james-wins-trial-against-quincy-bioscience-deceptive-and">NY Attorney General, 2024</a></span></li>
+        <li><b>A lost skill may not come back.</b><span>No study yet shows a skill lost to AI returning with practice. We treat it as a hypothesis, and Aude runs the study in 2036.</span></li>
         <li><b>A big company copies it.</b><span>Anyone can buy the sensor. Copying Aude takes years of measuring the same people. <a class="src" href="https://spectrum.ieee.org/eeg-headphones-neurable-one">Neurable, 2026</a></span></li>
       </ul>
     </div>

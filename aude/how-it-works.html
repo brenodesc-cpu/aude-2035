@@ -12,6 +12,7 @@
   /* shared drawing classes */
   .line { fill: none; stroke: var(--aude-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .line-soft { fill: none; stroke: color-mix(in srgb, var(--aude-ink-soft) 45%, transparent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .lead { fill: none; stroke: color-mix(in srgb, var(--aude-ink-soft) 60%, transparent); stroke-width: 1.4; stroke-dasharray: 3 4; }
   .lbl { font: 500 14px var(--aude-font-body); fill: var(--aude-ink-soft); }
   .f-acc { fill: var(--aude-accent); }
   .f-soft { fill: var(--soft-fill); }
@@ -19,33 +20,13 @@
   .f-ink { fill: var(--aude-ink); }
   .f-bg { fill: var(--aude-bg); }
   .f-surface { fill: var(--aude-surface); }
-  .draw-in { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  html.js .draw-in { stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease) .2s; }
-  html.js .in .draw-in { stroke-dashoffset: 0; }
+  .accent { fill: none; stroke: var(--aude-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .src { display: inline-block; margin-top: 10px; }
+  h3 { margin: 0; }
+  .sec-h3 { font: 500 clamp(24px, 2.6vw, 32px)/1.15 var(--aude-font-display); letter-spacing: -0.02em; }
 
-  /* 1 the piece, close */
-  .close .split { grid-template-columns: 1.1fr .9fr; }
-  .close figure svg { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; overflow: visible; }
-  .close h2 { max-width: 12ch; }
-  .sensor { fill: var(--aude-highlight); }
-  .pulse { fill: none; stroke: var(--aude-highlight); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-out infinite; }
-  @keyframes pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
-
-  /* 2 what it reads */
-  .reads h2 { max-width: 16ch; }
-  .day { margin-top: clamp(48px, 6vw, 80px); }
-  .day svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .day .night { fill: color-mix(in srgb, var(--aude-ink-soft) 9%, transparent); }
-  .day .axis { stroke: var(--aude-line); stroke-width: 1.5; }
-  .day .effort { fill: none; stroke: var(--aude-accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-  .day .rest { fill: color-mix(in srgb, var(--aude-accent) 16%, transparent); }
-  html.js .day .rest { opacity: 0; transition: opacity 1.4s 1.6s; }
-  html.js .day.in .rest { opacity: 1; }
-  .day .src { display: block; margin-top: 28px; max-width: 60ch; }
-
-  /* 3 the three numbers */
-  .numbers h2 { max-width: 14ch; }
-  .nums { margin-top: clamp(56px, 7vw, 96px); gap: clamp(48px, 5vw, 72px) 40px; }
+  /* the three numbers */
+  .nums { margin-top: clamp(48px, 6vw, 80px); gap: clamp(48px, 5vw, 72px) 40px; }
   .numc svg { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto 24px 0; overflow: visible; }
   .numc .big-num { font-size: clamp(56px, 6vw, 84px); }
   .numc h3 { font: 500 22px/1.2 var(--aude-font-display); letter-spacing: -0.015em; margin: 18px 0 8px; }
@@ -60,30 +41,87 @@
   .tank-fill { transform-box: view-box; transform-origin: 120px 140px; }
   html.js .tank-fill { transform: translateY(116px); transition: transform 1.6s var(--ease) .2s; }
   html.js .in .tank-fill { transform: none; }
-  .tick { stroke: color-mix(in srgb, var(--aude-ink-soft) 55%, transparent); stroke-width: 1.5; }
-  .age { stroke: var(--aude-ink); stroke-width: 2.4; stroke-linecap: round; }
+  .bar { fill: var(--aude-accent); transform-box: fill-box; transform-origin: center bottom; }
+  .bar.gym { fill: var(--aude-highlight); }
+  html.js .bar { transform: scaleY(0); transition: transform 1.2s var(--ease); }
+  html.js .in .bar { transform: none; }
   .base-line { stroke: var(--aude-line); stroke-width: 2; }
-  .you { fill: var(--aude-accent); }
-  html.js .you { transform: translateX(36px); transition: transform 1.4s var(--ease) .4s; }
-  html.js .in .you { transform: none; }
+  .exam { margin-top: clamp(40px, 5vw, 56px); display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--aude-bg); font-size: 16px; }
+  .exam svg { width: 28px; height: 28px; flex: none; }
 
-  /* 4 training at home */
-  .home h2 { max-width: 16ch; }
-  .drills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 3vw, 40px); margin-top: clamp(48px, 6vw, 72px); }
-  .drill { text-align: center; }
-  .drill svg { display: block; width: 100%; max-width: 132px; height: auto; margin: 0 auto 14px; overflow: visible; }
-  .drill p { font-weight: 500; font-size: 17px; }
-  .drill .accent { fill: none; stroke: var(--aude-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  html.js .drill { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform 1s var(--ease); }
-  html.js .in .drill { opacity: 1; transform: none; }
-  html.js .in .drill:nth-child(2) { transition-delay: .12s; }
-  html.js .in .drill:nth-child(3) { transition-delay: .24s; }
-  html.js .in .drill:nth-child(4) { transition-delay: .36s; }
-  .quiet { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--aude-surface); font-size: 16px; }
-  .quiet svg { width: 28px; height: 28px; flex: none; }
-  @media (max-width: 720px) { .drills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* inside the piece */
+  .inside .split { grid-template-columns: 1.15fr .85fr; margin-top: clamp(40px, 5vw, 64px); }
+  .inside figure svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; overflow: visible; }
+  .sensor { fill: var(--aude-highlight); }
+  .pulse { fill: none; stroke: var(--aude-highlight); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+  .chip { fill: var(--aude-bg); stroke: var(--aude-ink); stroke-width: 1.8; }
+  .badge circle { fill: var(--aude-ink); }
+  .badge text { font: 600 17px var(--aude-font-body); fill: var(--aude-bg); text-anchor: middle; dominant-baseline: central; }
+  .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: p; }
+  .parts li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: start; counter-increment: p; }
+  .parts li::before { content: counter(p); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--aude-ink); color: var(--aude-bg); font-size: 15px; font-weight: 600; }
+  .parts b { display: block; font-weight: 500; }
+  .parts span { color: var(--aude-ink-soft); font-size: 16px; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--aude-line); font-size: 12px; color: var(--aude-ink-soft); vertical-align: 2px; }
+  .ear-why { margin-top: clamp(64px, 8vw, 104px); }
+  .ear-why .grid3 { margin-top: 32px; gap: 40px clamp(24px, 3vw, 40px); }
+  .ear-why svg { display: block; width: 150px; height: 112px; margin-bottom: 16px; overflow: visible; }
+  .ear-why p { max-width: 30ch; }
 
-  /* 5 the gym, added */
+  /* the 3-minute check */
+  .tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(16px, 3vw, 40px); margin-top: clamp(48px, 6vw, 72px); }
+  .task { text-align: center; }
+  .task svg { display: block; width: 100%; max-width: 168px; height: auto; margin: 0 auto 16px; overflow: visible; }
+  .task h3 { font: 500 20px/1.2 var(--aude-font-display); }
+  .task p { color: var(--aude-ink-soft); font-size: 16px; margin-top: 6px; }
+  .check .actions { margin-top: clamp(40px, 5vw, 56px); }
+  .check .src { display: block; text-align: center; margin: 28px auto 0; max-width: 56ch; }
+
+  /* 2026 */
+  .products { list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .products li { background: var(--aude-surface); border-radius: 20px; padding: 20px 18px 18px; display: flex; flex-direction: column; }
+  .products svg { width: 52px; height: 40px; margin-bottom: 14px; overflow: visible; }
+  .products b { font-weight: 500; font-size: 16px; line-height: 1.25; }
+  .products .price { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin: 6px 0 4px; }
+  .products .price.no { font-size: 15px; color: var(--aude-ink-soft); font-weight: 500; letter-spacing: 0; margin-top: 10px; }
+  .products span { font-size: 14px; color: var(--aude-ink-soft); line-height: 1.35; }
+  .products a { margin-top: auto; padding-top: 12px; font-size: 13px; color: var(--aude-ink-soft); text-underline-offset: 3px; }
+  .proofs { margin-top: clamp(56px, 7vw, 88px); gap: clamp(48px, 6vw, 80px) clamp(32px, 5vw, 72px); }
+  .proofs .big { font-size: clamp(48px, 6vw, 76px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+  .proofs .big small { font-size: .45em; letter-spacing: -0.02em; color: var(--aude-ink-soft); }
+  .proofs p { color: var(--aude-ink-soft); max-width: 36ch; margin-top: 14px; }
+  .proofs svg { display: block; width: 100%; max-width: 360px; height: auto; margin-bottom: 22px; overflow: visible; }
+  .kbar { fill: var(--aude-line); }
+  .kval { fill: var(--aude-accent); }
+
+  /* 2035 ladder */
+  .ladder { margin-top: clamp(40px, 5vw, 64px); display: grid; gap: 0; }
+  .rung { display: grid; grid-template-columns: 150px minmax(0, 1fr) 72px minmax(0, 1fr); gap: 20px; align-items: center; padding: 22px 0; border-top: 1px solid var(--aude-line); }
+  .rung:last-child { border-bottom: 1px solid var(--aude-line); }
+  .rung .k { font-weight: 500; }
+  .rung .yr { display: none; font-size: 13px; color: var(--aude-ink-soft); margin-bottom: 2px; }
+  .rung .to .yr { color: var(--aude-accent); font-weight: 500; }
+  .rung .from { color: var(--aude-ink-soft); font-size: 16px; }
+  .rung .to { font-size: 17px; }
+  .rung svg { width: 72px; height: 16px; overflow: visible; }
+  .ladder-head { display: grid; grid-template-columns: 150px minmax(0, 1fr) 72px minmax(0, 1fr); gap: 20px; font-size: 14px; color: var(--aude-ink-soft); padding-bottom: 10px; }
+  .ladder-head .to { color: var(--aude-accent); font-weight: 500; }
+  @media (max-width: 820px) {
+    .ladder-head { display: none; }
+    .rung { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 8px 12px; }
+    .rung .k { grid-column: 1 / -1; }
+    .rung svg { width: 40px; }
+    .rung .yr { display: block; }
+  }
+
+  /* what it does not do */
+  .nots { list-style: none; padding: 0; margin: clamp(40px, 5vw, 56px) 0 0; display: grid; gap: 22px; max-width: 46ch; }
+  .nots li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; align-items: start; font-size: clamp(18px, 1.7vw, 21px); }
+  .nots svg { width: 28px; height: 28px; margin-top: 2px; }
+  .nots small { display: block; font-size: 15px; color: var(--aude-ink-soft); margin-top: 4px; }
+
+  /* the gym */
   .wall { margin: clamp(48px, 7vw, 88px) auto 0; max-width: 920px; }
   .wall svg { display: block; width: 100%; height: auto; }
   .w-screen { fill: var(--aude-ink); }
@@ -91,52 +129,23 @@
   .w-bar.gold { fill: var(--aude-highlight); }
   @keyframes live { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
   .gym .actions { margin-top: clamp(40px, 5vw, 56px); }
-
-  /* 6 why it works */
-  .why h2 { max-width: 15ch; }
-  .proof { margin-top: clamp(56px, 7vw, 96px); gap: clamp(56px, 6vw, 80px) clamp(32px, 5vw, 72px); }
-  .proof svg { display: block; width: 100%; max-width: 320px; height: auto; margin-bottom: 28px; overflow: visible; }
-  .proof .big { font-size: clamp(40px, 4.6vw, 60px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .proof p { color: var(--aude-ink-soft); max-width: 34ch; margin: 14px 0 12px; }
-  .link-line { stroke: color-mix(in srgb, var(--aude-accent) 40%, transparent); stroke-width: 1.6; }
-
-  @media (max-width: 820px) {
-    .close .split { grid-template-columns: minmax(0, 1fr); }
-    .close .split > div { text-align: center; }
-    .close h2, .close .lede { margin-left: auto; margin-right: auto; }
-    .numc, .proof > div { text-align: center; }
-    .numc svg, .proof svg { margin-left: auto; margin-right: auto; }
-    .numc p, .proof p { margin-left: auto; margin-right: auto; }
-  }
-  @media (max-width: 600px) { .day .lbl { font-size: 30px; } }
-  /* gym classes */
   .classes { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .classes li { padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--aude-accent); color: var(--aude-accent); font-size: 16px; font-weight: 500; }
-  /* what Aude gives back: one item with room, the rest in a short list */
-  .gives .split { grid-template-columns: .9fr 1.1fr; margin-top: clamp(40px, 5vw, 64px); }
-  .report svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; overflow: visible; }
-  .r-card { fill: var(--aude-bg); stroke: var(--aude-ink); stroke-width: 2.2; }
-  .r-rule { stroke: var(--aude-line); stroke-width: 2; }
-  .r-mark { fill: none; stroke: var(--aude-accent); stroke-width: 5; stroke-linecap: round; }
-  .r-head { font: 500 19px var(--aude-font-body); fill: var(--aude-ink-soft); }
-  .r-num { font: 500 54px var(--aude-font-body); letter-spacing: -0.04em; fill: var(--aude-ink); }
-  .r-lbl { font: 400 22px var(--aude-font-body); fill: var(--aude-ink-soft); }
-  .r-num.on { fill: var(--aude-accent); }
-  .r-lbl.on { fill: var(--aude-ink); font-weight: 500; }
-  .r-hi { fill: var(--aude-highlight); }
-  .g-main { margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aude-accent); }
-  .g-lede { margin-top: 16px; font-size: clamp(19px, 1.8vw, 22px); max-width: 30ch; text-wrap: pretty; }
-  .g-more { list-style: none; padding: 0; margin: clamp(32px, 4vw, 48px) 0 0; display: grid; gap: 14px; max-width: 40ch; }
-  .g-more li { color: var(--aude-ink-soft); }
-  .g-more b { font-weight: 500; color: var(--aude-ink); }
-  .limit { margin-top: clamp(40px, 5vw, 56px); font-size: 14px; color: var(--aude-ink-soft); }
+
+  @media (max-width: 1080px) { .products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 820px) {
-    .gives .split { grid-template-columns: minmax(0, 1fr); }
-    .g-lede, .g-more { margin-left: auto; margin-right: auto; }
-    .gives .split > div { text-align: center; }
-    .g-more { text-align: left; }
-    .limit { text-align: center; }
+    .inside .split { grid-template-columns: minmax(0, 1fr); }
+    .numc { text-align: center; }
+    .numc svg { margin-left: auto; margin-right: auto; }
+    .numc p { margin-left: auto; margin-right: auto; }
+    .numbers .exam-wrap { text-align: center; }
   }
+  @media (max-width: 600px) {
+    .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tasks { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .task svg { max-width: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pulse, .w-bar { animation: none; } }
 </style>
 </head>
 <body id="top">
@@ -199,69 +208,11 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>Wear the piece. Train on your own.</h1>
+      <p class="lede">What it reads, and the 2026 research that makes it possible.</p>
     </div>
   </section>
 
-  <!-- 1 the piece, close -->
-  <section class="sec white close">
-    <div class="wrap split">
-      <figure data-reveal>
-        <svg viewBox="80 20 400 420" role="img" aria-label="The Aude piece up close, curving behind the ear, with four sensors resting on the skin">
-          <path class="line-soft" d="M120 424 C150 396 176 384 196 380"/>
-          <!-- the piece -->
-          <use href="#piece" x="200" y="40" width="180" height="360"/>
-          <!-- sensors on the skin side -->
-          <g>
-            <circle class="pulse" cx="284.9" cy="123.6" r="7" style="animation-delay:-.2s"/>
-            <circle class="pulse" cx="315.5" cy="183.7" r="7" style="animation-delay:-.9s"/>
-            <circle class="pulse" cx="315.5" cy="256.3" r="7" style="animation-delay:-1.6s"/>
-            <circle class="pulse" cx="284.9" cy="316.4" r="7" style="animation-delay:-2.3s"/>
-            <circle class="sensor" cx="284.9" cy="123.6" r="5"/>
-            <circle class="sensor" cx="315.5" cy="183.7" r="5"/>
-            <circle class="sensor" cx="315.5" cy="256.3" r="5"/>
-            <circle class="sensor" cx="284.9" cy="316.4" r="5"/>
-          </g>
-          <!-- the back of the ear, in front of the piece -->
-          <path d="M110 170 C116 96 182 62 236 104 C268 132 288 178 284 222 C280 262 262 292 242 314 C224 334 214 360 196 374 C170 392 136 370 132 340 C124 290 106 236 110 170 Z" style="fill: var(--aude-surface)"/>
-          <path class="line" d="M110 170 C116 96 182 62 236 104 C268 132 288 178 284 222 C280 262 262 292 242 314 C224 334 214 360 196 374 C170 392 136 370 132 340"/>
-          <path class="line" d="M134 160 C146 116 196 104 226 136 C248 160 254 200 244 236"/>
-          <path class="line" d="M212 290 C232 262 236 220 224 186 C214 160 188 150 164 158"/>
-          <path class="line" d="M156 300 C150 318 160 336 176 338"/>
-        </svg>
-      </figure>
-      <div>
-        <h2>The Aude piece sits behind your ear.</h2>
-        <p class="lede">Sensors on the skin, worn day and night.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 what it reads -->
-  <section class="sec reads">
-    <div class="wrap">
-      <h2>It reads your effort by day and your rest at night.</h2>
-      <figure class="day" data-reveal>
-        <svg viewBox="0 0 960 300" role="img" aria-label="One day read by the piece: effort rising and falling from morning to evening, then a long recovery through the night">
-          <rect class="night" x="627" y="24" width="293" height="216" rx="14"/>
-          <!-- sun and moon -->
-          <g class="f-gold"><circle cx="64" cy="48" r="9"/></g>
-          <path class="line-soft" d="M64 28 V32 M64 64 V68 M44 48 H48 M80 48 H84 M50 34 L53 37 M75 59 L78 62 M50 62 L53 59 M75 37 L78 34"/>
-          <path d="M688 56 A15 15 0 1 1 668 40 A11 11 0 1 0 688 56 Z" style="fill: var(--aude-ink-soft)"/>
-          <line class="axis" x1="40" y1="240" x2="920" y2="240"/>
-          <path class="rest" d="M627 240 C660 238 690 214 730 196 C780 176 830 172 870 190 C895 202 910 224 920 240 Z"/>
-          <path class="effort draw-in" pathLength="1" d="M40 232 C64 230 82 214 100 186 S136 106 166 112 S206 168 230 140 S272 64 302 78 S338 170 364 186 S404 120 436 98 S482 136 506 128 S552 186 580 206 S614 228 627 232"/>
-          <text class="lbl" x="40" y="272" text-anchor="middle">06</text>
-          <text class="lbl" x="260" y="272" text-anchor="middle">12</text>
-          <text class="lbl" x="480" y="272" text-anchor="middle">18</text>
-          <text class="lbl" x="700" y="272" text-anchor="middle">00</text>
-          <text class="lbl" x="920" y="272" text-anchor="middle">06</text>
-        </svg>
-        <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10565859/">In 2023, 12 sensors around the ear told light from heavy work up to 95% of the time.</a>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 3 the three numbers -->
+  <!-- 1 the three numbers -->
   <section class="sec white numbers">
     <div class="wrap">
       <h2>Three numbers every morning.</h2>
@@ -275,15 +226,15 @@
             <circle class="f-ink" cx="120" cy="120" r="7"/>
           </svg>
           <div class="big-num">68</div>
-          <h3>Load</h3>
-          <p>How hard your brain worked yesterday without the agent, 0 to 100.</p>
+          <h3>Form</h3>
+          <p>Your 3-minute morning check, scored against your own last 90 days.</p>
         </div>
 
         <div class="numc" data-reveal>
           <svg viewBox="0 0 240 140" aria-hidden="true">
             <defs><mask id="tank"><rect x="70" y="4" width="100" height="132" rx="50" style="fill: var(--aude-surface)"/></mask></defs>
             <g mask="url(#tank)">
-              <rect class="f-bg" x="70" y="4" width="100" height="132"/>
+              <rect class="f-surface" x="70" y="4" width="100" height="132"/>
               <rect class="f-acc tank-fill" x="70" y="25" width="100" height="111"/>
             </g>
             <rect x="70" y="4" width="100" height="132" rx="50" style="fill: none; stroke: var(--aude-line); stroke-width: 2"/>
@@ -291,86 +242,285 @@
           </svg>
           <div class="big-num">84<small>%</small></div>
           <h3>Rest</h3>
-          <p>How your brain recovered, sleep included.</p>
+          <p>Last night&rsquo;s sleep, read by the piece.</p>
         </div>
 
         <div class="numc" data-reveal>
           <svg viewBox="0 0 240 140" aria-hidden="true">
-            <line class="base-line" x1="12" y1="78" x2="228" y2="78"/>
-            <line class="tick" x1="30" y1="70" x2="30" y2="86"/><line class="tick" x1="48" y1="70" x2="48" y2="86"/>
-            <line class="tick" x1="66" y1="70" x2="66" y2="86"/><line class="tick" x1="84" y1="70" x2="84" y2="86"/>
-            <line class="tick" x1="102" y1="70" x2="102" y2="86"/><line class="tick" x1="138" y1="70" x2="138" y2="86"/>
-            <line class="tick" x1="156" y1="70" x2="156" y2="86"/><line class="tick" x1="174" y1="70" x2="174" y2="86"/>
-            <line class="tick" x1="192" y1="70" x2="192" y2="86"/><line class="tick" x1="210" y1="70" x2="210" y2="86"/>
-            <line class="age" x1="120" y1="46" x2="120" y2="110"/>
-            <circle class="you" cx="84" cy="78" r="11"/>
+            <line class="base-line" x1="12" y1="129" x2="228" y2="129"/>
+            <rect class="bar" x="22" y="96" width="20" height="32" rx="4"/>
+            <rect class="bar" x="82" y="80" width="20" height="48" rx="4"/>
+            <rect class="bar gym" x="142" y="45" width="20" height="83" rx="4"/>
+            <rect class="bar" x="202" y="64" width="20" height="64" rx="4"/>
+            <circle class="f-soft" cx="62" cy="124" r="3"/><circle class="f-soft" cx="122" cy="124" r="3"/><circle class="f-soft" cx="182" cy="124" r="3"/>
           </svg>
-          <div class="big-num">&minus;2<small>yrs</small></div>
-          <h3>Form</h3>
-          <p>Your brain&rsquo;s age against your own. It moves over months.</p>
+          <div class="big-num">142<small>min</small></div>
+          <h3>Load</h3>
+          <p>Minutes trained in Aude this week. Gold is a class at the gym.</p>
         </div>
 
       </div>
-    </div>
-  </section>
-
-  <!-- 4 the training at home -->
-  <section class="sec home">
-    <div class="wrap">
-      <h2>A daily training at home moves the numbers.</h2>
-      <div class="quiet">
+      <div class="exam-wrap">
+        <div class="exam">
           <svg viewBox="0 0 28 28" aria-hidden="true">
-            <path d="M5 6 H23 A2 2 0 0 1 25 8 V18 A2 2 0 0 1 23 20 H12 L7 24 V20 H5 A2 2 0 0 1 3 18 V8 A2 2 0 0 1 5 6 Z" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8; stroke-linejoin: round"/>
-            <path d="M4 4 L24 24" style="stroke: var(--aude-accent); stroke-width: 2.2; stroke-linecap: round"/>
+            <rect x="5" y="4" width="18" height="21" rx="3" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/>
+            <path d="M9 11 H19 M9 15 H19 M9 19 H15" style="stroke: var(--aude-accent); stroke-width: 1.8; stroke-linecap: round"/>
           </svg>
-        <span>19:00, agent off until you finish</span>
-      </div>
-      <div class="drills" data-reveal>
-        <div class="drill">
-          <svg viewBox="0 0 120 90" aria-hidden="true">
-            <rect class="line" x="22" y="8" width="64" height="76" rx="6"/>
-            <path class="line-soft" d="M34 28 H74 M34 42 H74 M34 56 H58"/>
-            <path class="accent" d="M70 70 L104 26 L112 32 L78 76 L68 80 Z"/>
-          </svg>
-          <p>Writing</p>
-        </div>
-        <div class="drill">
-          <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="line" d="M20 30 H44 M32 18 V42"/>
-            <path class="line" d="M76 30 H100"/>
-            <path class="line" d="M22 58 L42 78 M42 58 L22 78"/>
-            <path class="accent" d="M76 62 H100 M76 74 H100"/>
-          </svg>
-          <p>Mental math</p>
-        </div>
-        <div class="drill">
-          <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="line" d="M60 20 C46 12 26 12 12 16 V76 C26 72 46 72 60 80 C74 72 94 72 108 76 V16 C94 12 74 12 60 20 Z"/>
-            <path class="line" d="M60 20 V80"/>
-            <path class="line-soft" d="M22 32 H50 M22 44 H50 M22 56 H44 M70 32 H98 M70 44 H98"/>
-            <path class="accent" d="M70 56 H92"/>
-          </svg>
-          <p>Long reading</p>
-        </div>
-        <div class="drill">
-          <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="line" d="M12 14 H62 A6 6 0 0 1 68 20 V44 A6 6 0 0 1 62 50 H30 L18 60 V50 H12 A6 6 0 0 1 6 44 V20 A6 6 0 0 1 12 14 Z"/>
-            <path class="accent" d="M58 40 H108 A6 6 0 0 1 114 46 V70 A6 6 0 0 1 108 76 H102 V86 L90 76 H58 A6 6 0 0 1 52 70 V46 A6 6 0 0 1 58 40 Z" style="fill: var(--aude-surface)"/>
-          </svg>
-          <p>Debate</p>
+          <span>Brain age is an exam every three months, from your sleep recordings.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5 the gym, added -->
+  <!-- 2 inside the piece -->
+  <section class="sec inside">
+    <div class="wrap">
+      <h2>Inside the piece.</h2>
+      <div class="split">
+        <figure data-reveal>
+          <svg viewBox="80 40 410 400" role="img" aria-label="The Aude piece curving behind the ear, with numbered parts: dry electrodes, motion sensor, optical heart sensor, skin temperature and battery">
+            <path class="line-soft" d="M120 424 C150 396 176 384 196 380"/>
+            <use href="#piece" x="200" y="40" width="180" height="360"/>
+            <!-- 1 dry electrodes -->
+            <g>
+              <circle class="pulse" cx="284.9" cy="123.6" r="7" style="animation-delay:-.2s"/>
+              <circle class="pulse" cx="315.5" cy="183.7" r="7" style="animation-delay:-.9s"/>
+              <circle class="pulse" cx="315.5" cy="256.3" r="7" style="animation-delay:-1.6s"/>
+              <circle class="pulse" cx="284.9" cy="316.4" r="7" style="animation-delay:-2.3s"/>
+              <circle class="sensor" cx="284.9" cy="123.6" r="5.5"/>
+              <circle class="sensor" cx="315.5" cy="183.7" r="5.5"/>
+              <circle class="sensor" cx="315.5" cy="256.3" r="5.5"/>
+              <circle class="sensor" cx="284.9" cy="316.4" r="5.5"/>
+            </g>
+            <!-- 2 motion -->
+            <rect class="chip" x="297.6" y="145.9" width="12" height="12" rx="2.5" transform="rotate(-27 303.6 151.9)"/>
+            <!-- 3 optical heart sensor -->
+            <rect class="chip" x="313" y="209" width="14" height="22" rx="5"/>
+            <circle class="f-gold" cx="320" cy="215.5" r="2.4"/><circle cx="320" cy="224.5" r="2.4" style="fill: var(--aude-accent)"/>
+            <!-- 4 skin temperature -->
+            <circle class="chip" cx="303.6" cy="288.1" r="5.5"/>
+            <!-- 5 battery -->
+            <rect class="chip" x="253" y="331" width="18" height="12" rx="3" transform="rotate(52 262 337)"/>
+            <!-- the back of the ear, in front of the piece -->
+            <path d="M110 170 C116 96 182 62 236 104 C268 132 288 178 284 222 C280 262 262 292 242 314 C224 334 214 360 196 374 C170 392 136 370 132 340 C124 290 106 236 110 170 Z" style="fill: var(--aude-surface)"/>
+            <path class="line" d="M110 170 C116 96 182 62 236 104 C268 132 288 178 284 222 C280 262 262 292 242 314 C224 334 214 360 196 374 C170 392 136 370 132 340"/>
+            <path class="line" d="M134 160 C146 116 196 104 226 136 C248 160 254 200 244 236"/>
+            <path class="line" d="M212 290 C232 262 236 220 224 186 C214 160 188 150 164 158"/>
+            <path class="line" d="M156 300 C150 318 160 336 176 338"/>
+            <!-- leaders and numbers -->
+            <path class="lead" d="M292 119 L440 92"/>
+            <path class="lead" d="M311 152 L440 156"/>
+            <path class="lead" d="M329 220 L440 220"/>
+            <path class="lead" d="M310 290 L440 284"/>
+            <path class="lead" d="M270 343 L440 350"/>
+            <g class="badge"><circle cx="456" cy="92" r="15"/><text x="456" y="93">1</text></g>
+            <g class="badge"><circle cx="456" cy="156" r="15"/><text x="456" y="157">2</text></g>
+            <g class="badge"><circle cx="456" cy="220" r="15"/><text x="456" y="221">3</text></g>
+            <g class="badge"><circle cx="456" cy="284" r="15"/><text x="456" y="285">4</text></g>
+            <g class="badge"><circle cx="456" cy="350" r="15"/><text x="456" y="351">5</text></g>
+          </svg>
+        </figure>
+        <ol class="parts">
+          <li><div><b>Dry electrodes</b><span>The brain&rsquo;s electrical activity (EEG), through the skin behind the ear.</span></div></li>
+          <li><div><b>Motion sensor</b><span>When you lie down, turn over and wake.</span></div></li>
+          <li><div><b>Optical heart sensor</b><span>Your pulse and the variation between beats.</span></div></li>
+          <li><div><b>Skin temperature</b><span>The drop that comes with sleep.</span></div></li>
+          <li><div><b>Battery</b><span>A week per charge, on a magnetic dock. <em class="tag">assumption</em></span></div></li>
+        </ol>
+      </div>
+
+      <div class="ear-why">
+        <h3 class="sec-h3">Why behind the ear works.</h3>
+        <div class="grid3">
+          <div data-reveal>
+            <svg viewBox="0 0 120 90" aria-hidden="true">
+              <path class="line" d="M40 26 C54 22 62 34 60 46 C58 56 52 60 50 66 C48 72 40 72 38 66"/>
+              <path class="line-soft" d="M44 34 C52 32 56 40 52 48"/>
+              <g class="f-gold"><circle cx="37.3" cy="18.8" r="3.4"/><circle cx="50.3" cy="16" r="3.4"/><circle cx="63.2" cy="19.1" r="3.4"/><circle cx="73.5" cy="27.4" r="3.4"/><circle cx="79.3" cy="39.4" r="3.4"/><circle cx="79.3" cy="52.6" r="3.4"/><circle cx="73.5" cy="64.6" r="3.4"/><circle cx="63.2" cy="72.9" r="3.4"/><circle cx="50.3" cy="76" r="3.4"/><circle cx="37.3" cy="73.2" r="3.4"/></g>
+            </svg>
+            <p>Ten electrodes around the ear recorded the brain for seven hours, straight to a phone.</p>
+            <a class="src" href="https://www.nature.com/articles/srep16743">Debener et al., Scientific Reports, 2015</a>
+          </div>
+          <div data-reveal>
+            <svg viewBox="0 0 120 90" aria-hidden="true">
+              <path class="line" d="M40 26 C54 22 62 34 60 46 C58 56 52 60 50 66 C48 72 40 72 38 66"/>
+              <circle cx="50" cy="44" r="12" style="fill: var(--aude-accent)"/>
+              <path d="M58 52 L84 78" style="stroke: var(--aude-accent); stroke-width: 8; stroke-linecap: round"/>
+              <circle class="f-gold" cx="44" cy="40" r="3.2"/><circle class="f-gold" cx="44" cy="49" r="3.2"/>
+            </svg>
+            <p>Electrodes inside the ear canal recorded the brain, tested against standard scalp EEG.</p>
+            <a class="src" href="https://www.commsp.ee.ic.ac.uk/~dlooney/PDFs/The%20In-the-Ear%20Recording%20Concept.pdf">Aarhus University and Imperial College, IEEE Pulse, 2012</a>
+          </div>
+          <div data-reveal>
+            <svg viewBox="0 0 120 90" aria-hidden="true">
+              <path class="line" d="M40 26 C54 22 62 34 60 46 C58 56 52 60 50 66 C48 72 40 72 38 66"/>
+              <path d="M66 18 C84 24 88 54 76 68" style="fill: none; stroke: var(--aude-accent); stroke-width: 11; stroke-linecap: round"/>
+              <path class="line-soft" d="M66 18 C56 14 48 22 50 34"/>
+              <circle class="f-gold" cx="70" cy="22" r="3"/><circle class="f-gold" cx="80" cy="42" r="3"/><circle class="f-gold" cx="76" cy="62" r="3"/>
+            </svg>
+            <p>Hearing research is fitting the same around-the-ear electrodes to hearing aids.</p>
+            <a class="src" href="https://brain.ieee.org/newsletter/2018-issue-4/listening-to-the-brain-with-hearing-devices/">University of Oldenburg, IEEE Brain, 2018</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 the 3-minute check -->
+  <section class="sec white center check">
+    <div class="wrap">
+      <h2>The 3-minute check.</h2>
+      <p class="lede">Three short tasks on your phone each morning. They give you Form.</p>
+      <div class="tasks" data-reveal>
+        <div class="task">
+          <svg viewBox="0 0 160 120" aria-hidden="true">
+            <rect class="line" x="50" y="6" width="60" height="108" rx="12"/>
+            <text x="80" y="58" text-anchor="middle" style="font: 500 22px var(--aude-font-body); fill: var(--aude-accent)">0.27</text>
+            <circle class="line-soft" cx="80" cy="88" r="12"/>
+            <circle class="f-gold" cx="80" cy="88" r="6"/>
+          </svg>
+          <h3>Reaction</h3>
+          <p>Tap the moment the counter starts.</p>
+        </div>
+        <div class="task">
+          <svg viewBox="0 0 160 120" aria-hidden="true">
+            <g class="line-soft">
+              <rect x="44" y="20" width="22" height="22" rx="4"/><rect x="69" y="20" width="22" height="22" rx="4"/><rect x="94" y="20" width="22" height="22" rx="4"/>
+              <rect x="44" y="45" width="22" height="22" rx="4"/><rect x="94" y="45" width="22" height="22" rx="4"/>
+              <rect x="44" y="70" width="22" height="22" rx="4"/><rect x="69" y="70" width="22" height="22" rx="4"/><rect x="94" y="70" width="22" height="22" rx="4"/>
+            </g>
+            <rect class="f-acc" x="69" y="45" width="22" height="22" rx="4"/>
+            <text x="80" y="114" text-anchor="middle" class="lbl">2 steps ago?</text>
+          </svg>
+          <h3>Memory</h3>
+          <p>Was this square lit two steps ago?</p>
+        </div>
+        <div class="task">
+          <svg viewBox="0 0 160 120" aria-hidden="true">
+            <rect class="line" x="8" y="44" width="30" height="30" rx="6"/>
+            <rect class="line" x="45" y="44" width="30" height="30" rx="6"/>
+            <rect class="line" x="82" y="44" width="30" height="30" rx="6"/>
+            <rect x="119" y="44" width="30" height="30" rx="6" style="fill: none; stroke: var(--aude-accent); stroke-width: 2.2; stroke-dasharray: 4 4"/>
+            <circle class="f-ink" cx="23" cy="59" r="4"/>
+            <circle class="f-ink" cx="54" cy="59" r="4"/><circle class="f-ink" cx="66" cy="59" r="4"/>
+            <circle class="f-ink" cx="89.5" cy="59" r="3.2"/><circle class="f-ink" cx="97" cy="59" r="3.2"/><circle class="f-ink" cx="104.5" cy="59" r="3.2"/>
+            <text x="134" y="66" text-anchor="middle" style="font: 500 20px var(--aude-font-body); fill: var(--aude-accent)">?</text>
+          </svg>
+          <h3>Reasoning</h3>
+          <p>What comes next in the pattern?</p>
+        </div>
+      </div>
+      <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3197786/">The reaction task follows a 3-minute vigilance test built with NASA funding and used on the Space Station (Basner, Acta Astronautica, 2011).</a>
+      <div class="actions"><a class="btn btn-solid" href="check.html">Try a 40-second sample</a></div>
+    </div>
+  </section>
+
+  <!-- 4 already possible in 2026 -->
+  <section class="sec possible">
+    <div class="wrap">
+      <h2>Brain sensors you can buy in 2026.</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="i-bud" viewBox="0 0 52 40"><circle cx="20" cy="17" r="11" style="fill: var(--aude-accent)"/><path d="M27 24 L40 36" style="stroke: var(--aude-accent); stroke-width: 7; stroke-linecap: round"/><circle cx="14" cy="15" r="2.6" style="fill: var(--aude-highlight)"/><circle cx="15" cy="22" r="2.6" style="fill: var(--aude-highlight)"/></symbol>
+          <symbol id="i-phones" viewBox="0 0 52 40"><path d="M8 30 V22 A18 18 0 0 1 44 22 V30" style="fill: none; stroke: var(--aude-ink); stroke-width: 2.4; stroke-linecap: round"/><rect x="4" y="22" width="10" height="16" rx="4" style="fill: var(--aude-accent)"/><rect x="38" y="22" width="10" height="16" rx="4" style="fill: var(--aude-accent)"/></symbol>
+          <symbol id="i-band" viewBox="0 0 52 40"><path d="M6 28 C6 8 46 8 46 28" style="fill: none; stroke: var(--aude-accent); stroke-width: 7; stroke-linecap: round"/><circle cx="16" cy="15" r="2.6" style="fill: var(--aude-highlight)"/><circle cx="26" cy="12" r="2.6" style="fill: var(--aude-highlight)"/><circle cx="36" cy="15" r="2.6" style="fill: var(--aude-highlight)"/></symbol>
+          <symbol id="i-doc" viewBox="0 0 52 40"><rect x="14" y="2" width="26" height="36" rx="3" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 2"/><path d="M20 12 H34 M20 19 H34 M20 26 H28" style="stroke: var(--aude-ink-soft); stroke-width: 2; stroke-linecap: round"/></symbol>
+        </defs>
+      </svg>
+      <ul class="products">
+        <li><svg aria-hidden="true"><use href="#i-bud"/></svg><b>NextSense Smartbuds</b><div class="price">US$&nbsp;399.99</div><span>EEG in the ear, for sleep</span><a href="https://www.businesswire.com/news/home/20260209126231/en">BusinessWire</a></li>
+        <li><svg aria-hidden="true"><use href="#i-bud"/></svg><b>Emotiv MN8</b><div class="price">US$&nbsp;399</div><span>Two EEG channels in earbuds</span><a href="https://www.emotiv.com/blog/emotiv-mn8-price-guide">Emotiv</a></li>
+        <li><svg aria-hidden="true"><use href="#i-phones"/></svg><b>Neurable One</b><div class="price">US$&nbsp;499</div><span>EEG headphones, focus</span><a href="https://www.engadget.com/2271652/neurable-one-eeg-headphones/">Engadget</a></li>
+        <li><svg aria-hidden="true"><use href="#i-band"/></svg><b>Muse S Athena</b><div class="price">US$&nbsp;474.99</div><span>EEG and blood flow at the forehead</span><a href="https://choosemuse.com/products/muse-s-athena">Muse</a></li>
+        <li><svg aria-hidden="true"><use href="#i-band"/></svg><b>Elemind</b><div class="price">US$&nbsp;399</div><span>EEG headband, sound to fall asleep</span><a href="https://elemindtech.com/products/elemind">Elemind</a></li>
+        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Apple</b><div class="price no">Patent, not on sale</div><span>EEG electrodes on earbud tips</span><a href="https://patents.google.com/patent/US20230225659A1/en">Google Patents</a></li>
+      </ul>
+
+      <div class="grid2 proofs">
+        <div data-reveal>
+          <svg viewBox="0 0 360 96" aria-hidden="true">
+            <text class="lbl" x="0" y="13">Ear EEG against the sleep lab</text>
+            <rect class="kbar" x="0" y="20" width="360" height="16" rx="8"/>
+            <rect class="kval" x="0" y="20" width="263" height="16" rx="8"/>
+            <text class="lbl" x="0" y="62">0</text>
+            <text class="lbl" x="360" y="62" text-anchor="end">1, perfect</text>
+          </svg>
+          <div class="big">0.73</div>
+          <p>Agreement between dry ear EEG and sleep-lab scoring, over 80 nights. 19 of 20 people said it barely touched their sleep.</p>
+          <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6856384/">Mikkelsen et al., Scientific Reports, 2019</a>
+        </div>
+        <div data-reveal>
+          <svg viewBox="0 0 360 96" aria-hidden="true">
+            <text class="lbl" x="0" y="13">Lab, 12 electrodes</text>
+            <rect class="kbar" x="0" y="22" width="360" height="16" rx="8"/>
+            <rect class="kval" x="0" y="22" width="342" height="16" rx="8"/>
+            <text class="lbl" x="0" y="67">Earbud on sale</text>
+            <rect class="kbar" x="0" y="76" width="360" height="16" rx="8"/>
+            <rect x="0" y="76" width="246" height="16" rx="8" style="fill: var(--aude-highlight)"/>
+          </svg>
+          <div class="big">95% <small>to</small> 68%</div>
+          <p>Telling light from heavy mental work: 95% with 12 electrodes in a soundproof lab, 68% with an earbud on sale.</p>
+          <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10565859/">Crétot-Richert, 2023</a> <span class="src">&middot;</span> <a class="src" href="https://eprints.soton.ac.uk/499459/1/Tremmel_2024_J._Neural_Eng._21_066022.pdf">Tremmel, 2024</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 what changes by 2035 -->
+  <section class="sec white">
+    <div class="wrap">
+      <h2>What the case assumes by 2035.</h2>
+      <div class="ladder" data-reveal>
+        <div class="ladder-head"><span></span><span>2026, measured</span><span></span><span class="to">2035, assumed</span></div>
+        <div class="rung">
+          <span class="k">Contact</span>
+          <div class="from"><span class="yr">2026</span>Dry earbud tips are replaced every month to keep the signal.</div>
+          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
+          <div class="to"><span class="yr">2035, assumed</span>Dry electrodes hold the skin day and night.</div>
+        </div>
+        <div class="rung">
+          <span class="k">Battery</span>
+          <div class="from"><span class="yr">2026</span>EEG earbuds last about 6 hours.</div>
+          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
+          <div class="to"><span class="yr">2035, assumed</span>A week per charge.</div>
+        </div>
+        <div class="rung">
+          <span class="k">Sleep</span>
+          <div class="from"><span class="yr">2026</span>0.73 agreement with the sleep lab.</div>
+          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
+          <div class="to"><span class="yr">2035, assumed</span>Sleep-lab quality every night.</div>
+        </div>
+        <div class="rung">
+          <span class="k">Your baseline</span>
+          <div class="from"><span class="yr">2026</span>The 95% lab result needed a model trained for each person.</div>
+          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
+          <div class="to"><span class="yr">2035, assumed</span>The piece calibrates to you in two weeks.</div>
+        </div>
+      </div>
+      <p class="src" style="margin-top: 20px"><a href="https://www.businesswire.com/news/home/20260209126231/en">NextSense tip plan</a> &middot; <a href="https://www.emotiv.com/products/mn8">Emotiv MN8 battery</a></p>
+    </div>
+  </section>
+
+  <!-- 6 what the piece does not do -->
+  <section class="sec">
+    <div class="wrap">
+      <h2>What the piece does not do.</h2>
+      <ul class="nots">
+        <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/><path d="M6 6 L22 22" style="stroke: var(--aude-accent); stroke-width: 2.2; stroke-linecap: round"/></svg><span>It cannot read thoughts.</span></li>
+        <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/><path d="M6 6 L22 22" style="stroke: var(--aude-accent); stroke-width: 2.2; stroke-linecap: round"/></svg><span>What you do with your agent is invisible to it.</span></li>
+        <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/><path d="M6 6 L22 22" style="stroke: var(--aude-accent); stroke-width: 2.2; stroke-linecap: round"/></svg><span>Daytime effort stays out of the numbers.<small>Outside the lab, a 2026 earbud gets it right 68% of the time.</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 the gym -->
   <section class="sec white center gym">
     <div class="wrap">
-      <h2>Want company? Add the gym.</h2>
-      <p class="lede">R$ 149 a month in São Paulo. Up to 16 people, one coach, everyone&rsquo;s Load on the wall.</p>
+      <h2>Train at home, or at the gym.</h2>
+      <p class="lede">US$ 29 a month with the piece and sessions at home. US$ 89 adds the gym in São Paulo: up to 16 people and one coach.</p>
       <ul class="classes" aria-label="Classes at the gym"><li>Strategy</li><li>Debate</li><li>Writing</li><li>Decision</li></ul>
       <figure class="wall" data-reveal>
-        <svg viewBox="0 0 720 330" role="img" aria-label="A class seen from the back: a wall screen with sixteen live Load bars, one coach in front and sixteen people in two rows">
+        <svg viewBox="0 0 720 330" role="img" aria-label="A class seen from the back: a wall screen with sixteen live bars, one coach in front and sixteen people in two rows">
           <rect class="w-screen" x="80" y="10" width="560" height="120" rx="10"/>
           <g>
             <rect class="w-bar" x="110" y="32" width="18" height="78" rx="4" style="animation-delay:-.2s"/>
@@ -401,82 +551,6 @@
         </svg>
       </figure>
       <div class="actions"><a class="btn btn-line" href="membership.html">Compare the plans</a></div>
-    </div>
-  </section>
-
-  <!-- what Aude gives back -->
-  <section class="sec gives" id="gives">
-    <div class="wrap">
-      <h2>What Aude gives back.</h2>
-      <div class="split">
-        <figure class="report" data-reveal>
-          <svg viewBox="0 0 360 320" role="img" aria-label="The morning report: yesterday, yours, 7 decisions, 2 pages and 40 minutes of reading">
-            <rect class="r-card" x="20" y="16" width="320" height="288" rx="22"/>
-            <path class="r-mark" d="M54 46 A11 11 0 0 1 54 68"/>
-            <text class="r-head" x="74" y="64">Yesterday, yours</text>
-            <line class="r-rule" x1="52" y1="96" x2="308" y2="96"/>
-            <rect class="r-hi" x="40" y="118" width="4" height="48" rx="2"/>
-            <text class="r-num on" x="56" y="160">7</text><text class="r-lbl on" x="132" y="158">decisions</text>
-            <text class="r-num" x="56" y="222">2</text><text class="r-lbl" x="132" y="220">pages</text>
-            <text class="r-num" x="56" y="284">40</text><text class="r-lbl" x="132" y="282">minutes of reading</text>
-          </svg>
-        </figure>
-        <div>
-          <h3 class="g-main">Your choices</h3>
-          <p class="g-lede">Every day your plan names the decisions that are yours, and your agent stays out of them.</p>
-          <ul class="g-more">
-            <li><b>Your own work.</b> The training is a first version done by you.</li>
-            <li><b>Your voice.</b> Debate out loud, write by hand.</li>
-            <li><b>People.</b> A room of sixteen and no agent.</li>
-            <li><b>Quiet.</b> Time with nothing talking, and reading with no summary.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="limit">Aude does not treat anxiety or depression. The 2036 study measures what the training changes.</p>
-    </div>
-  </section>
-
-  <!-- 6 why the training works -->
-  <section class="sec white why">
-    <div class="wrap">
-      <h2>Why the training works.</h2>
-      <div class="grid2 proof">
-
-        <div data-reveal>
-          <svg viewBox="0 0 320 150" aria-hidden="true">
-            <g>
-              <line class="link-line" x1="90" y1="75" x2="42" y2="40"/><line class="link-line" x1="90" y1="75" x2="38" y2="96"/>
-              <line class="link-line" x1="90" y1="75" x2="86" y2="20"/><line class="link-line" x1="90" y1="75" x2="138" y2="36"/>
-              <line class="link-line" x1="90" y1="75" x2="144" y2="100"/><line class="link-line" x1="90" y1="75" x2="92" y2="130"/>
-            </g>
-            <g class="f-acc">
-              <circle cx="42" cy="40" r="11"/><circle cx="38" cy="96" r="11"/><circle cx="86" cy="20" r="11"/>
-              <circle cx="138" cy="36" r="11"/><circle cx="144" cy="100" r="11"/><circle cx="92" cy="130" r="11"/>
-            </g>
-            <circle class="f-ink" cx="90" cy="75" r="14"/>
-            <circle class="f-soft" cx="262" cy="75" r="11"/>
-          </svg>
-          <div class="big">Guided beat alone.</div>
-          <p>In the U.S. POINTER trial, coaching improved thinking more than the program alone.</p>
-          <a class="src" href="https://alz.org/us-pointer/study-results">alz.org</a>
-        </div>
-
-        <div data-reveal>
-          <svg viewBox="0 0 320 150" aria-hidden="true">
-            <line class="base-line" x1="20" y1="90" x2="300" y2="90"/>
-            <path class="draw-in" pathLength="1" d="M20 90 H300" style="fill: none; stroke: var(--aude-accent); stroke-width: 4; stroke-linecap: round"/>
-            <circle class="f-gold" cx="34" cy="90" r="8"/>
-            <circle class="f-gold" cx="54" cy="90" r="8"/>
-            <circle class="f-ink" cx="300" cy="90" r="9"/>
-            <text class="lbl" x="20" y="128">0</text>
-            <text class="lbl" x="300" y="128" text-anchor="end">20 yrs</text>
-          </svg>
-          <div class="big">25% fewer</div>
-          <p>dementia diagnoses 20 years later in the ACTIVE study, with booster sessions. Without them, the effect disappeared.</p>
-          <a class="src" href="https://www.hopkinsmedicine.org/news/newsroom/news-releases/2026/02/cognitive-speed-training-linked-to-lower-dementia-incidence-up-to-20-years-later">hopkinsmedicine.org</a>
-        </div>
-
-      </div>
       <div class="next"><a href="index.html">&larr; Home</a><a href="membership.html">Membership &rarr;</a></div>
     </div>
   </section>

@@ -1,24 +1,24 @@
 {
   "company": {
     "name": "Aude",
-    "what": "The wearable for the brain, with gyms to train it. A small piece worn behind the ear measures how hard the person's brain works each day.",
+    "what": "The wearable for the brain, with gyms to train it. A small piece worn behind the ear reads sleep, and a 3-minute check every morning gives the main number, Form.",
     "tagline": "Dare to think for yourself.",
     "sample_notice": "Sample data from Aude, a fictional company created for the Norte Compass case."
   },
   "numbers_explained": {
-    "Load": "0 to 100. How hard the brain worked yesterday on its own, without an agent.",
-    "Rest": "How the brain recovered, sleep included, as a percentage.",
-    "Form": "The brain's age against the person's own age. It moves slowly, over months."
+    "Form": "0 to 100, the main number. The score of a 3-minute check every morning (attention and reaction, working memory, reasoning), read against the person's own last 90 days.",
+    "Rest": "Last night's sleep, read by the piece.",
+    "Load": "The training the person did in Aude this week (sessions at home and classes at the gym), counted in minutes."
   },
   "plans": [
     {
       "name": "Aude",
-      "price": "US$ 9 a month (R$ 49 in Brazil)",
+      "price": "US$ 29 a month, worldwide",
       "includes": "The piece, the three numbers and the daily training at home. Mailed worldwide."
     },
     {
       "name": "Aude + Gym",
-      "price": "R$ 149 a month, in São Paulo",
+      "price": "US$ 89 a month, in São Paulo",
       "includes": "Everything in Aude, plus unlimited classes in the three gyms."
     }
   ],
@@ -41,16 +41,21 @@
   "today": {
     "date": "Tuesday, May 15, 2035",
     "numbers": {
-      "Load": "68 (week average 61)",
-      "Rest": "84%",
-      "Form": "−2 years"
+      "Form": "74 (90-day average 68)",
+      "Rest": "84%, 7 h 20 min of sleep",
+      "Load": "95 minutes this week"
     },
-    "yesterday_yours": {"decisions": 7, "pages": 2, "minutes_read": 40},
+    "morning_check": {
+      "time": "07:01",
+      "length": "3 minutes",
+      "status": "Done",
+      "score": "Form 74"
+    },
     "training": {
-      "title": "Write for 20 minutes on your own",
+      "title": "Writing session, 20 minutes",
       "time": "07:30",
       "place": "At home",
-      "load": "+24 Load"
+      "load": "+20 min Load"
     },
     "class": {
       "type": "Strategy",
@@ -58,17 +63,13 @@
       "gym": "Aude Paulista",
       "coach": "Teresa",
       "people": 16,
-      "load": "+38 Load"
+      "load": "+50 min Load"
     },
-    "decisions_own": [
-      "Which of two candidates to hire for their team.",
-      "Whether to move their mother closer to them.",
-      "What to say in Friday's review of their own work."
-    ],
+    "week_so_far": {"sessions_at_home": 3, "classes": 1, "minutes": 95},
     "asks_of_agent": [
       "Stay quiet from 07:30 until the member finishes.",
-      "No drafts and no hints.",
-      "Do not prepare a recommendation for the three decisions."
+      "No drafts and no hints during training.",
+      "Stay quiet during the class, 18:30 to 19:20."
     ]
   },
   "week_classes": [
@@ -77,5 +78,10 @@
     {"type": "Writing", "day": "Thu", "time": "07:00", "gym": "Aude Paulista", "max_people": 16},
     {"type": "Decision", "day": "Sat", "time": "10:00", "gym": "Aude Tatuapé", "max_people": 16}
   ],
-  "asks_before_acting": "Ask before you act. Signing up, booking and sharing data all need the person's yes."
+  "asks_before_acting": "Ask before you act. Signing up, booking and sharing data all need the person's yes.",
+  "brain_age": "An exam every three months, from sleep recordings. Not a daily number.",
+  "free_check": {
+    "what": "The same 3-minute check, without the piece, offered through the person's own agent. It gives the person's first Form.",
+    "sample": "A 40-second sample at aude/check.html."
+  }
 }

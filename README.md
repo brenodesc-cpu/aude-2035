@@ -2,7 +2,7 @@
 
 Aude is a fictional company, created in December 2026 for the second phase of the Norte Compass program. The brief: pick a problem that will matter in 2035 and design a company to solve it.
 
-By 2035 most people have an AI agent that works, buys and decides for them, and the brain falls out of use. Aude is the wearable for your brain, with gyms to train it. A small piece behind the ear measures how hard your brain works on its own and shows three numbers every morning: Load, Rest and Form. The daily plan names the decisions that are yours, and your agent stays out of them.
+By 2035 most people have an AI agent that works, buys and decides for them, and the brain falls out of use. Aude is the wearable for your brain, with gyms to train it. Every morning a 3-minute check gives Form, the main number, read against your own last 90 days. The small piece behind the ear reads your sleep (Rest), and Load counts your training minutes in Aude this week. The goal is a mind kept in shape for the decisions that are yours.
 
 Everything about Aude is invented: the company, the people, the 2035 headlines and the numbers. Every real fact on the site has its source on the sources page.
 
