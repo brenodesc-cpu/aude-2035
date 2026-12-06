@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aude, where it goes</title>
-<meta name="description" content="After 2037 each reading opens a path: risk jobs, schools, gyms, health, other devices and agents. Your data leaves only when you authorise it.">
+<meta name="description" content="After 2037 each reading opens a path: risk jobs, schools, health, other devices, agents and Aude houses. Your data leaves only when you authorise it.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -31,6 +31,21 @@
   .vh h3 { margin: 0 0 10px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; }
   .vh p { color: var(--aude-ink-soft); max-width: 40ch; }
   @media (max-width: 760px) { .vh { grid-template-columns: minmax(0, 1fr); } }
+  .house { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .house figure { margin: 0; }
+  .house svg { display: block; width: 100%; height: auto; }
+  .house .gr { stroke: var(--aude-line); stroke-width: 2; }
+  .house .hs { fill: none; stroke: var(--aude-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .house .hs.thin { stroke-width: 2; }
+  .house .tb { fill: var(--aude-ink); }
+  .house .mb circle { fill: var(--aude-accent); }
+  .house .pc path { fill: none; stroke: var(--aude-highlight); stroke-width: 3; stroke-linecap: round; }
+  .house .fence { stroke: var(--aude-ink-soft); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
+  .house .dv * { fill: none; stroke: var(--aude-ink-soft); stroke-width: 2; opacity: .6; }
+  .house .cap { font: 500 19px var(--aude-font-body); fill: var(--aude-ink); }
+  .house .cap.soft { fill: var(--aude-ink-soft); font-weight: 400; }
+  .house h2 { margin: 0; }
+  @media (max-width: 760px) { .house { grid-template-columns: minmax(0, 1fr); } }
   .sec.green h2 { max-width: 20ch; }
 </style>
 </head>
@@ -95,7 +110,7 @@
     <div class="wrap">
       <h1>Each reading opens a path.</h1>
       <figure class="map" data-reveal>
-          <svg class="wide" viewBox="0 0 1000 560" role="img" aria-label="The reading at the centre with six paths: fatigue to risk jobs, attention to students and schools, reasoning to group training in gyms, sleep and history to doctors, health plans and drug trials, other devices measuring the Aude way, and agents consulting the reading the person allows.">
+          <svg class="wide" viewBox="0 0 1000 560" role="img" aria-label="The reading at the centre with six paths: fatigue to risk jobs, attention to students and schools, community to Aude houses, sleep and history to doctors, health plans and drug trials, other devices measuring the Aude way, and agents consulting the reading the person allows.">
           <path class="ray" d="M500 280 L300 110"/>
           <path class="ray" d="M500 280 L300 300"/>
           <path class="ray" d="M500 280 L300 490"/>
@@ -106,8 +121,8 @@
           <rect class="box" x="40" y="60" width="260" height="100" rx="10"/><text class="rd" x="60" y="90">Fatigue</text><text class="to" x="60" y="120">Risk jobs</text>
           <text class="to" x="60" y="146" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">drivers, pilots, surgeons</text>
           <rect class="box" x="40" y="250" width="260" height="100" rx="10"/><text class="rd" x="60" y="280">Attention</text><text class="to" x="60" y="310">Students and schools</text>
-          <rect class="box" x="40" y="440" width="260" height="100" rx="10"/><text class="rd" x="60" y="470">Reasoning</text><text class="to" x="60" y="500">Group training</text>
-          <text class="to" x="60" y="526" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">in gyms that exist</text>
+          <rect class="box" x="40" y="440" width="260" height="100" rx="10"/><text class="rd" x="60" y="470">Community</text><text class="to" x="60" y="500">Aude houses</text>
+          <text class="to" x="60" y="526" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">days without the agent</text>
           <rect class="box" x="700" y="60" width="260" height="100" rx="10"/><text class="rd" x="720" y="90">Sleep and history</text><text class="to" x="720" y="120">Doctors, health plans</text>
           <text class="to" x="720" y="146" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">and drug trials</text>
           <rect class="box" x="700" y="250" width="260" height="100" rx="10"/><text class="rd" x="720" y="280">Other devices</text><text class="to" x="720" y="310">Earbuds and glasses</text>
@@ -120,7 +135,7 @@
           <circle class="hub" cx="200" cy="110" r="90"/><use href="#piece" x="180" y="50" width="40" height="80"/><text class="hl" x="200" y="164" text-anchor="middle" style="font-size:17px">Your reading</text>
           <rect class="box" x="10" y="230" width="180" height="90" rx="10"/><text class="rd" x="24" y="264">Fatigue</text><text class="to" x="24" y="294">Risk jobs</text>
           <rect class="box" x="210" y="230" width="180" height="90" rx="10"/><text class="rd" x="224" y="264">Attention</text><text class="to" x="224" y="294">Schools</text>
-          <rect class="box" x="10" y="355" width="180" height="90" rx="10"/><text class="rd" x="24" y="389">Reasoning</text><text class="to" x="24" y="419">Gyms</text>
+          <rect class="box" x="10" y="355" width="180" height="90" rx="10"/><text class="rd" x="24" y="389">Community</text><text class="to" x="24" y="419">Aude houses</text>
           <rect class="box" x="210" y="355" width="180" height="90" rx="10"/><text class="rd" x="224" y="389">Sleep, history</text><text class="to" x="224" y="419">Health</text>
           <rect class="box" x="10" y="480" width="180" height="90" rx="10"/><text class="rd" x="24" y="514">Other devices</text><text class="to" x="24" y="544">Earbuds, glasses</text>
           <rect class="box" x="210" y="480" width="180" height="90" rx="10"/><text class="rd" x="224" y="514">Your agent</text><text class="to" x="224" y="544">Agents</text>
@@ -137,16 +152,41 @@
     </div>
   </section>
 
+  <section class="sec">
+    <div class="wrap house">
+      <figure data-reveal>
+        <svg viewBox="0 0 640 320" role="img" aria-label="A house with members inside around a table, and their devices left outside">
+          <line class="gr" x1="30" y1="270" x2="610" y2="270"/>
+          <path class="hs" d="M150 270 V150 L300 62 L450 150 V270"/>
+          <path class="hs" d="M132 160 L300 62 L468 160"/>
+          <rect class="tb" x="232" y="226" width="136" height="8" rx="4"/>
+          <line class="hs thin" x1="250" y1="234" x2="250" y2="270"/><line class="hs thin" x1="350" y1="234" x2="350" y2="270"/>
+          <g class="mb"><circle cx="214" cy="204" r="13"/><circle cx="262" cy="190" r="13"/><circle cx="300" cy="184" r="13"/><circle cx="338" cy="190" r="13"/><circle cx="386" cy="204" r="13"/></g>
+          <g class="pc"><path d="M222 196 a9 9 0 0 1 0 16"/><path d="M270 182 a9 9 0 0 1 0 16"/><path d="M308 176 a9 9 0 0 1 0 16"/><path d="M346 182 a9 9 0 0 1 0 16"/><path d="M394 196 a9 9 0 0 1 0 16"/></g>
+          <line class="fence" x1="500" y1="120" x2="500" y2="270"/>
+          <g class="dv"><rect x="528" y="214" width="26" height="46" rx="6"/><circle cx="578" cy="250" r="9"/><path d="M566 226 h8 m4 0 h8 M574 226 a4 4 0 0 1 4 0"/><circle cx="570" cy="226" r="5"/><circle cx="586" cy="226" r="5"/></g>
+          <text class="cap" x="300" y="304" text-anchor="middle">members, a few days</text>
+          <text class="cap soft" x="556" y="304" text-anchor="middle">the agent waits</text>
+        </svg>
+      </figure>
+      <div>
+        <h2>Aude houses.</h2>
+        <p class="lede">A few days thinking on your own, with other members. The piece shows how your mind does without the agent.</p>
+        <p class="when">An idea for after 2037, outside the plan numbers.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec white">
     <div class="wrap">
       <h2>Who pays in each path.</h2>
       <ul class="pays">
         <li><b>Risk jobs</b><span>The operator pays for fatigue alerts its people authorise. WHOOP already sells to teams.</span></li>
         <li><b>Students and schools</b><span>The school pays, and the student keeps the reading.</span></li>
-        <li><b>Group training</b><span>A gym pays a licence to run Aude training with a coach. Les Mills licenses its classes to gyms.</span></li>
         <li><b>Doctors, health plans, drug trials</b><span>They pay for the years of history a person shares. Trials already buy measures of thinking from Cogstate.</span></li>
         <li><b>Other devices</b><span>Earbud and glasses makers pay to measure in the Aude standard. Neurable puts its sensors in other brands&rsquo; headphones.</span></li>
         <li><b>Agents</b><span>Agent makers pay for the reading a person allows them to see.</span></li>
+        <li><b>Aude houses</b><span>The member pays for the stay. Unplugged already rents cabins in the UK where the phone stays in a locked box.</span></li>
       </ul>
     </div>
   </section>
