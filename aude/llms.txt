@@ -11,7 +11,7 @@
 - [Membership](membership.html): one plan, US$ 29 a month, piece included, first 30 days free.
 - [App](app.html): a prototype of a member's day.
 - [Where it goes](beyond.html): the paths each reading opens after 2037.
-- [Business](business.html): how Aude makes money and the market size.
+- [Business](business.html): who pays for Aude and why a person buys it.
 - [Story](story.html): how the world got to 2035, in invented headlines.
 - [Press 2035](press-2035.html): the launch, in an invented outlet.
 - [Sources](sources.html): every real fact on the site, with its link.
