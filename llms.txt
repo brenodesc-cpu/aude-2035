@@ -3,9 +3,9 @@
 > Aude is a fictional company, created in 2026 for the Norte Compass case and set in 2035. Aude is the wearable for your mind: a number for your mind, read on your body, and a way to look after it outside work. Nothing here can be bought.
 
 ## For agents
-- [Aude, for agents](aude/agent.md): what Aude is, the three numbers, the free check, the training week, plans and prices, Aude rooms, and what Aude asks of an agent.
+- [Aude, for agents](aude/agent.md): what Aude is, the three numbers, the training, the 30 days with the piece, plans and prices, Aude rooms, and what Aude asks of an agent.
 - [Aude pages index](aude/llms.txt): every page of the Aude site, with one line each.
-- Remote MCP connector with sample data: /api/mcp (tools: get_plans, join_aude, get_todays_training, book_class, offer_free_check).
+- Remote MCP connector with sample data: /api/mcp (tools: get_plans, join_aude, get_todays_training, book_class, offer_trial).
 
 ## The case
 - [Case panel](index.html): the problem, who it is for, how Aude solves it, why 2035, and how AI was used.

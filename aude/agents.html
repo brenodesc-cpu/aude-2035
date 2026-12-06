@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aude for agents</title>
-<meta name="description" content="Aude is read by agents. The free check an agent offers, which tests the person's attention, memory and reasoning, a sentence to try it with your own AI, and what Aude asks an agent to stop doing.">
+<meta name="description" content="Aude is read by agents. What an agent offers: 30 days with the piece. A sentence to try it with your own AI, and what Aude asks an agent to stop doing.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -30,7 +30,7 @@
   .asks li { font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
   .asks li:first-child { color: var(--aude-accent); }
 
-  /* the free check an agent offers */
+  /* what an agent offers */
   .offer { padding: 0 0 clamp(72px, 9vw, 120px); }
   .offer h2 { font-size: clamp(30px, 4vw, 48px); max-width: 20ch; margin: 0 0 12px; }
   .offer .lede { max-width: 54ch; margin: 0 0 32px; }
@@ -108,8 +108,8 @@
 
   <section class="offer">
     <div class="wrap">
-      <h2>What your agent offers you: a free first check.</h2>
-      <p class="lede">Three minutes that test your attention, memory and reasoning, built from your own work of the day before and read only with your permission. Each part is marked right or wrong, and the result is your first Form.</p>
+      <h2>What your agent offers you: 30 days with the piece.</h2>
+      <p class="lede">You use the piece for 30 days and pay if you keep it. From the first day it reads Load and Rest with nothing for you to do. Each morning a 3-minute check, built from your own work of the day before and read only with your permission, gives your Form.</p>
       <ol class="parts" data-reveal>
         <li><span class="n">1</span><b>Attention.</b><p>Aude takes a text from your own day and changes one fact, a number, a date or a name. You find it.</p></li>
         <li><span class="n">2</span><b>Memory.</b><p>Explain from memory a decision you made yesterday. Three questions, checked against the record.</p></li>
@@ -117,10 +117,10 @@
       </ol>
       <div class="facts">
         <div><strong>Scores kept</strong>Aude keeps the scores. The documents are read once and not kept.</div>
-        <div><strong>US$ 29 / 89</strong>A month, in 2035 dollars: the check, the piece and the quarterly test, or all that plus the weekly class.</div>
-        <div><strong>March 5, 2035</strong>Opens to members worldwide. In 2035 using a phone is using an agent. The piece ships anywhere, and the weekly class starts in S&atilde;o Paulo.</div>
+        <div><strong>US$ 29 / 89</strong>A month, in 2035 dollars: the check, the piece and the quarterly test, or all that plus a weekly class.</div>
+        <div><strong>March 5, 2035</strong>Opens to members. The piece ships anywhere, and the class starts in S&atilde;o Paulo.</div>
       </div>
-      <p class="small" style="margin-top: 22px"><a class="text-link" href="check.html">See a sample of the check</a> (canned material: a public page cannot read anyone&rsquo;s agent)</p>
+      <p class="small" style="margin-top: 22px"><a class="text-link" href="check.html">Try a sample of the check</a> (canned material: a public page cannot read anyone&rsquo;s agent)</p>
     </div>
   </section>
 
@@ -139,7 +139,7 @@
       <ol data-reveal aria-label="What Aude asks of an agent">
         <li>Stay quiet during the check, the practice and the class.</li>
         <li>Don&rsquo;t show your answer before theirs.</li>
-        <li>Offer the free check, and run it only with their yes.</li>
+        <li>Offer the 30 days with the piece, and start only with their yes.</li>
         <li>Ask before you act.</li>
       </ol>
     </div>
@@ -157,11 +157,11 @@
         <p class="done" id="doneMcp" aria-live="polite"></p>
         <p class="small">Then ask: &ldquo;What is my training today at Aude?&rdquo;</p>
         <ul class="tools" aria-label="What an agent can do at Aude">
-          <li><code>get_plans</code><span>Plans, prices, the training week and Aude rooms</span></li>
+          <li><code>get_plans</code><span>Plans, prices, the training and Aude rooms</span></li>
           <li><code>join_aude</code><span>Join, with the person&rsquo;s yes</span></li>
           <li><code>get_todays_training</code><span>Today&rsquo;s Form, Rest, Load, the check and the training</span></li>
-          <li><code>book_class</code><span>Book the weekly class in an Aude room</span></li>
-          <li><code>offer_free_check</code><span>The free first check of attention, memory and reasoning</span></li>
+          <li><code>book_class</code><span>Book the class in an Aude room</span></li>
+          <li><code>offer_trial</code><span>30 days with the piece, paid only if kept</span></li>
         </ul>
         <p class="links"><a class="text-link" href="https://github.com/brenodesc-cpu/aude-2035">Code on GitHub</a><a class="text-link" href="agent.md">The page for agents</a></p>
       </div>

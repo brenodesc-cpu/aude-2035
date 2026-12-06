@@ -4,9 +4,9 @@
     "headline": "The wearable for your mind.",
     "what": "Aude is a wearable for your mind. A piece behind your ear reads how much your mind worked and how well it rested, a 3-minute check shows how sharp it is, and you train it outside work.",
     "in_short": "A number for your mind, read on your body, and a way to look after it outside work.",
-    "problem": "In 2035 the agent does the mental work, the mind weakens from lack of use, and you can neither notice it nor look after it.",
-    "for_whom": "For anyone with a phone, worldwide: in 2035 using a phone is using an agent. The weekly class starts in São Paulo. Aude does not sell to employers, insurers, schools or governments.",
-    "work_and_care": "Aude never changes, slows or holds back the agent while the person works. The check runs before work, and the training happens outside it.",
+    "problem": "In 2035 the agent does the mental work, the mind weakens from lack of use, and you can neither describe the loss nor look after it.",
+    "for_whom": "For people paid to think: lawyers, doctors, engineers, analysts. Their agent does most of the work, and their value is still their own judgement. Aude sells online to the person, who pays out of their own pocket; it does not sell to employers, insurers, schools or governments.",
+    "what_you_get": "A mind in shape: you see each day how much you used your mind and how sharp it is, and you train what slips.",
     "founded": "Founded in 2033 by Breno Cavalcanti. Open to members since March 5, 2035.",
     "tagline": "Dare to think for yourself.",
     "sample_notice": "Sample data from Aude, a fictional company created for the Norte Compass case."
@@ -21,7 +21,7 @@
     "Memory: explain from memory a decision you made yesterday.",
     "Reasoning: solve one small problem before you see any answer."
   ],
-  "check_privacy": "The check is built on the person's own work of the day before, read only with their permission, which is why it is new every day. Aude keeps the scores and does not keep the documents. On a day with no work to read, it uses a public text. Aude never touches the agent while the person works; the check runs before work.",
+  "check_privacy": "The check is built on the person's own work of the day before, read only with their permission, which is why it is new every day. Aude keeps the scores and does not keep the documents. On a day with no work to read, it uses a public text. The check runs before work.",
   "piece": "Worn behind the ear. Dry electrodes read the brain's electrical activity: sleep at night (Rest) and mental effort during the day (Load). A motion sensor and a heart sensor log exercise. It does not read thoughts. It comes with the membership.",
   "quarterly_test": "Every three months, 45 minutes on tasks the person never trained on, in an Aude room with a coach present and the piece on. Where no room is open yet, at home with the piece on. By 2035 any test taken on a screen can be answered by an agent, so the number only counts when it is read on the body or taken in a room with someone present.",
   "plans": [
@@ -33,21 +33,21 @@
     {
       "name": "Aude + Class",
       "price": "US$ 89 a month",
-      "includes": "Everything in Aude, plus the weekly class in any Aude room."
+      "includes": "Everything in Aude, plus a 45-minute class each week in an Aude room, with a coach and up to 16 people. For people who want to train with others."
     }
   ],
   "plan_terms": [
-    "Open to members worldwide since March 5, 2035. The weekly class starts in São Paulo.",
+    "The class starts in São Paulo.",
     "Prices are in 2035 dollars: about US$ 23 and US$ 71 in 2026 money (assumption: 2.5% inflation a year).",
-    "The piece comes with the membership. The first Form, from the free check, does not need it.",
+    "30 days with the piece: the person uses it for 30 days and pays if they keep it.",
     "The piece is replaced free every three years."
   ],
   "gym_city": "São Paulo",
-  "network": "15 Aude rooms in São Paulo in 2035. Aude owns one, where the class is designed and filmed. The others are licensed rooms with a certified coach inside a gym, a university or a professional association that already exists. The host never sees a member's numbers.",
+  "network": "15 Aude rooms in São Paulo in 2035. A room is where the test every three months and the optional class happen, with a certified coach. Rooms sit inside gyms, universities and professional associations, under licence. The host never sees a member's numbers.",
   "rooms": [
     {
       "name": "Aude Vila Madalena",
-      "kind": "Aude's own room"
+      "kind": "licensed room inside Ladeira Gym Vila Madalena"
     },
     {
       "name": "Aude Pinheiros",
@@ -66,17 +66,12 @@
       "kind": "licensed room inside Ladeira Gym Tatuapé"
     }
   ],
-  "training_week": [
-    "Exercise, 3 to 4 times a week, 30 to 35 minutes, anywhere. The piece logs it.",
-    "One 45-minute class a week, a coach and up to 16 people.",
-    "One hard skill practised without the agent for three months, 3 to 5 sessions of 20 minutes a week."
+  "training": [
+    "Effort on purpose. The care is use: the person picks something hard to do with their own head, outside work, and the piece counts the minutes of real effort (Load).",
+    "Aude points to the two things with trial evidence: aerobic exercise and learning a hard skill without the agent.",
+    "How much a person needs is read from their own Load against their own average. Aude sets no weekly dose."
   ],
-  "class_blocks": [
-    "0 to 12 min: hard effort on a bike or rower with a spoken task on top.",
-    "12 to 20 min: without notes or phone, write what you decided at work since the last class; a partner checks.",
-    "20 to 38 min: one real problem without the agent, in a set time. Then the agent's answer is shown and each person marks where theirs was better or worse.",
-    "38 to 45 min: debate in pairs, and the coach logs one goal for the week."
-  ],
+  "does_it_work": "Aude promises the measure. It makes no promise of more intelligence.",
   "class_rules": "45 minutes, up to 16 people, one coach, no agents in the room. No league, no ranking.",
   "member": {
     "name": "the member",
@@ -170,8 +165,8 @@
     }
   ],
   "asks_before_acting": "Ask before you act. Signing up, booking, sharing data and letting Aude read the person's work of the day before for the check all need the person's yes.",
-  "free_check": {
-    "what": "The first Form is free and needs no piece. The person's own agent offers a 3-minute check built on the person's own work of the day before, read with their permission. Aude keeps the score and does not keep the documents. There is no 90-day baseline yet, so the first Form stands alone.",
-    "sample": "A sample with canned material, since a public page has no access to anyone's work, is at aude/check.html."
+  "trial": {
+    "what": "30 days with the piece. The person gets the piece and uses it for 30 days, and pays if they keep it. From the first day the piece reads Load and Rest with nothing for them to do.",
+    "sample": "A sample of the morning check, with canned material, is at aude/check.html for anyone to try."
   }
 }

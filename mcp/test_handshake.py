@@ -13,7 +13,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SERVER = os.path.join(HERE, "aude_server.py")
 NOTICE = "Sample data from Aude, a fictional company created for the Norte Compass case."
-EXPECTED_TOOLS = ["get_plans", "join_aude", "get_todays_training", "book_class", "offer_free_check"]
+EXPECTED_TOOLS = ["get_plans", "join_aude", "get_todays_training", "book_class", "offer_trial"]
+BANNED = ["free check", "anyone with a phone", "owns", "never touches", "number decides", "hard to notice",
+          "first form is free", "designed and filmed"]
+
+
+def clean(text):
+    low = text.lower()
+    return not any(b in low for b in BANNED)
 
 results = []
 
@@ -100,10 +107,16 @@ def main():
         check("get_plans", valid_call(r, c.next_id) and "US$ 29" in t and "US$ 89" in t and "Aude Vila Madalena" in t
               and "wearable for your mind" in t and "mental effort" in t and "Attention:" in t and "Memory:" in t
               and "Reasoning:" in t and "coach present" in t and "does not read thoughts" in t
-              and "quarterly test" in t.lower() and "rain age" not in t and "judge" not in t.lower())
+              and "quarterly test" in t.lower() and "rain age" not in t and "judge your agent" not in t.lower() and "agent's work" not in t
+              and "people paid to think" in t and "neither describe the loss nor look after it" in t
+              and "Effort on purpose" in t and "promises the measure" in t and "30 days with the piece" in t
+              and "under licence" in t and "a week" not in t and clean(t))
+        check("get_plans has no class program or weekly dose",
+              "38 to 45 min" not in t and "3 to 4 times" not in t and "3 to 5 sessions" not in t)
 
         r = c.request("tools/call", {"name": "join_aude", "arguments": {"plan": "Aude + Class", "person_said_yes": True}})
-        check("join_aude", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in text_of(r) and "Nothing was charged" in text_of(r))
+        check("join_aude", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in text_of(r) and "Nothing was charged" in text_of(r)
+              and clean(text_of(r)))
 
         r = c.request("tools/call", {"name": "get_todays_training", "arguments": {}})
         t = text_of(r)
@@ -116,21 +129,25 @@ def main():
                 "Class, 18:30, Aude Pinheiros, coach Teresa", "Next quarterly test",
                 "Stay quiet during the skill practice", "No drafts and no hints"]
         missing = [n for n in need if n not in t]
-        check("get_todays_training", valid_call(r, c.next_id) and not missing and "rain age" not in t, "missing: %s" % missing)
+        check("get_todays_training", valid_call(r, c.next_id) and not missing and "rain age" not in t and clean(t),
+              "missing: %s" % missing)
 
         r = c.request("tools/call", {"name": "book_class", "arguments": {"room": "Aude Centro", "day": "Wed", "person_said_yes": True}})
         t = text_of(r)
         check("book_class", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in t and "Wed 12:15, Aude Centro" in t
-              and "professional association" in t and "38 to 45 min" in t)
+              and "professional association" in t and "38 to 45 min" not in t and clean(t))
 
-        r = c.request("tools/call", {"name": "offer_free_check", "arguments": {}})
-        check("offer_free_check without yes asks first", valid_call(r, c.next_id) and "Not started" in text_of(r))
-        r = c.request("tools/call", {"name": "offer_free_check", "arguments": {"person_said_yes": True}})
+        r = c.request("tools/call", {"name": "offer_trial", "arguments": {}})
         t = text_of(r)
-        check("offer_free_check", valid_call(r, c.next_id) and "first Form" in t and "check.html" in t
-              and "Attention: find the one fact Aude changed" in t and "Memory: explain from memory" in t
-              and "Reasoning: solve one small problem" in t and "does not keep the documents" in t
-              and "agent's work" not in t)
+        check("offer_trial without yes asks first", valid_call(r, c.next_id) and "Not started" in t
+              and "30 days" in t and "pay if you keep it" in t and clean(t))
+        r = c.request("tools/call", {"name": "offer_trial", "arguments": {"person_said_yes": True}})
+        t = text_of(r)
+        check("offer_trial", valid_call(r, c.next_id) and "30 days with the piece" in t and "pays if they keep it" in t
+              and "Load and Rest" in t and "first day" in t and "check.html" in t and "US$ 29" in t
+              and "first Form" not in t and "agent's work" not in t and clean(t))
+        r = c.request("tools/call", {"name": "offer_free_check", "arguments": {}})
+        check("old offer_free_check name is gone", r.get("error", {}).get("code") == -32602)
 
         # Bad input must not crash the server.
         r = c.request("no/such/method")

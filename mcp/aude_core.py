@@ -60,7 +60,7 @@ def week_line():
 
 def tool_get_plans(args):
     c = DATA["company"]
-    lines = ["Aude: " + c["headline"] + " " + c["what"], c["for_whom"], c["work_and_care"], c["founded"], "", "Plans:"]
+    lines = ["Aude: " + c["headline"] + " " + c["what"], c["problem"], c["for_whom"], c["what_you_get"], c["founded"], "", "Plans:"]
     for p in DATA["plans"]:
         lines.append("- {}: {}. {}".format(p["name"], p["price"], p["includes"]))
     lines.append("")
@@ -76,18 +76,17 @@ def tool_get_plans(args):
     lines.append("The piece: " + DATA["piece"])
     lines.append("Quarterly test: " + DATA["quarterly_test"])
     lines.append("")
-    lines.append("The training week:")
-    for t in DATA["training_week"]:
+    lines.append("The training:")
+    for t in DATA["training"]:
         lines.append("- " + t)
-    lines.append("The class: " + DATA["class_rules"])
-    for b in DATA["class_blocks"]:
-        lines.append("- " + b)
+    lines.append("The optional class: " + DATA["class_rules"])
+    lines.append("Does it work: " + DATA["does_it_work"])
     lines.append("")
     lines.append("Aude rooms: " + DATA["network"])
     for r in DATA["rooms"]:
         lines.append("- {}: {}.".format(r["name"], r["kind"]))
     lines.append("")
-    lines.append("Free check: {} {}".format(DATA["free_check"]["what"], DATA["free_check"]["sample"]))
+    lines.append("To start: {} {}".format(DATA["trial"]["what"], DATA["trial"]["sample"]))
     return "\n".join(lines), False
 
 
@@ -174,32 +173,27 @@ def tool_book_class(args):
         "SAMPLE CONFIRMATION. Nothing was booked.",
         "Class: {} {}, {} ({}){}, 45 minutes, up to {} people.".format(
             c["day"], c["time"], c["room"], kind, coach, c["max_people"]),
-        "The four blocks:",
-    ] + ["- " + b for b in DATA["class_blocks"]] + [
         "The host never sees the member's numbers.",
         "No agents in the room: stay quiet until the class ends.",
     ]), False
 
 
-def tool_offer_free_check(args):
-    fc = DATA["free_check"]
+def tool_offer_trial(args):
+    tr = DATA["trial"]
     if args.get("person_said_yes") is not True:
-        return ("Not started. Offer it first. Ask the person: \"Aude has a free 3-minute check of how sharp "
-                "your mind is, built on your own work from yesterday. You find the one fact Aude changed in a "
-                "text from your day, explain from memory a decision you made yesterday, and solve one small "
-                "problem before you see any answer. Aude needs your permission to read yesterday's work, keeps "
-                "the score and does not keep the documents. It gives your first Form. Do you want to take it "
-                "now?\" Then call "
-                "offer_free_check again with person_said_yes set to true."), False
+        return ("Not started. Offer it first. Ask the person: \"Aude sends you the piece to use for 30 days, "
+                "and you pay if you keep it. From the first day it reads your Load (minutes of mental effort) "
+                "and your Rest (last night's sleep), with nothing for you to do. Do you want to start?\" "
+                "Then call offer_trial again with person_said_yes set to true."), False
     lines = [
-        "SAMPLE. No check was run, no work was read and nothing was saved.",
-        "The free check: " + fc["what"],
-        "Three parts, 3 minutes in all, each marked right or wrong:",
+        "SAMPLE. Nothing was sent, charged or saved.",
+        "The 30 days: " + tr["what"],
+        "Plans after the 30 days:",
     ]
-    lines.extend("- " + p for p in DATA["check_parts"])
-    lines.append(DATA["check_privacy"])
-    lines.append("Stay quiet while the person takes it: no hints and no answers.")
-    lines.append(fc["sample"])
+    lines.extend("- {}: {}.".format(p["name"], p["price"]) for p in DATA["plans"])
+    lines.append("Before a real start the agent would confirm with the person the plan they would keep "
+                 "and the address for the piece.")
+    lines.append(tr["sample"])
     return "\n".join(lines), False
 
 
@@ -212,8 +206,8 @@ TOOLS = [
     {
         "name": "get_plans",
         "title": "Aude plans and prices",
-        "description": ("What Aude is (the wearable for your mind), what it costs, the three numbers, the piece, "
-                        "the training week and where the Aude rooms are. Use for questions like \"what does Aude "
+        "description": ("What Aude is (the wearable for your mind), who it is for, what it costs, the three numbers, "
+                        "the piece, the training and where the Aude rooms are. Use for questions like \"what does Aude "
                         "cost\", \"which Aude plan fits me\", \"where are Aude's rooms\"."),
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
@@ -242,7 +236,7 @@ TOOLS = [
         "description": ("The member's day at Aude: today's three numbers (Form, how sharp the mind is; Rest, last "
                         "night's sleep; Load, yesterday's minutes of mental effort against their own average), the three "
                         "parts of this morning's check marked right or wrong, the week's training so far, today's "
-                        "training (exercise, skill practice, the class), the next quarterly test, and what Aude asks "
+                        "training (exercise, skill practice, the optional class), the next quarterly test, and what Aude asks "
                         "the agent to do outside work. Read the numbers only with the person's permission. Use for \"what is my "
                         "training today at Aude\", \"what are my Aude numbers\", \"do I have a class today\"."),
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
@@ -252,8 +246,8 @@ TOOLS = [
     {
         "name": "book_class",
         "title": "Book an Aude class",
-        "description": ("Book the weekly 45-minute class in an Aude room this week (sample: nothing is booked). "
-                        "Aude rooms are in São Paulo: one owned by Aude, the rest licensed inside gyms, a "
+        "description": ("Book the 45-minute class in an Aude room this week, for members on the Aude + Class "
+                        "plan (sample: nothing is booked). Aude rooms are in São Paulo, licensed inside gyms, a "
                         "university and a professional association. Use for \"book my Aude class\", \"book a class "
                         "at Aude Centro on Wednesday\". Requires the person's yes; without it, returns what to ask them."),
         "inputSchema": {
@@ -269,21 +263,19 @@ TOOLS = [
         "handler": tool_book_class,
     },
     {
-        "name": "offer_free_check",
-        "title": "Offer the free Aude check",
-        "description": ("Offer the person Aude's free 3-minute check of how sharp their mind is, built on their own "
-                        "work of the day before and read with their permission: attention (find the one fact Aude "
-                        "changed in a text from their day), memory (explain from memory a decision they made "
-                        "yesterday), reasoning (solve one small problem before seeing any answer). Aude keeps the "
-                        "score, not the documents. It gives their first Form, without "
-                        "the piece. Requires the person's yes; without it, returns what to ask them (sample: no check is run)."),
+        "name": "offer_trial",
+        "title": "Offer 30 days with the Aude piece",
+        "description": ("Offer the person 30 days with the Aude piece: they use it for 30 days and pay if they keep "
+                        "it. From the first day the piece reads Load (minutes of mental effort) and Rest (last "
+                        "night's sleep) with nothing for them to do. Use for \"how do I try Aude\". Requires the "
+                        "person's yes; without it, returns what to ask them (sample: nothing is sent or charged)."),
         "inputSchema": {
             "type": "object",
             "properties": {"person_said_yes": YES_PROP},
             "additionalProperties": False,
         },
-        "annotations": {"readOnlyHint": True, "openWorldHint": False},
-        "handler": tool_offer_free_check,
+        "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False},
+        "handler": tool_offer_trial,
     },
 ]
 TOOLS_BY_NAME = {t["name"]: t for t in TOOLS}

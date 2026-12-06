@@ -1,14 +1,14 @@
 # Aude
 
-> Aude is a wearable for your mind: a piece behind the ear reads how much your mind worked and how well it rested, a 3-minute check each morning shows how sharp it is, and you train it outside work. Set in 2035 and sold worldwide, for anyone with a phone, since using a phone is using an agent. The weekly class starts in São Paulo. It is a fictional company created in 2026 for the Norte Compass case. Nothing here can be bought.
+> Aude is a wearable for your mind: a piece behind the ear reads how much your mind worked and how well it rested, a 3-minute check each morning shows how sharp it is, and you train it outside work. Set in 2035, for people paid to think: lawyers, doctors, engineers, analysts. The optional class starts in São Paulo. It is a fictional company created in 2026 for the Norte Compass case. Nothing here can be bought.
 
 ## For agents
-- [Aude, for agents](agent.md): what Aude is, the three numbers, the free check, the training week, plans and prices, Aude rooms, the piece, the quarterly test, and what Aude asks of an agent.
+- [Aude, for agents](agent.md): what Aude is, the three numbers, the training, the 30 days with the piece, plans and prices, Aude rooms, the piece, the quarterly test, and what Aude asks of an agent.
 
 ## Pages
-- [How it works](how-it-works.html): the three numbers (Load, mental effort read by the piece; Rest; Form, the 3-minute check of attention, memory and reasoning), the piece, the training week and the quarterly test.
-- [The free check](check.html): a sample of the 3-minute morning check, with canned material because a public page cannot read anyone's work.
-- [Membership](membership.html): Aude at US$ 29 a month and Aude + Class at US$ 89 a month, with the weekly class in any Aude room in São Paulo.
+- [How it works](how-it-works.html): the three numbers (Load, mental effort read by the piece; Rest; Form, the 3-minute check of attention, memory and reasoning), the piece, the training and the quarterly test.
+- [Try a sample of the check](check.html): a sample of the 3-minute morning check, with canned material because a public page cannot read anyone's work.
+- [Membership](membership.html): Aude at US$ 29 a month and Aude + Class at US$ 89 a month, the second adding a weekly class in an Aude room in São Paulo. You use the piece for 30 days and pay if you keep it.
 - [Business](business.html): how Aude makes money and the market size, counted step by step.
 - [Story](story.html): how the world got to 2035, in headlines from 2027 to 2034.
 - [App](app.html): a working prototype of a member's Tuesday.
