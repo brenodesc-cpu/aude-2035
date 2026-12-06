@@ -286,6 +286,14 @@
   .slide.dark em { font-style: normal; color: var(--aude-highlight); }
   .slide.green { background: var(--aude-accent); color: var(--aude-accent-ink); }
   .slide.green p { max-width: 16ch; }
+  .mets { list-style: none; margin: 22px 0 0; padding: 0; max-width: 31rem; border-top: 1.5px solid var(--aude-ink); }
+  .mets li { display: grid; grid-template-columns: 6rem 1fr auto; gap: 2px 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--aude-line); font-size: .9375rem; }
+  .mets b { font-family: var(--aude-font-display); font-weight: 500; }
+  .mets i { font-style: normal; font-size: .8125rem; color: var(--aude-ink-soft); white-space: nowrap; }
+  .st p.mets-cap { font-size: .875rem; margin-top: 10px; }
+  .st figure.duo { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(8px, 2vw, 24px); align-items: end; }
+  .st figure.duo figcaption { margin-top: 10px; font-size: .8125rem; color: var(--aude-ink-soft); text-align: center; }
+  .vid-h { margin-bottom: 20px; }
 </style>
 </head>
 <body>
@@ -438,7 +446,27 @@
           <p>It sits behind your ear and reads your brain waves. From the activity it picks up in different areas of the brain, it tracks things like stress, energy, reasoning and memory.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/how-it-works.html">How it works <span aria-hidden="true">&rarr;</span></a></div>
         </div>
-        <figure>
+        <figure class="duo">
+          <div>
+            <svg class="dw" viewBox="30 10 250 345" role="img" aria-label="A head in profile with the Aude piece behind the ear, drawn in proportion">
+              <defs>
+                <radialGradient id="hd" cx="36%" cy="32%" r="78%"><stop offset="0" style="stop-color: var(--aude-surface)"/><stop offset=".62" style="stop-color: color-mix(in srgb, var(--aude-ink) 7%, var(--aude-surface))"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--aude-ink) 24%, var(--aude-surface))"/></radialGradient>
+                <linearGradient id="nk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--aude-ink) 30%, var(--aude-surface))"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--aude-ink) 10%, var(--aude-surface))"/></linearGradient>
+              </defs>
+              <path d="M118 262 L122 350 L232 350 C226 306 228 272 238 244 Z" style="fill: url(#nk)"/>
+              <path d="M165 30 C120 28 92 60 90 100 C89 115 84 124 82 134 C78 148 62 166 58 178 C56 184 66 188 76 190 C72 196 70 202 73 206 C76 209 76 212 74 216 C71 221 73 226 77 228 C76 240 80 252 90 262 C98 269 112 271 124 266 C150 258 172 250 184 232 L236 246 C252 220 258 190 256 150 C254 80 220 32 165 30 Z" style="fill: url(#hd); stroke: color-mix(in srgb, var(--aude-ink) 45%, transparent); stroke-width: 1.6; stroke-linejoin: round"/>
+              <path d="M236 246 C232 262 230 280 230 300" style="fill: none; stroke: color-mix(in srgb, var(--aude-ink) 45%, transparent); stroke-width: 1.6; stroke-linecap: round"/>
+              <path d="M120 268 L122 350" style="fill: none; stroke: color-mix(in srgb, var(--aude-ink) 45%, transparent); stroke-width: 1.6; stroke-linecap: round"/>
+              <path d="M232 350 C226 306 228 272 238 244" style="fill: none; stroke: color-mix(in srgb, var(--aude-ink) 45%, transparent); stroke-width: 1.6; stroke-linecap: round"/>
+              <path d="M178 146 C198 134 214 152 212 178 C211 194 204 206 195 212" style="fill: none; stroke: color-mix(in srgb, var(--aude-ink) 30%, transparent); stroke-width: 13; stroke-linecap: round; transform: translate(2px, 3px)"/>
+              <path d="M178 146 C198 134 214 152 212 178 C211 194 204 206 195 212" style="fill: none; stroke: var(--aude-accent); stroke-width: 11; stroke-linecap: round"/>
+              <circle class="gold" cx="205" cy="152" r="2.2"/><circle class="gold" cx="211" cy="172" r="2.2"/><circle class="gold" cx="207" cy="194" r="2.2"/>
+              <path d="M174 152 C186 142 200 154 198 172 C197 188 189 201 180 199 C173 197 171 188 173 178 C175 170 172 160 174 152 Z" style="fill: var(--aude-surface); stroke: color-mix(in srgb, var(--aude-ink) 55%, transparent); stroke-width: 1.6; stroke-linejoin: round"/>
+              <path d="M180 160 C188 156 193 164 191 174 C190 181 186 186 182 186" style="fill: none; stroke: color-mix(in srgb, var(--aude-ink) 40%, transparent); stroke-width: 1.4; stroke-linecap: round"/>
+            </svg>
+            <figcaption>On the head, in proportion</figcaption>
+          </div>
+          <div>
           <svg class="dw" viewBox="90 50 400 380" role="img" aria-label="The Aude piece curving behind the ear, with four sensors on the skin and waves going out to four readings">
             <use href="#piece" x="200" y="40" width="180" height="360"/>
             <circle class="gold" cx="284.9" cy="123.6" r="5.5"/><circle class="gold" cx="315.5" cy="183.7" r="5.5"/><circle class="gold" cx="315.5" cy="256.3" r="5.5"/><circle class="gold" cx="284.9" cy="316.4" r="5.5"/>
@@ -452,6 +480,8 @@
             <path class="ac" d="M352 250 q8 -12 16 0 t16 0 t16 0"/><text class="t" x="412" y="256">Reasoning</text>
             <path class="ac" d="M352 310 q8 -12 16 0 t16 0 t16 0"/><text class="t" x="412" y="316">Memory</text>
           </svg>
+            <figcaption>Up close, with the sensors on the skin</figcaption>
+          </div>
         </figure>
       </div>
 
@@ -482,23 +512,28 @@
           <p class="st-n">What do you do with the reading?</p>
           <h2>A plan to train your brain, built like a game.</h2>
           <p>With this data, Aude tells you what to do today: slower activities, reading, brain challenges, time without agents.</p>
+          <ul class="mets" aria-label="Six readings from one sample day">
+            <li><b>Reasoning</b><span>38 min on something hard</span><i>average 71</i></li>
+            <li><b>Attention</b><span>12 min, longest stretch</span><i>average 19</i></li>
+            <li><b>Sleep</b><span>5 h 40 min</span><i>average 7 h 10</i></li>
+            <li><b>Recovery</b><span>35 min after the hardest stretch</span><i>average 20</i></li>
+            <li><b>Stress</b><span>above usual from 14:00 to 17:00</span><i></i></li>
+            <li><b>Fatigue</b><span>fresh from 9:00 to 11:20</span><i></i></li>
+          </ul>
+          <p class="mets-cap">Six readings from one sample day. The plan comes from them.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/app.html">Try the app <span aria-hidden="true">&rarr;</span></a></div>
         </div>
         <figure>
-          <svg class="dw" viewBox="0 0 300 600" role="img" style="max-width: 290px" aria-label="The Aude app on a phone: today&rsquo;s readings for stress, energy, reasoning and memory, a plan with three activities, five days in a row, and a retreat house to book with your agent">
+          <svg class="dw" viewBox="0 0 300 600" role="img" style="max-width: 290px" aria-label="The Aude app on a phone: readings for reasoning, attention, sleep and recovery, a plan with three activities, five days in a row, and a retreat house to book with your agent">
             <rect x="6" y="4" width="288" height="592" rx="46" style="fill: var(--aude-ink)"/>
             <rect x="16" y="14" width="268" height="572" rx="36" style="fill: var(--aude-bg)"/>
             <rect x="112" y="26" width="76" height="20" rx="10" style="fill: var(--aude-ink)"/>
             <text x="38" y="92" style="font: 500 28px var(--aude-font-display); fill: var(--aude-ink)">Today</text>
             <text x="262" y="92" text-anchor="end" style="font: 400 13px var(--aude-font-body); fill: var(--aude-ink-soft)">from your piece</text>
-            <g style="font: 400 13px var(--aude-font-body); fill: var(--aude-ink-soft)">
-              <text x="38" y="124">Stress</text><text x="158" y="124">Energy</text>
-              <text x="38" y="166">Reasoning</text><text x="158" y="166">Memory</text>
-            </g>
-            <rect class="fs" x="38" y="132" width="104" height="8" rx="4"/><rect class="fa" x="38" y="132" width="36" height="8" rx="4"/>
-            <rect class="fs" x="158" y="132" width="104" height="8" rx="4"/><rect class="fa" x="158" y="132" width="78" height="8" rx="4"/>
-            <rect class="fs" x="38" y="174" width="104" height="8" rx="4"/><rect class="fa" x="38" y="174" width="62" height="8" rx="4"/>
-            <rect class="fs" x="158" y="174" width="104" height="8" rx="4"/><rect class="fa" x="158" y="174" width="84" height="8" rx="4"/>
+            <text x="38" y="122" style="font: 400 12px var(--aude-font-body); fill: var(--aude-ink-soft)">Reasoning</text><text x="142" y="122" text-anchor="end" style="font: 600 13px var(--aude-font-body); fill: var(--aude-ink)">38 min</text><rect class="fs" x="38" y="130" width="104" height="7" rx="3.5"/><rect class="fa" x="38" y="130" width="56" height="7" rx="3.5"/>
+            <text x="158" y="122" style="font: 400 12px var(--aude-font-body); fill: var(--aude-ink-soft)">Attention</text><text x="262" y="122" text-anchor="end" style="font: 600 13px var(--aude-font-body); fill: var(--aude-ink)">12 min</text><rect class="fs" x="158" y="130" width="104" height="7" rx="3.5"/><rect class="fa" x="158" y="130" width="66" height="7" rx="3.5"/>
+            <text x="38" y="164" style="font: 400 12px var(--aude-font-body); fill: var(--aude-ink-soft)">Sleep</text><text x="142" y="164" text-anchor="end" style="font: 600 13px var(--aude-font-body); fill: var(--aude-ink)">5 h 40</text><rect class="fs" x="38" y="172" width="104" height="7" rx="3.5"/><rect class="fa" x="38" y="172" width="82" height="7" rx="3.5"/>
+            <text x="158" y="164" style="font: 400 12px var(--aude-font-body); fill: var(--aude-ink-soft)">Recovery</text><text x="262" y="164" text-anchor="end" style="font: 600 13px var(--aude-font-body); fill: var(--aude-ink)">35 min</text><rect class="fs" x="158" y="172" width="104" height="7" rx="3.5"/><rect class="fa" x="158" y="172" width="59" height="7" rx="3.5"/>
             <rect x="28" y="200" width="244" height="204" rx="18" style="fill: var(--aude-surface); stroke: var(--aude-line); stroke-width: 1.2"/>
             <text x="46" y="228" style="font: 600 11px var(--aude-font-body); letter-spacing: .06em; fill: var(--aude-ink-soft)">YOUR PLAN</text>
             <circle class="fa" cx="56" cy="254" r="10"/><path d="M50.5 254 l4 4 7 -8" style="fill:none;stroke:var(--aude-accent-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
@@ -608,9 +643,10 @@
       <!-- VIDEO: to put the video in, paste the YouTube id into VIDEO_ID in the script at the end of this page.
            Example: for https://www.youtube.com/watch?v=abc123XYZ00 the id is abc123XYZ00.
            Empty id = the "Coming soon" poster below. Nothing else needs to change. -->
+      <h2 class="p-h2 vid-h">Three minutes on how I got here</h2>
       <div class="vsl soon" id="video">
         <span class="vsl-play" aria-hidden="true"></span>
-        <p class="vsl-line"><b>Video:</b> 3 minutes on how I got here. Coming soon.</p>
+        <p class="vsl-line">Coming soon</p>
       </div>
     </div>
   </section>
