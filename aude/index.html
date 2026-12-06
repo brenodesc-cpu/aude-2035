@@ -8,6 +8,8 @@
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../brand/tokens.css">
 <script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <style>
   :root {
     --pad: clamp(20px, 5vw, 64px);
@@ -107,6 +109,16 @@
   @keyframes shadow-in { from { opacity: 0; transform: scaleX(.6); } to { opacity: 1; transform: scaleX(1); } }
   @keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.86); opacity: .7; } }
   /* v6 sections */
+  .news { --serif: "Newsreader", Georgia, serif; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: clamp(40px, 6vw, 72px) auto 0; text-align: left; }
+  .news article { background: var(--aude-bg); border-radius: 4px; padding: 14px 18px 20px; box-shadow: 0 1px 0 var(--aude-line), 0 18px 36px -28px color-mix(in srgb, var(--aude-ink) 45%, transparent); }
+  .news .mast { display: flex; justify-content: space-between; font-family: var(--serif); font-size: 13px; font-weight: 600; line-height: 1; padding: 5px 0 6px; border-top: 2px solid currentColor; border-bottom: 1px solid currentColor; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+  .news h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.18; letter-spacing: -0.012em; margin: 0; text-wrap: balance; }
+  .news .now { background: var(--aude-accent); color: var(--aude-surface); }
+  .news .now h3 { font-family: var(--aude-font-display); letter-spacing: -0.02em; }
+  .news-more { margin-top: 28px; font-size: 15px; }
+  .news-more a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 980px) { .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .news { grid-template-columns: 1fr; } }
   .sec { padding: clamp(88px, 11vw, 150px) 0; text-align: center; }
   .sec.white { background: var(--aude-surface); }
   .sec h2 { max-width: 16ch; margin: 0 auto; }
@@ -301,6 +313,24 @@
         <a class="btn btn-solid" href="membership.html">Start the 30 days</a>
         <a class="btn btn-line" href="how-it-works.html">See how it works</a>
       </div>
+    </div>
+  </section>
+
+  <section class="sec white" id="years">
+    <div class="wrap">
+      <h2>How the world got here.</h2>
+      <p class="lede">Headlines from Quarterlight, 2027 to 2034.</p>
+      <div class="news" data-reveal>
+        <article><span class="mast"><span>Quarterlight</span><span>2027</span></span><h3>New phones, earbuds and glasses come with the agent always on.</h3></article>
+        <article><span class="mast"><span>Quarterlight</span><span>2028</span></span><h3>Companies hire half as many beginners: agents now do the work that used to train them.</h3></article>
+        <article><span class="mast"><span>Quarterlight</span><span>2029</span></span><h3>Universities bring back the oral exam. Four in ten final-year students fail it.</h3></article>
+        <article><span class="mast"><span>Quarterlight</span><span>2030</span></span><h3>People accept nine in ten of their agent&rsquo;s suggestions without opening them.</h3></article>
+        <article><span class="mast"><span>Quarterlight</span><span>2030</span></span><h3>Students who learned with an agent stall on the exam without it.</h3></article>
+        <article><span class="mast"><span>Quarterlight</span><span>2032</span></span><h3>The main agents go offline for eleven hours, and offices, clinics and courts stop.</h3></article>
+        <article><span class="mast"><span>Quarterlight</span><span>2034</span></span><h3>People start paying to do things the hard way.</h3></article>
+        <article class="now"><span class="mast"><span>Aude</span><span>2035</span></span><h3>Aude opens. The wearable for your mind.</h3></article>
+      </div>
+      <p class="news-more"><a href="story.html">All the headlines, year by year</a></p>
     </div>
   </section>
 

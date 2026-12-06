@@ -6,6 +6,8 @@
 <title>Aude, a company for 2035</title>
 <meta name="description" content="Breno Cavalcanti's Norte Compass case: Aude, the wearable for your mind. The piece reads how your mind is doing, Aude tells you what to do today, and your agent arranges your day around it.">
 <link rel="stylesheet" href="process/hub.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <style>
   .p-hero { padding: clamp(40px, 7vh, 88px) 0 clamp(40px, 6vh, 72px); }
   .p-hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
@@ -104,6 +106,20 @@
   .world li:first-child { border-top: 0; }
   .world b { font-weight: 600; }
   .world .src { font-size: .8125rem; color: var(--aude-ink-soft); }
+  .years-lede { max-width: 46rem; margin: -12px 0 28px; color: var(--aude-ink-soft); }
+  .years { --serif: "Newsreader", Georgia, serif; }
+  .yr-head, .yr { display: grid; grid-template-columns: 4.5rem minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 32px; }
+  .yr-head { font-size: .8125rem; color: var(--aude-ink-soft); padding-bottom: 10px; border-bottom: 1.5px solid var(--aude-ink); }
+  .yr-head i { font-style: normal; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--aude-line); border-radius: 999px; }
+  .yr-part { font-family: var(--aude-font-display); font-weight: 500; font-size: 1rem; margin: 28px 0 0; padding-bottom: 8px; color: var(--aude-accent); }
+  .yr { padding: 14px 0; border-top: 1px solid var(--aude-line); align-items: start; }
+  .yr .y { font-weight: 600; font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .yr p { margin: 0; }
+  .yr .hl { font-family: var(--serif); font-weight: 500; font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+  .yr .mast { display: block; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--aude-ink-soft); margin-bottom: 4px; }
+  .yr .rf { font-size: .9375rem; color: var(--aude-ink-soft); padding-top: 3px; }
+  .yr .src { font-size: .8125rem; white-space: normal; }
+  .yr.aude .hl { font-family: inherit; font-size: 1.0625rem; letter-spacing: 0; }
 
   @media (max-width: 860px) {
     .p-hero .wrap { grid-template-columns: 1fr; }
@@ -119,6 +135,9 @@
     .stages span { margin-top: 0; }
     .ledger > div { grid-template-columns: 1fr; gap: 4px; }
     .world li { grid-template-columns: 1fr; }
+    .yr-head { display: none; }
+    .yr { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 4px 12px; }
+    .yr .rf { grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) { .vsl-play, .go-main { transition: none; } }
 </style>
@@ -320,7 +339,7 @@
         <div>
           <dt>Why it lasts</dt>
           <dd class="big">A copy of the piece does not copy Aude</dd>
-          <dd>The training gives the algorithm the answer key every day, and after years it knows your mind against your own past. It works with every agent, while each agent maker earns when you think less. <span class="src">Weak point: a giant with earbuds on hundreds of millions of ears has more raw signal, without the answer key.</span></dd>
+          <dd>The training gives the algorithm the answer key every day, and after years it knows your mind against your own past. It works with every agent, while each agent maker earns when you think less. <span class="src" style="white-space: normal; display: block; margin-top: 4px;">Weak point: a giant with earbuds on hundreds of millions of ears has more raw signal, without the answer key.</span></dd>
         </div>
         <div>
           <dt>Where it goes</dt>
@@ -333,6 +352,38 @@
           <dd><ol><li>The readings may not hold for one person, every day, outside the lab by 2035.</li><li>People may read the recommendation and not follow it, or stop paying.</li><li>A giant with earbuds builds the same reading and gives it away.</li></ol><span class="src"><a href="aude/business.html#risks">The answers</a></span></dd>
         </div>
       </dl>
+    </div>
+  </section>
+
+  <section class="p-sec" aria-labelledby="years">
+    <div class="wrap">
+      <h2 class="p-h2" id="years">From 2026 to 2035, year by year</h2>
+      <p class="years-lede">Every headline is invented, from an invented paper, Quarterlight. Next to each one is the real fact it grows from.</p>
+      <div class="years" role="table" aria-label="Headlines from 2027 to 2035 and the real fact behind each">
+        <div class="yr-head" role="row"><span role="columnheader">Year</span><span role="columnheader">Headline in 2035&rsquo;s past <i>invented</i></span><span role="columnheader">The fact behind it <i>real</i></span></div>
+        <h3 class="yr-part">The agent moves in</h3>
+        <div class="yr" role="row"><span class="y" role="cell">2027</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>New phones, earbuds and glasses come with the agent always on.</p><p class="rf" role="cell">Meta and OpenAI agents keep working after the app is closed. <span class="src"><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta, 2026</a>, <a href="https://openai.com/index/introducing-dots/">OpenAI, 2026</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2028</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Agents do the shopping. The person presses approve.</p><p class="rf" role="cell">Over 250 million customers used Amazon&rsquo;s shopping assistant in 2025. <span class="src"><a href="https://aboutamazon.com/news/retail/amazon-agentic-ai-gen-ai-shopping">Amazon</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2028</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Companies hire half as many beginners: agents now do the work that used to train them.</p><p class="rf" role="cell">Employment of 22 to 25 year olds in AI-exposed jobs is 19% below trend. <span class="src"><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford, 2026</a></span></p></div>
+        <h3 class="yr-part">What it does to people</h3>
+        <div class="yr" role="row"><span class="y" role="cell">2029</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Universities bring back the oral exam. Four in ten final-year students fail it.</p><p class="rf" role="cell">95% of UK undergraduates used AI in 2026, up from 66% in 2024. <span class="src"><a href="https://www.timeshighereducation.com/node/741841">Times Higher Education</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2029</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Most adults now ask an agent something every day.</p><p class="rf" role="cell">1 in 4 US adults used an AI chatbot every day in 2026. <span class="src"><a href="https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/">Pew Research, 2026</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2030</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>People accept nine in ten of their agent&rsquo;s suggestions without opening them.</p><p class="rf" role="cell">In Anthropic tests, people given the weaker agent got worse deals without noticing. <span class="src"><a href="https://www.anthropic.com/features/project-deal">Anthropic, 2026</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2030</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Students who learned with an agent stall on the exam without it.</p><p class="rf" role="cell">About 1,000 high schoolers who practised maths with ChatGPT scored 17% lower on the exam without it. <span class="src"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">PNAS, 2025</a></span></p></div>
+        <h3 class="yr-part">Who is deciding?</h3>
+        <div class="yr" role="row"><span class="y" role="cell">2031</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>The big decisions now arrive ready: job, city, school, treatment.</p><p class="rf" role="cell">Agents should make at least 15% of day-to-day work decisions by 2028. <span class="src"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, 2025</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2032</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Free will becomes a public debate: if the agent decides, what is left of the person?</p><p class="rf" role="cell">Kant, 1784: &ldquo;I have no need to think, if only I can pay.&rdquo; His answer was <i>Sapere aude</i>. <span class="src"><a href="https://columbia.edu/acis/ets/CCREAD/etscc/kant.html">Columbia University</a></span></p></div>
+        <h3 class="yr-part">The bill arrives</h3>
+        <div class="yr" role="row"><span class="y" role="cell">2032</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>The main agents go offline for eleven hours, and offices, clinics and courts stop.</p><p class="rf" role="cell">Doctors found lesions in 22.4% of exams done without AI after three months of using it, down from 28.4%. A later trial found no drop. <span class="src"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">Lancet Gastroenterology, 2025</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13552228/">Endoscopy, 2026</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2032</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Courts ask who read the filing before it went in.</p><p class="rf" role="cell">2,390 court decisions on AI-invented content that a person signed and filed, by December 2026. <span class="src"><a href="https://www.damiencharlotin.com/hallucinations/">Charlotin database</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2033</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>Professions borrow a rule from the cockpit: show you can still do it by hand.</p><p class="rf" role="cell">An airline captain must pass a proficiency check every 12 months. <span class="src"><a href="https://www.ecfr.gov/current/title-14/section-121.441">14 CFR 121.441</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2033</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>A sleep sensor now fits behind the ear.</p><p class="rf" role="cell">Dry ear sensors agreed with sleep-lab scoring at 0.73 over 80 nights in 2019. <span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6856384/">Mikkelsen et al., Scientific Reports</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2034</span><p class="hl" role="cell"><span class="mast">Quarterlight</span>People start paying to do things the hard way.</p><p class="rf" role="cell">58% of countries restrict phones in school, up from 24% in 2023. <span class="src"><a href="https://www.businesstoday.in/world/story/not-just-distraction-114-countries-now-restrict-phones-in-schools-unesco-report-521749-2026-03-22">UNESCO, via Business Today</a></span></p></div>
+        <h3 class="yr-part">Aude</h3>
+        <div class="yr aude" role="row"><span class="y" role="cell">2033</span><p class="hl" role="cell">Aude is founded to build the piece and the training.</p><p class="rf" role="cell">Part of the case. <span class="src"><a href="aude/business.html">The plan</a></span></p></div>
+        <div class="yr aude" role="row"><span class="y" role="cell">2034</span><p class="hl" role="cell">A waiting list opens.</p><p class="rf" role="cell">Part of the case. <span class="src"><a href="aude/business.html">The plan</a></span></p></div>
+        <div class="yr aude" role="row"><span class="y" role="cell">2035</span><p class="hl" role="cell">On 5 March, 30,000 people from the list start their 30 days with the piece.</p><p class="rf" role="cell">Part of the case. <span class="src"><a href="aude/business.html">The plan</a></span></p></div>
+      </div>
     </div>
   </section>
 
