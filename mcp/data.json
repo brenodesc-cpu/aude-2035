@@ -2,7 +2,7 @@
   "company": {
     "name": "Aude",
     "what": "Aude measures every morning whether you still understand and can correct the work your agent did, and trains it in one class a week.",
-    "for_whom": "First for people who sign for what an agent does: lawyers, doctors, engineers and managers who approve. First city: São Paulo. Aude does not sell to employers, insurers, schools or governments.",
+    "for_whom": "For anyone with a phone, worldwide: in 2035 using a phone is using an agent. The weekly class starts in São Paulo. Aude does not sell to employers, insurers, schools or governments.",
     "founded": "Founded in 2033 by Breno Cavalcanti. Open to members since March 5, 2035.",
     "tagline": "Dare to think for yourself.",
     "sample_notice": "Sample data from Aude, a fictional company created for the Norte Compass case."
@@ -32,7 +32,7 @@
     }
   ],
   "plan_terms": [
-    "Open to members since March 5, 2035. First city: São Paulo.",
+    "Open to members worldwide since March 5, 2035. The weekly class starts in São Paulo.",
     "Prices are in 2035 dollars: about US$ 23 and US$ 71 in 2026 money (assumption: 2.5% inflation a year).",
     "The piece comes with the membership. The first Form, from the free check, does not need it.",
     "The piece is replaced free every three years."
@@ -60,7 +60,7 @@
   "class_rules": "45 minutes, up to 16 people, one coach, no agents in the room. No league, no ranking.",
   "member": {
     "name": "the member",
-    "role": "Sample member, a lawyer in São Paulo who signs for what her agent drafts",
+    "role": "Sample member, a lawyer in São Paulo whose agent drafts and who approves",
     "status": "Founding member",
     "plan": "Aude + Class"
   },

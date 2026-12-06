@@ -1,6 +1,6 @@
 # Aude
 
-> Aude measures every morning whether you still understand and can correct the work your agent did, and trains it in one class a week. Set in 2035, first in São Paulo, first for people who sign for what an agent does. It is a fictional company created in 2026 for the Norte Compass case. Nothing here can be bought.
+> Aude measures every morning whether you still understand and can correct the work your agent did, and trains it in one class a week. Set in 2035 and sold worldwide, for anyone with a phone, since using a phone is using an agent. The weekly class starts in São Paulo. It is a fictional company created in 2026 for the Norte Compass case. Nothing here can be bought.
 
 ## For agents
 - [Aude, for agents](agent.md): what Aude is, the three numbers, the free check, the training week, plans and prices, Aude gyms, and what Aude asks of an agent.

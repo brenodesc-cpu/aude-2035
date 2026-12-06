@@ -285,7 +285,7 @@
       <div class="stage">
       <div>
         <h1>Marina&rsquo;s Tuesday.</h1>
-        <p class="lede">A lawyer in S&atilde;o Paulo who signs for what her agent drafts. Her phone on September 18, 2035. Tap around, it works.</p>
+        <p class="lede">A lawyer in S&atilde;o Paulo. Her agent drafts, and she approves. Her phone on September 18, 2035. Tap around, it works.</p>
         <div class="switch">
           <div role="tablist" aria-label="Prototype screens">
             <button role="tab" id="t-today" data-v="today" aria-controls="v-today" aria-selected="true">Morning</button>
@@ -734,7 +734,7 @@
     { until: 12, mine: function (m) { var hr = 148 + Math.round(10 * Math.sin(m * 1.3)); return "Heart rate " + hr + ", read by the piece. 3 of 4 spoken answers right so far."; } },
     { until: 20, mine: function () { return "Partner check: 5 of the 6 decisions you wrote match your week."; } },
     { until: 38, mine: function (m) { return m < 33 ? "Your answer, no agent. " + Math.max(0, Math.ceil(33 - m)) + " minutes left on the timer." : "Agent's answer shown. Yours was better on 2 points, worse on 1."; } },
-    { until: 45, mine: function () { return "Goal from Teresa: read every clause you sign before the agent summarises it."; } }
+    { until: 45, mine: function () { return "Goal from Teresa: read every clause you approve before the agent summarises it."; } }
   ];
   var cbEls = document.querySelectorAll("#cb li");
   var tlEls = document.querySelectorAll(".tl span");

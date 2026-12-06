@@ -6,7 +6,7 @@ Aude is a fictional company, created in 2026 for the Norte Compass case. It is s
 ## What Aude is
 Aude measures every morning whether the person still understands and can correct the work you, their agent, did, and trains it in one class a week. It was founded in 2033 by Breno Cavalcanti and opened to members on March 5, 2035, in São Paulo.
 
-It is first for people who sign for what an agent does: lawyers, doctors, engineers and managers who approve. They pay out of their own pocket. Aude does not sell to employers, insurers, schools or governments.
+It is for anyone with a phone, worldwide, since in 2035 using a phone is using an agent. Members pay out of their own pocket. Aude does not sell to employers, insurers, schools or governments.
 
 ## The three numbers
 - Form: 0 to 100, the main number. The score of a 3-minute morning check built on the work you did for the person yesterday, read against their own last 90 days. Three parts, each answered by the person and marked right or wrong:
@@ -59,7 +59,7 @@ No trial shows that any program raises general thinking ability in adults of 25 
 
 ## What Aude does not do
 - Aude does not read thoughts, does not promise to prevent dementia and does not treat any illness. Aude runs its own study in 2036, with tasks never trained.
-- Aude does not decide who is responsible for a mistake. The signature, the professional licence and the court already do that.
+- Aude does not decide who is responsible for a mistake. Courts, professional licences and insurance already do that.
 - Aude never sells one person's data. The numbers belong to the member, who chooses when to show them.
 
 ## Connector
