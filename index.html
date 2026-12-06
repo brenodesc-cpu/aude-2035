@@ -273,6 +273,19 @@
   .news-row li.aude p { font-family: var(--aude-font-display); color: var(--aude-accent); }
   .news .btns { margin-top: 22px; }
   @media (max-width: 860px) { .news-row li { flex-basis: 74vw; } }
+  /* story in chapters, with slides between them */
+  .ch { display: flex; align-items: baseline; gap: 14px; margin: 0; padding: clamp(44px, 8vh, 80px) 0 0; font-family: var(--aude-font-display); font-weight: 500; font-size: clamp(15px, 1.4vw, 18px); letter-spacing: .1em; text-transform: uppercase; color: var(--aude-ink-soft); }
+  .ch span { color: var(--aude-accent); font-variant-numeric: tabular-nums; }
+  .ch + .st { border-top: 0; padding-top: clamp(24px, 4vh, 40px); }
+  .story.alt { background: var(--aude-surface); border-top: 1px solid var(--aude-line); border-bottom: 1px solid var(--aude-line); }
+  .st-n { font-size: clamp(16px, 1.5vw, 19px); letter-spacing: -0.01em; }
+  .slide { padding: clamp(88px, 18vh, 190px) 0; }
+  .slide p { font-family: var(--aude-font-display); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(40px, 6.6vw, 92px); margin: 0; max-width: 15ch; text-wrap: balance; }
+  .slide small { display: block; margin-top: 28px; font-family: var(--aude-font-body); font-weight: 400; font-size: clamp(18px, 1.7vw, 23px); letter-spacing: 0; line-height: 1.4; max-width: 40ch; opacity: .85; text-wrap: pretty; }
+  .slide.dark { background: var(--aude-ink); color: var(--aude-bg); }
+  .slide.dark em { font-style: normal; color: var(--aude-highlight); }
+  .slide.green { background: var(--aude-accent); color: var(--aude-accent-ink); }
+  .slide.green p { max-width: 16ch; }
 </style>
 </head>
 <body>
@@ -363,15 +376,14 @@
     </div>
   </section>
 
-  <section class="story" aria-label="The story of Aude, step by step">
+  <section class="story" aria-label="The problem: what happened to the body">
     <div class="wrap">
-
+      <p class="ch"><span>01</span>The problem</p>
       <div class="st">
         <div>
-          <p class="st-n">1</p>
+          <p class="st-n">It happened to the body first.</p>
           <h2>Machines took the effort out of the body.</h2>
           <p>We became sedentary, and people began paying to make effort on purpose: 81 million Americans paid a gym in 2025. <span class="src"><a href="https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/">HFA, 2026</a></span></p>
-          <p class="q">What happens when agents take the effort out of the mind?</p>
         </div>
         <figure>
           <svg class="dw" viewBox="0 0 460 230" role="img" aria-label="The body: machines, less effort, gyms. The mind: agents, less thinking, and a question mark">
@@ -390,11 +402,17 @@
           </svg>
         </figure>
       </div>
-
+    </div>
+  </section>
+  <section class="slide dark" aria-label="The question behind Aude">
+    <div class="wrap"><p>What happens when agents take the effort out of <em>the mind</em>?</p></div>
+  </section>
+  <section class="story" aria-label="The problem: the first signs">
+    <div class="wrap">
       <div class="st stats">
         <div class="st-head">
           <div>
-            <p class="st-n">2</p>
+            <p class="st-n">The answer has started to show.</p>
             <h2>The first signs are already here.</h2>
           </div>
           <p>This is with the little AI we have had so far. In 2035 it does the work for us.</p>
@@ -405,10 +423,17 @@
           <li><b>22%</b><span>of exams where doctors found lesions without AI, down from 28% before three months of using it. A later trial found no drop. <span class="src"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">Lancet Gastroenterology, 2025</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13552228/">Endoscopy, 2026</a></span></span></li>
         </ul>
       </div>
-
+    </div>
+  </section>
+  <section class="slide green" aria-label="From the problem to Aude">
+    <div class="wrap"><p>The mind is going sedentary.<small>The body has wearables that read it and places to train it. The mind has neither. That is where Aude comes in.</small></p></div>
+  </section>
+  <section class="story alt" aria-label="The product">
+    <div class="wrap">
+      <p class="ch"><span>02</span>The product</p>
       <div class="st flip">
         <div>
-          <p class="st-n">3</p>
+          <p class="st-n">What Aude is</p>
           <h2>Aude, a wearable for brain health.</h2>
           <p>It sits behind your ear and reads your brain waves. From the activity it picks up in different areas of the brain, it tracks things like stress, energy, reasoning and memory.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/how-it-works.html">How it works <span aria-hidden="true">&rarr;</span></a></div>
@@ -432,7 +457,7 @@
 
       <div class="st">
         <div>
-          <p class="st-n">4</p>
+          <p class="st-n">Can it be built?</p>
           <h2>The sensors already exist.</h2>
           <p>Devices that read the brain from the ear are on sale today, for about US$ 400. What is missing is making them work in everyday life, for each person.</p>
           <p class="q">Our premise: by 2035 this technology is better and cheaper.</p>
@@ -454,31 +479,52 @@
 
       <div class="st flip">
         <div>
-          <p class="st-n">5</p>
+          <p class="st-n">What do you do with the reading?</p>
           <h2>A plan to train your brain, built like a game.</h2>
           <p>With this data, Aude tells you what to do today: slower activities, reading, brain challenges, time without agents.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/app.html">Try the app <span aria-hidden="true">&rarr;</span></a></div>
         </div>
         <figure>
-          <svg class="dw" viewBox="0 0 460 270" role="img" aria-label="Today's plan: read for 30 minutes, done. A brain challenge, level 4. A slow afternoon without agents. Five days in a row. A retreat house nearby">
-            <rect class="bx" x="0" y="0" width="330" height="270" rx="18"/>
-            <text class="k" x="24" y="36">Today</text>
-            <circle class="fa" cx="36" cy="76" r="11"/><path d="M30.5 76 l4 4 7 -8" style="fill:none;stroke:var(--aude-accent-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
-            <text class="t" x="60" y="82">Read for 30 minutes</text>
-            <circle class="bx" cx="36" cy="124" r="11"/><text class="t" x="60" y="130">Brain challenge, level 4</text>
-            <circle class="bx" cx="36" cy="172" r="11"/><text class="t" x="60" y="178">A slow afternoon, no agents</text>
-            <rect class="fa" x="24" y="214" width="26" height="12" rx="4"/><rect class="fa" x="56" y="214" width="26" height="12" rx="4"/><rect class="fa" x="88" y="214" width="26" height="12" rx="4"/><rect class="fa" x="120" y="214" width="26" height="12" rx="4"/><rect class="fa" x="152" y="214" width="26" height="12" rx="4"/><rect class="fs" x="184" y="214" width="26" height="12" rx="4"/><rect class="fs" x="216" y="214" width="26" height="12" rx="4"/>
-            <text class="s" x="24" y="250">5 days in a row</text>
-            <rect class="bx-a" x="252" y="192" width="208" height="70" rx="14"/>
-            <text class="t-a" x="272" y="222">Retreat house</text>
-            <text x="272" y="246" style="font: 400 15px var(--aude-font-body); fill: var(--aude-accent-ink); opacity: .8">2 places near you</text>
+          <svg class="dw" viewBox="0 0 300 600" role="img" style="max-width: 290px" aria-label="The Aude app on a phone: today&rsquo;s readings for stress, energy, reasoning and memory, a plan with three activities, five days in a row, and a retreat house to book with your agent">
+            <rect x="6" y="4" width="288" height="592" rx="46" style="fill: var(--aude-ink)"/>
+            <rect x="16" y="14" width="268" height="572" rx="36" style="fill: var(--aude-bg)"/>
+            <rect x="112" y="26" width="76" height="20" rx="10" style="fill: var(--aude-ink)"/>
+            <text x="38" y="92" style="font: 500 28px var(--aude-font-display); fill: var(--aude-ink)">Today</text>
+            <text x="262" y="92" text-anchor="end" style="font: 400 13px var(--aude-font-body); fill: var(--aude-ink-soft)">from your piece</text>
+            <g style="font: 400 13px var(--aude-font-body); fill: var(--aude-ink-soft)">
+              <text x="38" y="124">Stress</text><text x="158" y="124">Energy</text>
+              <text x="38" y="166">Reasoning</text><text x="158" y="166">Memory</text>
+            </g>
+            <rect class="fs" x="38" y="132" width="104" height="8" rx="4"/><rect class="fa" x="38" y="132" width="36" height="8" rx="4"/>
+            <rect class="fs" x="158" y="132" width="104" height="8" rx="4"/><rect class="fa" x="158" y="132" width="78" height="8" rx="4"/>
+            <rect class="fs" x="38" y="174" width="104" height="8" rx="4"/><rect class="fa" x="38" y="174" width="62" height="8" rx="4"/>
+            <rect class="fs" x="158" y="174" width="104" height="8" rx="4"/><rect class="fa" x="158" y="174" width="84" height="8" rx="4"/>
+            <rect x="28" y="200" width="244" height="204" rx="18" style="fill: var(--aude-surface); stroke: var(--aude-line); stroke-width: 1.2"/>
+            <text x="46" y="228" style="font: 600 11px var(--aude-font-body); letter-spacing: .06em; fill: var(--aude-ink-soft)">YOUR PLAN</text>
+            <circle class="fa" cx="56" cy="254" r="10"/><path d="M50.5 254 l4 4 7 -8" style="fill:none;stroke:var(--aude-accent-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
+            <circle cx="56" cy="294" r="10" style="fill: none; stroke: var(--aude-line); stroke-width: 1.6"/>
+            <circle cx="56" cy="334" r="10" style="fill: none; stroke: var(--aude-line); stroke-width: 1.6"/>
+            <g style="font: 500 15px var(--aude-font-body); fill: var(--aude-ink)">
+              <text x="78" y="259">Read for 30 minutes</text>
+              <text x="78" y="299">Brain challenge, level 4</text>
+              <text x="78" y="339">Slow afternoon, no agents</text>
+            </g>
+            <rect class="fa" x="46" y="360" width="24" height="9" rx="3"/><rect class="fa" x="76" y="360" width="24" height="9" rx="3"/><rect class="fa" x="106" y="360" width="24" height="9" rx="3"/><rect class="fa" x="136" y="360" width="24" height="9" rx="3"/><rect class="fa" x="166" y="360" width="24" height="9" rx="3"/><rect class="fs" x="196" y="360" width="24" height="9" rx="3"/><rect class="fs" x="226" y="360" width="24" height="9" rx="3"/>
+            <text x="46" y="390" style="font: 400 12.5px var(--aude-font-body); fill: var(--aude-ink-soft)">5 days in a row</text>
+            <rect class="fa" x="28" y="416" width="244" height="122" rx="18"/>
+            <text x="46" y="444" style="font: 600 11px var(--aude-font-body); letter-spacing: .06em; fill: var(--aude-accent-ink); opacity: .7">RECOMMENDED FOR YOU</text>
+            <text x="46" y="470" style="font: 500 19px var(--aude-font-display); fill: var(--aude-accent-ink)">Retreat house</text>
+            <text x="46" y="490" style="font: 400 13px var(--aude-font-body); fill: var(--aude-accent-ink); opacity: .8">2 places near you</text>
+            <rect x="46" y="500" width="156" height="26" rx="13" style="fill: var(--aude-accent-ink)"/>
+            <text x="124" y="517" text-anchor="middle" style="font: 600 12px var(--aude-font-body); fill: var(--aude-accent)">Book with your agent</text>
+            <rect x="110" y="566" width="80" height="5" rx="2.5" style="fill: var(--aude-ink); opacity: .25"/>
           </svg>
         </figure>
       </div>
 
       <div class="st">
         <div>
-          <p class="st-n">6</p>
+          <p class="st-n">How does it reach your day?</p>
           <h2>It plugs into the agent you already use.</h2>
           <p>Aude passes the plan to your agent, with your permission, so it enters your life with no friction. The agent fits it into your day and books the places Aude recommends: a retreat house, a reading room, a brain-training studio.</p>
           <p class="q">Each place pays Aude a share of the booking.</p>
@@ -502,10 +548,14 @@
           </svg>
         </figure>
       </div>
-
+    </div>
+  </section>
+  <section class="story" aria-label="The business">
+    <div class="wrap">
+      <p class="ch"><span>03</span>The business</p>
       <div class="st flip" id="business">
         <div>
-          <p class="st-n">7</p>
+          <p class="st-n">How does Aude make money?</p>
           <h2>Three ways Aude earns.</h2>
           <p>The membership is US$ 29 a month with the piece included, like Whoop. Places pay a share of each booking Aude sends them. Companies buy it for their people&rsquo;s health at work, with each person&rsquo;s permission.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/business.html">Who pays <span aria-hidden="true">&rarr;</span></a></div>
@@ -518,7 +568,7 @@
 
       <div class="st tint" id="market">
         <div>
-          <p class="st-n">8</p>
+          <p class="st-n">How far can it go?</p>
           <h2>How big it can be.</h2>
           <p>The case assumes that by 2035 everyone who is online on a phone has an agent. If 1 in 100 of them pays for Aude, that is 47 million members.</p>
           <p class="q">The plan for 2040 needs 1.2 million.</p>
@@ -539,7 +589,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
