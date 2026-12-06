@@ -211,6 +211,55 @@
     .yr .rf { grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) { .vsl-play, .go-main { transition: none; } }
+  /* headlines band */
+  .news { --serif: "Newsreader", Georgia, serif; background: var(--aude-surface); border-top: 1px solid var(--aude-line); border-bottom: 1px solid var(--aude-line); padding: clamp(40px, 7vh, 80px) 0; }
+  .news-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 14px; border-bottom: 3px double var(--aude-ink); }
+  .news-mast { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.02em; line-height: 1; margin: 0; }
+  .news-tag { font-size: .875rem; color: var(--aude-ink-soft); margin: 0; }
+  .news-tag i { font-style: normal; margin-left: 6px; padding: 1px 8px; border: 1px solid color-mix(in srgb, var(--aude-ink) 30%, transparent); border-radius: 999px; }
+  .news-grid { display: grid; grid-template-columns: 1.25fr 1fr; margin-top: 26px; }
+  .news-lead { padding-right: clamp(24px, 4vw, 56px); border-right: 1px solid var(--aude-line); }
+  .news-y { display: block; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; color: var(--aude-accent); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  .news-lead p { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  .news-side { list-style: none; margin: 0; padding: 0 0 0 clamp(24px, 4vw, 56px); }
+  .news-side li { padding: 16px 0; }
+  .news-side li:first-child { padding-top: 0; }
+  .news-side li:last-child { padding-bottom: 0; }
+  .news-side li + li { border-top: 1px solid var(--aude-line); }
+  .news-side p { font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 2vw, 26px); line-height: 1.16; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  .news .btns { margin-top: 30px; }
+  @media (max-width: 860px) { .news-grid { grid-template-columns: 1fr; } .news-lead { padding: 0 0 22px; border-right: 0; border-bottom: 1px solid var(--aude-line); } .news-side { padding: 18px 0 0; } }
+  /* story: steps that do not look alike */
+  .story .st:first-child { border-top: 0; }
+  @media (min-width: 861px) { .st.flip > :first-child { order: 2; } }
+  .st.stats { grid-template-columns: 1fr; gap: 30px; }
+  .st.stats .st-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: end; }
+  .st.stats .st-head > p { margin: 0; }
+  .st.stats .signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); }
+  .st.stats .signs li, .st.stats .signs li + li { display: block; padding: 18px 0 0; border-top: 2px solid var(--aude-ink); }
+  .st.stats .signs b { display: block; font-size: clamp(52px, 6.4vw, 88px); margin-bottom: 14px; }
+  .st.tint { background: var(--aude-surface); border: 1px solid var(--aude-line); border-radius: var(--aude-radius); padding-left: clamp(20px, 4vw, 56px); padding-right: clamp(20px, 4vw, 56px); margin-bottom: clamp(40px, 7vh, 72px); }
+  @media (max-width: 860px) { .st.stats .st-head, .st.stats .signs { grid-template-columns: 1fr; } }
+  /* premises */
+  .pm-lede { margin: -12px 0 28px; color: var(--aude-ink-soft); max-width: 56ch; }
+  .pm-head, .pm > li { display: grid; grid-template-columns: 2.5rem minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px clamp(20px, 3vw, 48px); }
+  .pm-head { font-size: .8125rem; color: var(--aude-ink-soft); padding-bottom: 10px; border-bottom: 1.5px solid var(--aude-ink); }
+  .pm { list-style: none; margin: 0; padding: 0; counter-reset: pm; }
+  .pm > li { counter-increment: pm; align-items: start; padding: 26px 0; }
+  .pm > li + li { border-top: 1px solid var(--aude-line); }
+  .pm > li::before { content: counter(pm); font-family: var(--aude-font-display); font-weight: 600; color: var(--aude-accent); padding-top: 7px; font-variant-numeric: tabular-nums; }
+  .pm-35 { font-family: var(--aude-font-display); font-weight: 500; font-size: clamp(23px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  .pm-why { margin: 0; color: var(--aude-ink-soft); text-wrap: pretty; }
+  .pm-why b { color: var(--aude-ink); font-weight: 500; }
+  .pm details { margin-top: 8px; }
+  .pm summary { display: inline-flex; align-items: center; gap: .45em; min-height: 36px; cursor: pointer; font-size: .9375rem; font-weight: 500; color: var(--aude-accent); list-style: none; }
+  .pm summary::-webkit-details-marker { display: none; }
+  .pm summary::after { content: "+"; font-weight: 600; font-size: 1.05em; }
+  .pm details[open] summary::after { content: "\2212"; }
+  .pm details p { margin: 4px 0 0; font-size: .9375rem; color: var(--aude-ink-soft); text-wrap: pretty; }
+  .pm details p b { color: var(--aude-ink); font-weight: 600; }
+  .pm details .src { white-space: normal; }
+  @media (max-width: 860px) { .pm-head { display: none; } .pm > li { grid-template-columns: 1.75rem 1fr; border-top: 1px solid var(--aude-line); } .pm > li:first-child { border-top: 1.5px solid var(--aude-ink); } .pm > li > div { grid-column: 2; } }
 </style>
 </head>
 <body>
@@ -273,26 +322,30 @@
     </div>
   </section>
 
+  <section class="news" aria-label="The road to 2035, in invented headlines">
+    <div class="wrap">
+      <div class="news-top">
+        <p class="news-mast">Quarterlight</p>
+        <p class="news-tag">The road to 2035, in headlines <i>invented</i></p>
+      </div>
+      <div class="news-grid">
+        <div class="news-lead"><span class="news-y">2030</span><p>People accept nine in ten of their agent&rsquo;s suggestions without opening them.</p></div>
+        <ul class="news-side">
+          <li><span class="news-y">2028</span><p>New phones, earbuds and glasses come with the agent always on.</p></li>
+          <li><span class="news-y">2032</span><p>The main agents go offline for eleven hours, and offices, clinics and courts stop.</p></li>
+          <li><span class="news-y">2034</span><p>People start paying to do things the hard way.</p></li>
+        </ul>
+      </div>
+      <div class="btns"><a class="btn ghost sm" href="#years">The real fact behind each <span aria-hidden="true">&darr;</span></a><a class="btn ghost sm" href="#premises">The seven premises <span aria-hidden="true">&darr;</span></a></div>
+    </div>
+  </section>
+
   <section class="story" aria-label="The story of Aude, step by step">
     <div class="wrap">
 
       <div class="st">
         <div>
           <p class="st-n">1</p>
-          <h2>The world we assume for 2035.</h2>
-          <p>Three premises, each resting on something already measured, and each leading to the next.</p>
-          <div class="btns"><a class="btn ghost sm" href="process/research.html#premises">All seven premises <span aria-hidden="true">&rarr;</span></a></div>
-        </div>
-        <ol class="prem">
-          <li><b>Agents do the work.</b><span>The length of task an agent finishes alone doubles every 3.6 months. <span class="src" style="display:inline"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, Nov 2026</a></span></span><em>2035: the agent has the answer before you ask</em></li>
-          <li><b>Delegating pays, so everyone delegates.</b><span>Writing tasks took 40% less time with ChatGPT, and the quality rose. <span class="src" style="display:inline"><a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714">Noy and Zhang, Science, 2023</a></span></span><em>2035: office work is asking and approving</em></li>
-          <li><b>The brain keeps what it uses.</b><span>The hippocampus of London taxi trainees grew only in those who learned the city. <span class="src" style="display:inline"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/">Woollett and Maguire, 2011</a></span></span><em>2035: what the agent does every day fades first</em></li>
-        </ol>
-      </div>
-
-      <div class="st">
-        <div>
-          <p class="st-n">2</p>
           <h2>Machines took the effort out of the body.</h2>
           <p>We became sedentary, and people began paying to make effort on purpose: 81 million Americans paid a gym in 2025. <span class="src"><a href="https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/">HFA, 2026</a></span></p>
           <p class="q">What happens when agents take the effort out of the mind?</p>
@@ -315,10 +368,12 @@
         </figure>
       </div>
 
-      <div class="st">
-        <div>
-          <p class="st-n">3</p>
-          <h2>The first signs are already here.</h2>
+      <div class="st stats">
+        <div class="st-head">
+          <div>
+            <p class="st-n">2</p>
+            <h2>The first signs are already here.</h2>
+          </div>
           <p>This is with the little AI we have had so far. In 2035 it does the work for us.</p>
         </div>
         <ul class="signs">
@@ -328,9 +383,9 @@
         </ul>
       </div>
 
-      <div class="st">
+      <div class="st flip">
         <div>
-          <p class="st-n">4</p>
+          <p class="st-n">3</p>
           <h2>Aude, a wearable for brain health.</h2>
           <p>It sits behind your ear and reads your brain waves. From the activity it picks up in different areas of the brain, it tracks things like stress, energy, reasoning and memory.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/how-it-works.html">How it works <span aria-hidden="true">&rarr;</span></a></div>
@@ -354,7 +409,7 @@
 
       <div class="st">
         <div>
-          <p class="st-n">5</p>
+          <p class="st-n">4</p>
           <h2>The sensors already exist.</h2>
           <p>Devices that read the brain from the ear are on sale today, for about US$ 400. What is missing is making them work in everyday life, for each person.</p>
           <p class="q">Our premise: by 2035 this technology is better and cheaper.</p>
@@ -374,9 +429,9 @@
         </figure>
       </div>
 
-      <div class="st">
+      <div class="st flip">
         <div>
-          <p class="st-n">6</p>
+          <p class="st-n">5</p>
           <h2>A plan to train your brain, built like a game.</h2>
           <p>With this data, Aude tells you what to do today: slower activities, reading, brain challenges, time without agents.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/app.html">Try the app <span aria-hidden="true">&rarr;</span></a></div>
@@ -400,60 +455,34 @@
 
       <div class="st">
         <div>
-          <p class="st-n">7</p>
-          <h2>Aude recommends places, and your agent books them.</h2>
-          <p>Each reading points to places that train what you need: a retreat house, a reading room, a brain-training studio. Your agent books it, and the place pays Aude a share of each booking.</p>
-          <p class="q">So Aude also earns when you train.</p>
-        </div>
-        <figure>
-          <svg class="dw" viewBox="0 0 460 250" role="img" aria-label="Your reading goes to Aude, Aude recommends a place, your agent books it, and the place pays Aude a share of the booking">
-            <rect class="bx" x="0" y="10" width="132" height="62" rx="12"/><text class="t" x="66" y="38" text-anchor="middle">Your reading</text><text class="s" x="66" y="58" text-anchor="middle">fatigue is high</text>
-            <path class="ar" d="M140 41 H156 M149 34 l7 7 -7 7"/>
-            <rect class="bx-a" x="164" y="10" width="132" height="62" rx="12"/><text class="t-a" x="230" y="38" text-anchor="middle">Aude</text><text x="230" y="58" text-anchor="middle" style="font: 400 15px var(--aude-font-body); fill: var(--aude-accent-ink); opacity: .85">recommends</text>
-            <path class="ar" d="M304 41 H320 M313 34 l7 7 -7 7"/>
-            <rect class="bx" x="328" y="10" width="132" height="62" rx="12"/><text class="t" x="394" y="38" text-anchor="middle">Your agent</text><text class="s" x="394" y="58" text-anchor="middle">books it</text>
-            <path class="ar" d="M394 80 V150 M387 143 l7 7 7 -7"/>
-            <rect class="bx" x="296" y="158" width="164" height="76" rx="12"/><text class="t" x="378" y="190" text-anchor="middle">The place</text><text class="s" x="378" y="212" text-anchor="middle">retreat, reading room</text>
-            <path class="ac" d="M286 196 H238 Q230 196 230 188 V84 M222 94 l8 -10 8 10"/>
-            <text class="t" x="214" y="150" text-anchor="end" style="fill: var(--aude-accent)">a share of</text>
-            <text class="t" x="214" y="172" text-anchor="end" style="fill: var(--aude-accent)">each booking</text>
-          </svg>
-        </figure>
-      </div>
-
-      <div class="st">
-        <div>
-          <p class="st-n">8</p>
+          <p class="st-n">6</p>
           <h2>It plugs into the agent you already use.</h2>
-          <p>Aude&rsquo;s own algorithm analyzes the data and passes the plan to your agent, so it enters your life with no friction. There is an Aude app too, for those who prefer it.</p>
-          <p class="q">The connector for agents, an MCP, is live for you to test.</p>
+          <p>Aude passes the plan to your agent, with your permission, so it enters your life with no friction. The agent fits it into your day and books the places Aude recommends: a retreat house, a reading room, a brain-training studio.</p>
+          <p class="q">Each place pays Aude a share of the booking.</p>
+          <p>There is an Aude app too, for those who prefer it. The connector for agents, an MCP, is live for you to test.</p>
           <div class="btns"><a class="btn sm" href="aude/agents.html">Test the connector <span aria-hidden="true">&rarr;</span></a></div>
         </div>
         <figure>
-          <svg class="dw" viewBox="0 0 640 190" role="img" aria-label="The piece sends its reading to Aude, Aude sends the plan to your agent with your permission, and your agent arranges your day">
-            <use href="#piece" x="34" y="40" width="50" height="100"/>
-            <text class="s" x="60" y="172" text-anchor="middle" style="font-size:19px">Piece</text>
-            <path class="ac" d="M100 90 H200"/>
-            <circle cx="250" cy="90" r="44" class="fa"/>
-            <text x="250" y="97" text-anchor="middle" style="font: 500 20px var(--aude-font-body); fill: var(--aude-accent-ink)">Aude</text>
-            <path class="ac" d="M300 90 H400"/>
-            <g><path d="M342 76 V70 A8 8 0 0 1 358 70 V76" class="ln"/><rect x="336" y="75" width="28" height="22" rx="4" style="fill: var(--aude-bg); stroke: var(--aude-ink); stroke-width: 2"/></g>
-            <text class="s" x="350" y="48" text-anchor="middle" style="font-size:19px">Your permission</text>
-            <rect x="410" y="58" width="76" height="64" rx="16" style="fill: var(--aude-surface); stroke: var(--aude-accent); stroke-width: 2.6"/>
-            <text class="s" x="448" y="172" text-anchor="middle" style="font-size:19px">Your agent</text>
-            <path class="ac" d="M496 90 H530"/>
-            <rect x="540" y="44" width="80" height="92" rx="10" style="fill: var(--aude-surface); stroke: var(--aude-line); stroke-width: 2"/>
-            <rect x="550" y="58" width="60" height="18" rx="4" class="fa"/>
-            <rect x="550" y="84" width="60" height="14" rx="4" class="fs"/>
-            <rect x="550" y="106" width="60" height="18" rx="4" class="fi"/>
-            <text class="s" x="580" y="172" text-anchor="middle" style="font-size:19px">Your day</text>
+          <svg class="dw" viewBox="0 0 460 300" role="img" aria-label="The piece sends your reading to Aude. Aude passes the plan to your agent, with your permission. The agent arranges your day and books a place, and the place pays Aude a share of the booking">
+            <rect class="bx" x="0" y="10" width="132" height="62" rx="12"/><text class="t" x="66" y="38" text-anchor="middle">The piece</text><text class="s" x="66" y="58" text-anchor="middle">your reading</text>
+            <path class="ar" d="M140 41 H156 M149 34 l7 7 -7 7"/>
+            <rect class="bx-a" x="164" y="10" width="132" height="62" rx="12"/><text class="t-a" x="230" y="38" text-anchor="middle">Aude</text><text x="230" y="58" text-anchor="middle" style="font: 400 15px var(--aude-font-body); fill: var(--aude-accent-ink); opacity: .85">the plan</text>
+            <path class="ar" d="M304 41 H320 M313 34 l7 7 -7 7"/>
+            <rect x="328" y="10" width="132" height="62" rx="12" style="fill: var(--aude-surface); stroke: var(--aude-accent); stroke-width: 2.2"/><text class="t" x="394" y="38" text-anchor="middle">Your agent</text><text class="s" x="394" y="58" text-anchor="middle">with permission</text>
+            <path class="ar" d="M394 80 V110 M387 103 l7 7 7 -7"/>
+            <rect class="bx" x="296" y="118" width="164" height="62" rx="12"/><text class="t" x="378" y="146" text-anchor="middle">Your day</text><text class="s" x="378" y="166" text-anchor="middle">arranged for you</text>
+            <path class="ar" d="M394 188 V218 M387 211 l7 7 7 -7"/>
+            <rect class="bx" x="296" y="226" width="164" height="62" rx="12"/><text class="t" x="378" y="254" text-anchor="middle">A place</text><text class="s" x="378" y="274" text-anchor="middle">booked for you</text>
+            <path class="ac" d="M286 257 H238 Q230 257 230 249 V84 M222 94 l8 -10 8 10"/>
+            <text class="t" x="214" y="168" text-anchor="end" style="fill: var(--aude-accent)">a share of</text>
+            <text class="t" x="214" y="190" text-anchor="end" style="fill: var(--aude-accent)">each booking</text>
           </svg>
         </figure>
       </div>
 
-      <div class="st" id="business">
+      <div class="st flip" id="business">
         <div>
-          <p class="st-n">9</p>
+          <p class="st-n">7</p>
           <h2>Three ways Aude earns.</h2>
           <p>The membership is US$ 29 a month with the piece included, like Whoop. Places pay a share of each booking Aude sends them. Companies buy it for their people&rsquo;s health at work, with each person&rsquo;s permission.</p>
           <div class="btns"><a class="btn ghost sm" href="aude/business.html">Who pays <span aria-hidden="true">&rarr;</span></a></div>
@@ -461,18 +490,12 @@
         <div class="price">
           <b>US$ 29</b>
           <span>a month, piece included</span>
-          <ul><li>Members</li><li>Places, per booking</li><li>Companies, for health at work</li></ul>
-          <ul class="facts">
-            <li><b>US$ 136</b>in parts for the piece, assumption <span class="src" style="white-space: normal"><a href="https://techinsights.com/ko/node/59803">TechInsights</a></span></li>
-            <li><b>30 months</b>a member stays, assumption</li>
-            <li><b>US$ 870</b>paid by one member in that time</li>
-          </ul>
         </div>
       </div>
 
-      <div class="st" id="market">
+      <div class="st tint" id="market">
         <div>
-          <p class="st-n">10</p>
+          <p class="st-n">8</p>
           <h2>How big it can be.</h2>
           <p>The case assumes that by 2035 everyone who is online on a phone has an agent. If 1 in 100 of them pays for Aude, that is 47 million members.</p>
           <p class="q">The plan for 2040 needs 1.2 million.</p>
@@ -580,6 +603,66 @@
       </dl>
 
 
+    </div>
+  </section>
+
+  <section class="p-sec" aria-labelledby="premises">
+    <div class="wrap">
+      <h2 class="p-h2" id="premises">The world we assume for 2035</h2>
+      <p class="pm-lede">Seven premises, each resting on the one before. The measured fact behind each one opens on click.</p>
+      <div class="pm-head" aria-hidden="true"><span></span><span>In 2035, assumed</span><span>Why I assume it</span></div>
+      <ol class="pm">
+        <li>
+          <p class="pm-35">The agent hears the day and has the answer before the person asks.</p>
+          <div>
+            <p class="pm-why"><b>Agents do the work, and they go everywhere with us.</b> They get more capable and cheaper every year, so they move from the screen into the ear and the glasses.</p>
+            <details><summary>The fact behind it</summary><p><b>3.6 months</b> for the length of task an agent finishes alone to double. <span class="src"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, Nov 2026</a></span><br><b>10 million</b> accounts on Muse, Meta&rsquo;s personal agent, weeks after launch. <span class="src"><a href="https://www.ksat.com/business/2026/10/21/meta-q3-revenue-tops-estimates-and-zuckerberg-says-muse-accounts-have-topped-10-million/">AP, Oct 2026</a></span></p></details>
+          </div>
+        </li>
+        <li>
+          <p class="pm-35">Office work becomes asking and approving.</p>
+          <div>
+            <p class="pm-why"><b>Delegating pays, so everyone delegates.</b> Whoever hands the task over finishes first. Doing it yourself starts to cost time and money.</p>
+            <details><summary>The fact behind it</summary><p><b>40%</b> less time on writing tasks with ChatGPT, and better quality. <span class="src"><a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714">Noy and Zhang, Science, 2023</a></span><br><b>6 to 1</b> spent on services for every dollar on software, and AI companies now sell the finished work. <span class="src"><a href="https://sequoiacap.com/article/services-the-new-software">Sequoia, 2026</a></span></p></details>
+          </div>
+        </li>
+        <li>
+          <p class="pm-35">Whatever the agent does every day is what fades first.</p>
+          <div>
+            <p class="pm-why"><b>The brain keeps what it uses.</b> A skill and the brain behind it grow with practice and fade without it. A tool that does the task removes the practice.</p>
+            <details><summary>The fact behind it</summary><p><b>39 vs 20</b> London taxi trainees: the hippocampus grew only in those who learned the city and qualified. <span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/">Woollett and Maguire, 2011</a></span></p></details>
+          </div>
+        </li>
+        <li>
+          <p class="pm-35">Everyone has this gap, and no one is tested without the agent.</p>
+          <div>
+            <p class="pm-why"><b>The loss already shows when the help is taken away.</b> With the tool, scores rise. Without it, they fall below people who never had it.</p>
+            <details><summary>The fact behind it</summary><p><b>&minus;17%</b> on the exam without AI for students who practised with ChatGPT, in about 1,000 students. <span class="src"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a></span></p></details>
+          </div>
+        </li>
+        <li>
+          <p class="pm-35">The person feels it and has no number to describe it with.</p>
+          <div>
+            <p class="pm-why"><b>It is hard to describe.</b> The work still gets done, so nothing breaks. The person feels slower and cannot say how much or in what.</p>
+            <details><summary>No study behind this one</summary><p>I found no study that measures this in people who work with agents, so this step is my own assumption.</p></details>
+          </div>
+        </li>
+        <li>
+          <p class="pm-35">Who answers is settled, so Aude leaves it alone. The open part is the person&rsquo;s own mind.</p>
+          <div>
+            <p class="pm-why"><b>Responsibility already has a system, and the person stays in it.</b> Courts, professional licences and insurance already say who answers. The agent acts, and the person answers for what it did in their name.</p>
+            <details><summary>The fact behind it</summary><p><b>2,390</b> court decisions on AI-invented content that a person signed without catching it. <span class="src"><a href="https://www.damiencharlotin.com/hallucinations/">Charlotin database, Dec 2026</a></span></p></details>
+          </div>
+        </li>
+        <li>
+          <p class="pm-35">The mind gets a reading, on the body, and a way to train.</p>
+          <div>
+            <p class="pm-why"><b>The body went down this road first.</b> Modernity took the effort out of the day. The loss got a number in 1968, with Cooper&rsquo;s 12-minute test, and a market followed.</p>
+            <details><summary>The fact behind it</summary><p><b>81 million</b> Americans paid a gym in 2025, one in four. <span class="src"><a href="https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/">HFA, Apr 2026</a></span></p></details>
+          </div>
+        </li>
+      </ol>
+      <div class="btns"><a class="btn ghost sm" href="process/research.html#premises">The research behind the premises <span aria-hidden="true">&rarr;</span></a></div>
     </div>
   </section>
 
