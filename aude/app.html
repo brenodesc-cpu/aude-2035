@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aude, the app</title>
-<meta name="description" content="A working prototype of the Aude app: Marina's morning numbers, her agent, and the live wall of her class.">
+<meta name="description" content="A working prototype of the Aude app: Marina's morning check on her agent's work, her training week, her agent, and her weekly class.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -27,7 +27,7 @@
   .switch button { border: 0; background: transparent; color: var(--aude-ink-soft); font: 500 15px/1 var(--aude-font-body); min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; transition: background-color .3s, color .3s; }
   .switch button:hover { color: var(--aude-ink); }
   .switch button[aria-selected="true"] { background: var(--aude-ink); color: var(--aude-bg); }
-  @media (max-width: 400px) { .switch button { padding: 0 12px; font-size: 14px; } }
+  @media (max-width: 440px) { .switch button { padding: 0 11px; font-size: 14px; } }
 
   /* the phone, same object as the homepage */
   .phone {
@@ -84,12 +84,6 @@
   .week .avg { stroke: var(--aude-highlight); stroke-width: 1.2; stroke-dasharray: 2 2.5; }
   .form-box { height: 56cqi; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6cqi; }
   .form-box .num { font-size: 21cqi; }
-  .scale { width: 56cqi; }
-  .scale .base { stroke: var(--aude-line); stroke-width: 1.5; }
-  .scale .tick { stroke: color-mix(in srgb, var(--aude-ink-soft) 50%, transparent); stroke-width: 1.2; }
-  .scale .age { stroke: var(--aude-ink); stroke-width: 2; stroke-linecap: round; }
-  .scale .you { fill: var(--aude-accent); transform: translateX(16px); transition: transform 1.2s var(--ease) .15s; }
-  .rd.on .scale .you { transform: none; }
   .yours { margin-top: 5cqi; padding: 3.4cqi 4.6cqi; border-radius: 6cqi; border: 1px solid var(--aude-line); font-size: 3.7cqi; line-height: 1.4; color: var(--aude-ink-soft); }
   .yours b { color: var(--aude-accent); font-weight: 600; }
   .box { margin-top: 5cqi; padding: 4.6cqi 4.6cqi 2cqi; border-radius: 6cqi; background: var(--aude-bg); }
@@ -148,7 +142,54 @@
   .chips button { max-width: 100%; border: 1px solid color-mix(in srgb, var(--aude-accent) 40%, transparent); background: var(--aude-surface); border-radius: 99px; padding: 2.2cqi 4cqi; font-size: 3.7cqi; text-align: right; cursor: pointer; transition: border-color .25s, background-color .25s; }
   .chips button:hover { border-color: var(--aude-accent); background: color-mix(in srgb, var(--aude-accent) 6%, var(--aude-surface)); }
 
-  /* class wall */
+  /* check result */
+  .ck { display: flex; gap: 3cqi; align-items: flex-start; padding: 3.2cqi 0; border-top: 1px solid var(--aude-line); }
+  .ck:first-of-type { border-top: 0; }
+  .ck .tx b { text-decoration: none; }
+  .marks { flex: none; display: flex; gap: 1cqi; margin-top: .4cqi; }
+  .mk { width: 5.6cqi; height: 5.6cqi; border-radius: 50%; display: grid; place-items: center; font-size: 3.4cqi; font-weight: 600; line-height: 1; }
+  .mk.r { background: var(--aude-accent); color: var(--aude-accent-ink); }
+  .mk.w { background: transparent; color: var(--aude-ink); box-shadow: inset 0 0 0 1.5px var(--aude-highlight); }
+  .ck-foot { font-size: 3.3cqi; color: var(--aude-ink-soft); line-height: 1.4; margin: 1cqi 0 2.6cqi; }
+  .split3 { display: flex; gap: 2cqi; width: 60cqi; }
+  .split3 div { flex: 1; text-align: center; font-size: 3.3cqi; color: var(--aude-ink-soft); }
+  .split3 b { display: block; font-size: 6cqi; font-weight: 500; color: var(--aude-ink); letter-spacing: -0.03em; }
+
+  /* week */
+  #v-week .scroll { padding: 6px 6cqi 7cqi; }
+  .wk-h { font-size: 7cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 2cqi; }
+  .days { margin-top: 4cqi; display: grid; gap: 1.4cqi; }
+  .day { display: grid; grid-template-columns: 9cqi minmax(0, 1fr); align-items: center; gap: 2cqi; }
+  .day > span { font-size: 3.5cqi; color: var(--aude-ink-soft); }
+  .day.now > span { color: var(--aude-ink); font-weight: 600; }
+  .pills { display: flex; flex-wrap: wrap; gap: 1.2cqi; min-height: 6.4cqi; }
+  .pill { font-size: 3.2cqi; font-weight: 500; padding: 1.2cqi 2.4cqi; border-radius: 99px; line-height: 1; white-space: nowrap; }
+  .pill.ex { background: color-mix(in srgb, var(--aude-accent) 14%, var(--aude-surface)); color: var(--aude-accent); }
+  .pill.pr { background: color-mix(in srgb, var(--aude-highlight) 26%, var(--aude-surface)); color: var(--aude-ink); }
+  .pill.cl { background: var(--aude-ink); color: var(--aude-bg); }
+  .pill.done { opacity: .5; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .pill.off { font-weight: 400; color: var(--aude-ink-soft); padding-left: 0; }
+  .blocks { display: flex; gap: 1cqi; margin: 3cqi 0 2cqi; }
+  .blocks span { height: 2.4cqi; border-radius: 99px; }
+  .blocks .b1 { background: var(--aude-accent); }
+  .blocks .b2 { background: color-mix(in srgb, var(--aude-accent) 45%, var(--aude-surface)); }
+  .blocks .b3 { background: var(--aude-highlight); }
+  .blocks .b4 { background: color-mix(in srgb, var(--aude-ink) 55%, var(--aude-surface)); }
+  .bl { list-style: none; padding: 0; margin: 0 0 2.6cqi; display: grid; gap: 1.8cqi; font-size: 3.4cqi; line-height: 1.35; color: var(--aude-ink-soft); }
+  .bl li { display: grid; grid-template-columns: 13cqi minmax(0, 1fr); gap: 1.6cqi; }
+  .bl b { font-weight: 500; color: var(--aude-ink); font-variant-numeric: tabular-nums; }
+  .prog { height: 2.4cqi; border-radius: 99px; background: var(--aude-line); margin: 2.6cqi 0 1.6cqi; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 50%; background: var(--aude-accent); border-radius: 99px; }
+  .box p.t { margin: 0 0 2.6cqi; font-size: 3.5cqi; line-height: 1.4; color: var(--aude-ink-soft); }
+  .box p.t b { color: var(--aude-ink); font-weight: 500; }
+  .room { display: flex; align-items: center; gap: 2.4cqi; padding: 2.8cqi 0; border-top: 1px solid var(--aude-line); }
+  .room:first-of-type { border-top: 0; }
+  .room .tx b { font-size: 3.9cqi; }
+  .room button { flex: none; border: 1px solid color-mix(in srgb, var(--aude-accent) 45%, transparent); background: var(--aude-surface); color: var(--aude-accent) !important; border-radius: 99px; min-height: 8cqi; padding: 0 3cqi; font-size: 3.4cqi; font-weight: 500; cursor: pointer; }
+  .room button[aria-pressed="true"] { background: var(--aude-accent); color: var(--aude-accent-ink) !important; border-color: var(--aude-accent); }
+  .own { display: inline-block; font-size: 2.8cqi; font-weight: 600; padding: .3cqi 1.4cqi; margin-left: 1cqi; border-radius: 99px; background: var(--aude-highlight); color: var(--aude-ink); vertical-align: .3cqi; }
+
+  /* class */
   .w-head { flex: none; padding: 2cqi 6cqi 0; }
   .live { display: inline-flex; align-items: center; gap: 1.6cqi; font-size: 3.4cqi; font-weight: 500; color: var(--aude-highlight); }
   .live::before { content: ""; width: 1.8cqi; height: 1.8cqi; border-radius: 50%; background: var(--aude-highlight); animation: breathe 1.8s ease-in-out infinite; }
@@ -156,27 +197,20 @@
   .w-title b { display: block; font-size: 7cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
   .w-title span { display: block; font-size: 3.4cqi; opacity: .72; margin-top: .8cqi; }
   .clock { font-size: 8.4cqi; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
-  .phase { font-size: 3.7cqi; margin-top: 3.6cqi; padding: 2cqi 3cqi; border-radius: 3cqi; background: color-mix(in srgb, var(--aude-accent-ink) 9%, transparent); }
-  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8cqi; padding: 3.6cqi 6cqi 0; }
-  .tile { min-width: 0; aspect-ratio: 1 / 1.2; border-radius: 3cqi; padding: 2cqi 2cqi 2.2cqi; display: flex; flex-direction: column; justify-content: space-between; background: color-mix(in srgb, var(--aude-accent-ink) 7%, transparent); transition: background-color .7s, color .7s; }
-  .tile .nm { font-size: 3cqi; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile .zn { font-size: 5.6cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .tile .lv { height: 1cqi; border-radius: 99px; background: color-mix(in srgb, currentColor 22%, transparent); overflow: hidden; }
-  .tile .lv i { display: block; height: 100%; width: 40%; background: currentColor; border-radius: 99px; transition: width .7s var(--ease); }
-  .tile.z2 { background: color-mix(in srgb, var(--aude-accent-ink) 15%, transparent); }
-  .tile.z3 { background: color-mix(in srgb, var(--aude-accent-ink) 26%, var(--aude-accent)); }
-  .tile.z4 { background: color-mix(in srgb, var(--aude-highlight) 55%, var(--aude-accent)); }
-  .tile.z5 { background: var(--aude-highlight); color: var(--aude-ink); }
-  .tile.me { box-shadow: inset 0 0 0 1.5px var(--aude-accent-ink); }
   .tl { display: flex; gap: 1cqi; margin: 5cqi 6cqi 0; position: relative; }
-  .tl span { height: 2.2cqi; border-radius: 99px; background: color-mix(in srgb, var(--aude-accent-ink) 16%, transparent); }
-  .tl span.rest { background: color-mix(in srgb, var(--aude-accent-ink) 7%, transparent); }
-  .tl span.set { background: color-mix(in srgb, var(--aude-highlight) 45%, transparent); }
+  .tl span { height: 2.2cqi; border-radius: 99px; background: color-mix(in srgb, var(--aude-accent-ink) 16%, transparent); transition: background-color .4s; }
+  .tl span.on { background: var(--aude-highlight); }
   .tl b { position: absolute; top: -1.4cqi; width: 2px; height: 5cqi; border-radius: 2px; background: var(--aude-accent-ink); left: 0; transition: left 1s linear; }
   .tl-l { display: flex; justify-content: space-between; margin: 2cqi 6cqi 0; font-size: 3cqi; opacity: .65; }
-  .w-foot { flex: none; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 2cqi; padding: 3cqi 6cqi 6cqi; }
-  .heat { display: flex; align-items: center; gap: 1.6cqi; font-size: 3.1cqi; opacity: .8; }
-  .heat i { width: 12cqi; height: 1.6cqi; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--aude-accent-ink) 15%, transparent), color-mix(in srgb, var(--aude-accent-ink) 26%, var(--aude-accent)), var(--aude-highlight)); }
+  .cb { list-style: none; padding: 0; margin: 4cqi 6cqi 0; display: grid; gap: 1.6cqi; }
+  .cb li { display: grid; grid-template-columns: 15cqi minmax(0, 1fr); gap: 2cqi; padding: 2.4cqi 3cqi; border-radius: 3cqi; font-size: 3.4cqi; line-height: 1.35; opacity: .55; transition: opacity .4s, background-color .4s; }
+  .cb li b { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .cb li.on { opacity: 1; background: color-mix(in srgb, var(--aude-accent-ink) 10%, transparent); }
+  .mine { margin: 3.6cqi 6cqi 0; padding: 3.4cqi 3.6cqi; border-radius: 3.6cqi; background: var(--aude-accent-ink); color: var(--aude-ink); }
+  .mine small { display: block; font-size: 3.1cqi; color: var(--aude-ink-soft); }
+  .mine p { margin: .8cqi 0 0; font-size: 4.2cqi; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  .w-foot { flex: none; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 2cqi; padding: 4cqi 6cqi 6cqi; }
+  .w-foot .priv { font-size: 3.1cqi; opacity: .75; max-width: 40cqi; line-height: 1.3; }
   .w-btns { display: flex; gap: 1.6cqi; }
   .w-btns button { border: 0; border-radius: 99px; min-height: 9cqi; padding: 0 3.4cqi; font-size: 3.5cqi; font-weight: 500; cursor: pointer; background: var(--aude-accent-ink); color: var(--aude-ink) !important; }
   .w-btns button + button { background: color-mix(in srgb, var(--aude-accent-ink) 14%, transparent); color: var(--aude-accent-ink) !important; }
@@ -251,15 +285,16 @@
       <div class="stage">
       <div>
         <h1>Marina&rsquo;s Tuesday.</h1>
-        <p class="lede">Her phone on May 15, 2035. Tap around, it works.</p>
+        <p class="lede">A lawyer in S&atilde;o Paulo who signs for what her agent drafts. Her phone on September 18, 2035. Tap around, it works.</p>
         <div class="switch">
           <div role="tablist" aria-label="Prototype screens">
             <button role="tab" id="t-today" data-v="today" aria-controls="v-today" aria-selected="true">Morning</button>
-            <button role="tab" id="t-agent" data-v="agent" aria-controls="v-agent" aria-selected="false" tabindex="-1">Her agent</button>
-            <button role="tab" id="t-wall" data-v="wall" aria-controls="v-wall" aria-selected="false" tabindex="-1">Class wall</button>
+            <button role="tab" id="t-week" data-v="week" aria-controls="v-week" aria-selected="false" tabindex="-1">Week</button>
+            <button role="tab" id="t-agent" data-v="agent" aria-controls="v-agent" aria-selected="false" tabindex="-1">Agent</button>
+            <button role="tab" id="t-wall" data-v="wall" aria-controls="v-wall" aria-selected="false" tabindex="-1">Class</button>
           </div>
         </div>
-        <p class="small" style="margin-top: 22px"><a class="text-link" href="check.html">Take the 40-second check yourself</a></p>
+        <p class="small" style="margin-top: 22px"><a class="text-link" href="check.html">Try a sample of the check yourself</a></p>
       </div>
 
       <div class="phone">
@@ -275,10 +310,10 @@
             <div class="scroll">
               <div class="m-top">
                 <span class="sync"><svg viewBox="0 0 120 240" aria-hidden="true"><use href="#piece" width="120" height="240"/></svg>Piece synced 6:58</span>
-                <span>Tue, May 15</span>
+                <span>Tue, Sep 18</span>
               </div>
               <p class="hi">Good morning, Marina.</p>
-              <p class="plan-tag">Founding member, Aude + Gym</p>
+              <p class="plan-tag">Founding member, Aude + Class</p>
 
               <div class="seg" role="group" aria-label="Your three numbers">
                 <button type="button" data-n="0" aria-pressed="true">Form</button>
@@ -302,53 +337,130 @@
                     <rect class="bar" x="104" y="17.2" width="12" height="26.8" rx="3"/>
                     <rect class="bar last" x="124" y="16.8" width="12" height="27.2" rx="3"/>
                   </svg>
-                  <p class="note">Above your 90-day average of 68. A sharp morning.</p>
+                  <p class="note">Above your 90-day average of 68.</p>
                 </div>
                 <div class="rd" data-n="1">
                   <div class="ring" style="--off: 16">
                     <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44" pathLength="100"/></svg>
                     <div class="ring-in"><div class="num">84<small>%</small></div><span>last night</span></div>
                   </div>
-                  <p class="note">Slept 7 h 20, read by the piece. Today can be a hard day.</p>
+                  <p class="note">Slept 7 h 20, read by the piece.</p>
                 </div>
                 <div class="rd" data-n="2">
                   <div class="form-box">
-                    <div class="num">95<small>min</small></div>
-                    <svg class="scale" viewBox="0 0 100 30" aria-hidden="true">
-                      <line class="base" x1="4" y1="15" x2="96" y2="15"/>
-                      <line class="tick" x1="10" y1="12" x2="10" y2="18"/><line class="tick" x1="18" y1="12" x2="18" y2="18"/>
-                      <line class="tick" x1="26" y1="12" x2="26" y2="18"/><line class="tick" x1="34" y1="12" x2="34" y2="18"/>
-                      <line class="tick" x1="42" y1="12" x2="42" y2="18"/><line class="tick" x1="58" y1="12" x2="58" y2="18"/>
-                      <line class="tick" x1="66" y1="12" x2="66" y2="18"/><line class="tick" x1="74" y1="12" x2="74" y2="18"/>
-                      <line class="tick" x1="82" y1="12" x2="82" y2="18"/><line class="tick" x1="90" y1="12" x2="90" y2="18"/>
-                      <line class="age" x1="50" y1="5" x2="50" y2="25"/>
-                      <circle class="you" cx="34" cy="15" r="4.6"/>
-                    </svg>
+                    <div class="num" id="loadNum">52<small>min</small></div>
+                    <div class="split3">
+                      <div><b>32</b>exercise</div>
+                      <div><b>0</b>class</div>
+                      <div><b>20</b>practice</div>
+                    </div>
                   </div>
-                  <p class="note">Trained this week. The line is last week&rsquo;s 140.</p>
+                  <p class="note">Trained this week. Last week: 233.</p>
                 </div>
               </div>
 
-              <p class="yours"><b>This week:</b> 3 sessions at home, 1 class, 95 minutes.</p>
+              <div class="box">
+                <h3>This morning&rsquo;s check, 3 min</h3>
+                <div class="ck">
+                  <span class="marks" aria-label="Right"><span class="mk r">&#10003;</span></span>
+                  <span class="tx"><b>Find the error</b><small>In the lease your agent drafted yesterday, the rent due date moved from the 10th to the 15th. You found it.</small></span>
+                </div>
+                <div class="ck">
+                  <span class="marks" aria-label="2 right, 1 wrong"><span class="mk r">&#10003;</span><span class="mk r">&#10003;</span><span class="mk w">&times;</span></span>
+                  <span class="tx"><b>Explain what you approved</b><small>The settlement offer you approved yesterday. You missed the reply deadline: Thursday, not Friday.</small></span>
+                </div>
+                <div class="ck">
+                  <span class="marks" aria-label="3 right, 1 wrong"><span class="mk r">&#10003;</span><span class="mk r">&#10003;</span><span class="mk r">&#10003;</span><span class="mk w">&times;</span></span>
+                  <span class="tx"><b>Solve before you see</b><small>Which notice reaches its deadline first. Yours matched the agent&rsquo;s on 3 of 4 points.</small></span>
+                </div>
+                <p class="ck-foot">Read with your permission through the open connector. Aude kept the scores, not the documents.</p>
+              </div>
 
               <div class="box">
                 <h3>Today&rsquo;s training</h3>
                 <button type="button" class="todo" data-i="0" aria-pressed="false">
                   <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Writing session, 20 minutes</b><small id="todo0">07:30 at home, time set by your agent</small></span>
-                  <span class="plus">+20</span>
+                  <span class="tx"><b>Run, 35 minutes</b><small>07:15, anywhere. The piece logs it.</small></span>
+                  <span class="plus">+35</span>
                 </button>
                 <button type="button" class="todo" data-i="1" aria-pressed="false">
                   <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Strategy class <span class="gym-tag">Gym</span></b><small id="todo1">18:30 at Aude Paulista with Coach Teresa</small></span>
-                  <span class="plus">+50</span>
+                  <span class="tx"><b>Drafting by hand, 20 minutes</b><small id="todo1s">12:30, without the agent. Skill week 6 of 12.</small></span>
+                  <span class="plus">+20</span>
+                </button>
+                <button type="button" class="todo" data-i="2" aria-pressed="false">
+                  <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
+                  <span class="tx"><b>Weekly class <span class="gym-tag">Gym</span></b><small id="todo2">18:30 at Aude Pinheiros with Coach Teresa</small></span>
+                  <span class="plus">+45</span>
                 </button>
               </div>
 
               <div class="box today">
-                <div class="row"><h3>Load this week</h3><b id="todayNum">95</b></div>
-                <div class="meter" aria-hidden="true"><i id="todayBar"></i><span class="avg" style="left: 70%"></span></div>
+                <div class="row"><h3>Load this week</h3><b id="todayNum">52</b></div>
+                <div class="meter" aria-hidden="true"><i id="todayBar"></i><span class="avg" style="left: 93%"></span></div>
                 <small>Minutes. Tick the training as you do it. The gold line is last week.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEEK -->
+          <div class="view" id="v-week" role="tabpanel" aria-labelledby="t-week">
+            <div class="scroll">
+              <div class="m-top"><span>Training week</span><span>Sep 17 to 23</span></div>
+              <p class="wk-h">Four workouts, four practices, one class.</p>
+              <div class="days" aria-label="This week">
+                <div class="day"><span>Mon</span><div class="pills"><span class="pill ex done">Run 32</span><span class="pill pr done">Practice 20</span></div></div>
+                <div class="day now"><span>Tue</span><div class="pills"><span class="pill ex">Run 35</span><span class="pill pr">Practice 20</span><span class="pill cl" id="dayTueClass">Class 18:30</span></div></div>
+                <div class="day"><span>Wed</span><div class="pills"><span class="pill pr">Practice 20</span></div></div>
+                <div class="day"><span>Thu</span><div class="pills" id="dayThu"><span class="pill ex">Bike 30</span></div></div>
+                <div class="day"><span>Fri</span><div class="pills"><span class="pill pr">Practice 20</span></div></div>
+                <div class="day"><span>Sat</span><div class="pills"><span class="pill ex">Run 35</span></div></div>
+                <div class="day"><span>Sun</span><div class="pills"><span class="pill off">Rest</span></div></div>
+              </div>
+
+              <div class="box">
+                <h3>The class, 45 minutes</h3>
+                <div class="blocks" aria-hidden="true"><span class="b1" style="flex: 12"></span><span class="b2" style="flex: 8"></span><span class="b3" style="flex: 18"></span><span class="b4" style="flex: 7"></span></div>
+                <ol class="bl">
+                  <li><b>0 to 12</b><span>Hard effort on a bike or rower, with a spoken task on top.</span></li>
+                  <li><b>12 to 20</b><span>No notes, no phone: write what you decided at work since the last class. A partner checks.</span></li>
+                  <li><b>20 to 38</b><span>One real problem without the agent, on a timer. Then its answer appears and you mark where yours was better or worse.</span></li>
+                  <li><b>38 to 45</b><span>Debate in pairs. The coach logs one goal for your week.</span></li>
+                </ol>
+              </div>
+
+              <div class="box">
+                <h3>Your skill for three months</h3>
+                <p class="t"><b>Drafting contracts by hand.</b> Week 6 of 12, without the agent, 3 to 5 sessions of 20 minutes a week.</p>
+                <div class="prog" aria-hidden="true"><i></i></div>
+                <p class="t">Practice sessions count toward Load.</p>
+              </div>
+
+              <div class="box">
+                <h3>Quarterly test</h3>
+                <p class="t"><b>Friday, June 15, 09:00, Aude Vila Madalena.</b> 45 minutes of tasks you never trained on. It shows whether the training carries over to things outside the training.</p>
+                <p class="t">Last test: March 12, your baseline.</p>
+              </div>
+
+              <div class="box">
+                <h3>Book a class</h3>
+                <div class="room">
+                  <span class="tx"><b>Aude Pinheiros</b><small>Tue 18:30, Coach Teresa. A room inside Ladeira Gym.</small></span>
+                  <button type="button" data-room="Aude Pinheiros, Tue 18:30" aria-pressed="true">Booked</button>
+                </div>
+                <div class="room">
+                  <span class="tx"><b>Aude Vila Madalena <span class="own">Aude&rsquo;s own</span></b><small>Wed 07:00, Coach Caio. Where the class is designed and filmed.</small></span>
+                  <button type="button" data-room="Aude Vila Madalena, Wed 07:00" aria-pressed="false">Book</button>
+                </div>
+                <div class="room">
+                  <span class="tx"><b>Aude Centro</b><small>Wed 12:15. A room inside Casa Larga, a professional association.</small></span>
+                  <button type="button" data-room="Aude Centro, Wed 12:15" aria-pressed="false">Book</button>
+                </div>
+                <div class="room">
+                  <span class="tx"><b>Aude Butant&atilde;</b><small>Thu 19:00. A room inside Universidade Serra Alta.</small></span>
+                  <button type="button" data-room="Aude Butantã, Thu 19:00" aria-pressed="false">Book</button>
+                </div>
+                <p class="ck-foot">15 Aude gyms in S&atilde;o Paulo. The host never sees your numbers.</p>
               </div>
             </div>
           </div>
@@ -365,22 +477,27 @@
             <div class="chips" id="chips"></div>
           </div>
 
-          <!-- CLASS WALL -->
+          <!-- CLASS -->
           <div class="view" id="v-wall" role="tabpanel" aria-labelledby="t-wall">
             <div class="scroll">
               <div class="w-head">
-                <span class="live">Live from the wall</span>
+                <span class="live">In class now</span>
                 <div class="w-title">
-                  <div><b>Strategy</b><span>16 people with Coach Teresa at Aude Paulista</span></div>
+                  <div><b>Tuesday class</b><span>Coach Teresa, Aude Pinheiros, 16 people</span></div>
                   <div class="clock" id="clock">00:00</div>
                 </div>
-                <p class="phase" id="phase">Warm-up</p>
               </div>
-              <div class="tiles" id="tiles"></div>
-              <div class="tl" aria-hidden="true"><span style="flex: 8"></span><span class="set" style="flex: 12"></span><span class="rest" style="flex: 4"></span><span class="set" style="flex: 16"></span><span style="flex: 10"></span><b id="tlNow"></b></div>
-              <div class="tl-l" aria-hidden="true"><span>18:30</span><span>19:20</span></div>
+              <div class="tl" aria-hidden="true"><span style="flex: 12"></span><span style="flex: 8"></span><span style="flex: 18"></span><span style="flex: 7"></span><b id="tlNow"></b></div>
+              <div class="tl-l" aria-hidden="true"><span>18:30</span><span>19:15</span></div>
+              <ol class="cb" id="cb">
+                <li><b>0 to 12</b><span>Rower, hard, while Teresa reads a case aloud. Answer her questions as you row.</span></li>
+                <li><b>12 to 20</b><span>Write what you decided at work since last Tuesday. Your partner checks it.</span></li>
+                <li><b>20 to 38</b><span>One real problem, no agent, on a timer. Then the agent&rsquo;s answer appears.</span></li>
+                <li><b>38 to 45</b><span>Debate in pairs. Teresa logs one goal for your week.</span></li>
+              </ol>
+              <div class="mine" aria-live="polite"><small id="mineH">Only you see this</small><p id="mineP"></p></div>
               <div class="w-foot">
-                <span class="heat"><span>Light</span><i></i><span>Peak</span></span>
+                <span class="priv">No ranking. The room never sees your numbers.</span>
                 <span class="w-btns"><button type="button" id="play">Pause</button><button type="button" id="speed">&times;20</button></span>
               </div>
             </div>
@@ -404,7 +521,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html">Beyond</a></li>
+      <li><a href="beyond.html">Where to train</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>
@@ -436,11 +553,11 @@
   var screen = document.querySelector(".screen");
   var timeEl = document.getElementById("time");
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var views = ["today", "agent", "wall"];
-  var times = { today: "7:02", agent: "7:05" };
+  var views = ["today", "week", "agent", "wall"];
+  var times = { today: "7:02", week: "7:03", agent: "7:05" };
   var currentView = null;
 
-  /* ---------- the three screens ---------- */
+  /* ---------- the four screens ---------- */
   function show(v, focus) {
     if (views.indexOf(v) < 0) v = "today";
     currentView = v;
@@ -480,10 +597,11 @@
     });
   });
 
-  var todos = [{ add: 20, done: false, off: false }, { add: 50, done: false, off: false }];
+  var LAST_WEEK = 233;
+  var todos = [{ add: 35, done: false, off: false }, { add: 20, done: false, off: false }, { add: 45, done: false, off: false }];
   var todoEls = document.querySelectorAll(".todo");
   function renderToday() {
-    var sum = 95;
+    var sum = 52;
     todos.forEach(function (t, i) {
       var el = todoEls[i];
       el.classList.toggle("done", t.done);
@@ -492,17 +610,32 @@
       if (t.done && !t.off) sum += t.add;
     });
     document.getElementById("todayNum").textContent = sum;
-    document.getElementById("todayBar").style.width = Math.min(100, sum / 2) + "%";
+    document.getElementById("todayBar").style.width = Math.min(100, sum / 250 * 100) + "%";
   }
   todoEls.forEach(function (el, i) {
     el.addEventListener("click", function () { if (todos[i].off) return; todos[i].done = !todos[i].done; renderToday(); });
   });
   function moveClass() {
-    todos[1].done = false; todos[1].off = true;
-    document.getElementById("todo1").textContent = "Moved to Thursday 18:30 by your agent";
+    todos[2].done = false; todos[2].off = true;
+    document.getElementById("todo2").textContent = "Moved to Thursday 19:00, Aude Butantã, by your agent";
+    var tue = document.getElementById("dayTueClass"); if (tue) tue.remove();
+    var thu = document.getElementById("dayThu");
+    if (thu && !document.getElementById("dayThuClass")) { var p = document.createElement("span"); p.className = "pill cl"; p.id = "dayThuClass"; p.textContent = "Class 19:00"; thu.appendChild(p); }
+    setRoom("Aude Butantã, Thu 19:00");
     renderToday();
   }
   renderToday();
+
+  /* ---------- week: book a room ---------- */
+  var roomBtns = Array.prototype.slice.call(document.querySelectorAll(".room button"));
+  function setRoom(key) {
+    roomBtns.forEach(function (b) {
+      var on = b.dataset.room === key;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Booked" : "Book";
+    });
+  }
+  roomBtns.forEach(function (b) { b.addEventListener("click", function () { setRoom(b.dataset.room); }); });
 
   /* ---------- her agent ---------- */
   var chatStarted = false, busy = false, used = {};
@@ -539,24 +672,22 @@
   }
 
   var prompts = [
+    { id: "check", q: "How did my check go?", run: function () {
+      agentSays("You found the error I left in the lease. On the settlement you got 2 of 3: the reply deadline is Thursday. On today’s problem you matched me on 3 of 4 points.");
+    } },
     { id: "train", q: "What’s my training today?", run: function () {
-      agentSays("A 20-minute writing session. Your morning is free at 07:30.", function () {
-        ask("Hold 07:30 for your training?", "Writing session, 07:30 to 07:50, at home. I stay quiet until you finish: no drafts and no hints.",
+      agentSays("A 35-minute run at 07:15, 20 minutes of drafting by hand at 12:30, and your class at 18:30.", function () {
+        ask("Hold 12:30 for your practice?", "Drafting by hand, 12:30 to 12:50. I stay quiet until you finish: no drafts and no hints.",
           function () { agentSays("Done. It’s in your calendar and in Aude."); },
           function () { agentSays("Okay. Tell me a better time and I’ll ask again."); });
       });
     } },
-    { id: "mine", q: "How much have I trained this week?", run: function () {
-      agentSays("95 minutes in Aude: three sessions at home and one class. Last week you did 140.", function () {
-        agentSays("Tonight’s class adds 50. That puts you at 145.");
-      });
+    { id: "do", q: "Can you draft it for me?", run: function () {
+      agentSays("Not this one. I can hold the time and keep your phone quiet. The practice only counts if the draft is yours.");
     } },
-    { id: "do", q: "Can you write it for me?", run: function () {
-      agentSays("No. I can set the time and keep your phone quiet. While you train, I stay out of it.");
-    } },
-    { id: "move", q: "Move tonight’s class to Thursday, I have a dinner.", run: function () {
-      ask("Move your Aude class?", "Strategy with Coach Teresa, from tonight to Thursday at 18:30, Aude Paulista.",
-        function () { agentSays("Moved. Thursday at 18:30, same room, same coach.", moveClass); },
+    { id: "move", q: "Move tonight’s class, I have a dinner.", run: function () {
+      ask("Move your Aude class?", "From tonight at Aude Pinheiros to Thursday at 19:00, Aude Butantã, inside Universidade Serra Alta.",
+        function () { agentSays("Moved. Thursday at 19:00, Aude Butantã.", moveClass); },
         function () { agentSays("Okay. It stays tonight at 18:30."); });
     } }
   ];
@@ -576,8 +707,14 @@
       r.type = "button"; r.textContent = "Start over";
       r.onclick = function () {
         used = {}; chat.innerHTML = "";
-        todos[1].off = false;
-        document.getElementById("todo1").textContent = "18:30 at Aude Paulista with Coach Teresa";
+        todos[2].off = false;
+        document.getElementById("todo2").textContent = "18:30 at Aude Pinheiros with Coach Teresa";
+        var thu = document.getElementById("dayThuClass"); if (thu) thu.remove();
+        if (!document.getElementById("dayTueClass")) {
+          var p = document.createElement("span"); p.className = "pill cl"; p.id = "dayTueClass"; p.textContent = "Class 18:30";
+          document.querySelector(".day.now .pills").appendChild(p);
+        }
+        setRoom("Aude Pinheiros, Tue 18:30");
         renderToday(); startChat();
       };
       chips.appendChild(r);
@@ -585,53 +722,40 @@
   }
   function startChat() {
     chatStarted = true;
-    agentSays("Morning, Marina. Aude has your numbers from last night.", function () {
+    agentSays("Morning, Marina. Aude has your check and last night’s sleep.", function () {
       ask("Read your Aude numbers?", "Form, Rest and Load for today. Your agent reads them once and keeps nothing else.",
-        function () { agentSays("Form 74, above your 90-day 68. Rest 84%. Load 95 minutes this week. You can push today."); },
+        function () { agentSays("Form 74, above your 90-day 68. Rest 84%. Load 52 minutes this week."); },
         function () { agentSays("Okay, I won’t read them. They’re in the Aude app."); });
     });
   }
 
-  /* ---------- class wall ---------- */
-  var names = ["Marina", "Rafael", "Bia", "Thiago", "Ana C.", "Jonas", "Lia", "Pedro", "Camila", "Otávio", "Yuki", "Renata", "Igor", "Sofia", "Davi", "Helô"];
-  var plan = [
-    { until: 8, phase: "Warm-up: recall without notes", base: 2.4 },
-    { until: 20, phase: "Set 1: build the plan alone", base: 3.8 },
-    { until: 24, phase: "Rest", base: 1.6 },
-    { until: 40, phase: "Set 2: defend it, then attack it", base: 4.2 },
-    { until: 50, phase: "Cool-down: Teresa reads the wall", base: 2.0 }
+  /* ---------- the class ---------- */
+  var blocks = [
+    { until: 12, mine: function (m) { var hr = 148 + Math.round(10 * Math.sin(m * 1.3)); return "Heart rate " + hr + ", read by the piece. 3 of 4 spoken answers right so far."; } },
+    { until: 20, mine: function () { return "Partner check: 5 of the 6 decisions you wrote match your week."; } },
+    { until: 38, mine: function (m) { return m < 33 ? "Your answer, no agent. " + Math.max(0, Math.ceil(33 - m)) + " minutes left on the timer." : "Agent's answer shown. Yours was better on 2 points, worse on 1."; } },
+    { until: 45, mine: function () { return "Goal from Teresa: read every clause you sign before the agent summarises it."; } }
   ];
-  var people = names.map(function (n, i) { return { n: n, z: 2, fit: 0.7 + ((i * 37) % 10) / 20, me: i === 0 }; });
-  var tilesEl = document.getElementById("tiles");
-  tilesEl.innerHTML = people.map(function (p, i) {
-    return '<div class="tile' + (p.me ? " me" : "") + '" id="t' + i + '"><span class="nm">' + p.n + '</span><span class="zn">2</span><span class="lv"><i></i></span></div>';
-  }).join("");
-  var tileEls = people.map(function (p, i) { return document.getElementById("t" + i); });
+  var cbEls = document.querySelectorAll("#cb li");
+  var tlEls = document.querySelectorAll(".tl span");
   var secs = 0, timer = null, running = true, speed = 20;
-  var clockEl = document.getElementById("clock"), phaseEl = document.getElementById("phase");
+  var clockEl = document.getElementById("clock"), mineP = document.getElementById("mineP");
 
-  function phaseNow() { var m = secs / 60; for (var i = 0; i < plan.length; i++) if (m < plan[i].until) return plan[i]; return null; }
+  function blockNow() { var m = secs / 60; for (var i = 0; i < blocks.length; i++) if (m < blocks[i].until) return i; return -1; }
   function wallTime() { var m = 30 + Math.floor(secs / 60), h = 18 + Math.floor(m / 60); m = m % 60; timeEl.textContent = h + ":" + (m < 10 ? "0" : "") + m; }
-  function tick() {
-    secs += speed;
-    var p = phaseNow();
-    if (!p) { secs = 0; p = plan[0]; }
-    people.forEach(function (x, i) {
-      var target = p.base * x.fit + (Math.random() - 0.45) * 1.6;
-      x.z += (target - x.z) * 0.35;
-      x.z = Math.max(1, Math.min(5, x.z));
-      var zone = Math.round(x.z), el = tileEls[i];
-      el.className = "tile z" + zone + (x.me ? " me" : "");
-      el.querySelector(".zn").textContent = zone;
-      el.querySelector(".lv i").style.width = (x.z / 5 * 100).toFixed(0) + "%";
-    });
+  function draw() {
+    var i = blockNow();
+    if (i < 0) { secs = 0; i = 0; }
+    cbEls.forEach(function (el, k) { el.classList.toggle("on", k === i); });
+    tlEls.forEach(function (el, k) { el.classList.toggle("on", k <= i); });
+    mineP.textContent = blocks[i].mine(secs / 60);
     var mm = Math.floor(secs / 60), ss = Math.floor(secs % 60);
     clockEl.textContent = (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
-    phaseEl.textContent = p.phase;
-    document.getElementById("tlNow").style.left = Math.min(100, secs / 3000 * 100).toFixed(1) + "%";
+    document.getElementById("tlNow").style.left = Math.min(100, secs / 2700 * 100).toFixed(1) + "%";
     if (currentView === "wall") wallTime();
   }
-  function startWall() { if (!timer && running && !document.hidden) { tick(); timer = setInterval(tick, 1000); } }
+  function tick() { secs += speed; draw(); }
+  function startWall() { if (!timer && running && !document.hidden) { draw(); timer = setInterval(tick, 1000); } }
   function stopWall() { if (timer) { clearInterval(timer); timer = null; } }
   document.getElementById("play").onclick = function () {
     running = !running; this.textContent = running ? "Pause" : "Play";
@@ -644,6 +768,7 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stopWall(); else if (currentView === "wall") startWall();
   });
+  draw();
 
   show(location.hash.slice(1) || "today");
 })();

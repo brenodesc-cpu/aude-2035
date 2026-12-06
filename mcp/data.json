@@ -1,87 +1,115 @@
 {
   "company": {
     "name": "Aude",
-    "what": "The wearable for the brain, with gyms to train it. A small piece worn behind the ear reads sleep, and a 3-minute check every morning gives the main number, Form.",
+    "what": "Aude measures every morning whether you still understand and can correct the work your agent did, and trains it in one class a week.",
+    "for_whom": "First for people who sign for what an agent does: lawyers, doctors, engineers and managers who approve. First city: São Paulo. Aude does not sell to employers, insurers, schools or governments.",
+    "founded": "Founded in 2033 by Breno Cavalcanti. Open to members since March 5, 2035.",
     "tagline": "Dare to think for yourself.",
     "sample_notice": "Sample data from Aude, a fictional company created for the Norte Compass case."
   },
   "numbers_explained": {
-    "Form": "0 to 100, the main number. The score of a 3-minute check every morning (attention and reaction, working memory, reasoning), read against the person's own last 90 days.",
+    "Form": "0 to 100, the main number. The score of a 3-minute morning check built on the work the person's own agent did for them yesterday, read against their own last 90 days. Three parts, each answered by the person and marked right or wrong: find the error, explain what you approved, solve before you see. Nothing is inferred and nothing reads thoughts.",
     "Rest": "Last night's sleep, read by the piece.",
-    "Load": "The training the person did in Aude this week (sessions at home and classes at the gym), counted in minutes."
+    "Load": "Minutes of training this week: exercise read by the piece, the weekly class, and practice sessions the person starts in the app."
   },
+  "check_parts": [
+    "Find the error: Aude takes a copy of something the agent drafted yesterday and changes one fact (a number, a date, a name, a clause). The person finds it or not.",
+    "Explain what you approved: three questions about a decision the person approved yesterday, answered from memory and checked against the record.",
+    "Solve before you see: one small problem from today's work. The person answers first, then the agent's answer appears and the two are compared point by point."
+  ],
+  "check_privacy": "The check reads the agent's work only with the person's permission, through an open connector. Aude keeps the scores and does not keep the documents. On a day with no agent work, it uses a public text.",
+  "quarterly_test": "Every three months, in an Aude gym, 45 minutes of tasks the person never trained on. It shows whether the training carries over to things outside the training.",
   "plans": [
     {
       "name": "Aude",
-      "price": "US$ 29 a month, worldwide",
-      "includes": "The piece, the three numbers and the daily training at home. Mailed worldwide."
+      "price": "US$ 29 a month",
+      "includes": "The piece, the app, the morning check and the quarterly test."
     },
     {
-      "name": "Aude + Gym",
-      "price": "US$ 89 a month, in São Paulo",
-      "includes": "Everything in Aude, plus unlimited classes in the three gyms."
+      "name": "Aude + Class",
+      "price": "US$ 89 a month",
+      "includes": "Everything in Aude, plus the weekly class in any Aude gym."
     }
   ],
   "plan_terms": [
-    "Launch: March 5, 2035.",
-    "12-month commitment.",
-    "Founding members keep their price for as long as they stay.",
+    "Open to members since March 5, 2035. First city: São Paulo.",
+    "Prices are in 2035 dollars: about US$ 23 and US$ 71 in 2026 money (assumption: 2.5% inflation a year).",
+    "The piece comes with the membership. The first Form, from the free check, does not need it.",
     "The piece is replaced free every three years."
   ],
-  "gyms": ["Aude Pinheiros", "Aude Paulista", "Aude Tatuapé"],
   "gym_city": "São Paulo",
-  "class_types": ["Strategy", "Debate", "Writing", "Decision"],
-  "class_rules": "Up to 16 people, one coach, no agents in the room.",
+  "network": "15 Aude gyms in São Paulo in 2035. Aude owns one, where the class is designed and filmed. The others are licensed rooms with a certified coach inside a gym, a university or a professional association that already exists. The host never sees a member's numbers.",
+  "rooms": [
+    {"name": "Aude Vila Madalena", "kind": "Aude's own gym"},
+    {"name": "Aude Pinheiros", "kind": "licensed room inside Ladeira Gym"},
+    {"name": "Aude Butantã", "kind": "licensed room inside Universidade Serra Alta"},
+    {"name": "Aude Centro", "kind": "licensed room inside Casa Larga, a professional association"},
+    {"name": "Aude Tatuapé", "kind": "licensed room inside Ladeira Gym Tatuapé"}
+  ],
+  "training_week": [
+    "Exercise, 3 to 4 times a week, 30 to 35 minutes, anywhere. The piece logs it.",
+    "One 45-minute class a week, a coach and up to 16 people.",
+    "One hard skill practised without the agent for three months, 3 to 5 sessions of 20 minutes a week."
+  ],
+  "class_blocks": [
+    "0 to 12 min: hard effort on a bike or rower with a spoken task on top.",
+    "12 to 20 min: without notes or phone, write what you decided at work since the last class; a partner checks.",
+    "20 to 38 min: one real problem without the agent, on a timer. Then the agent's answer is shown and each person marks where theirs was better or worse.",
+    "38 to 45 min: debate in pairs, and the coach logs one goal for the week."
+  ],
+  "class_rules": "45 minutes, up to 16 people, one coach, no agents in the room. No league, no ranking.",
   "member": {
     "name": "the member",
-    "role": "Sample member, a product manager in São Paulo",
+    "role": "Sample member, a lawyer in São Paulo who signs for what her agent drafts",
     "status": "Founding member",
-    "plan": "Aude + Gym"
+    "plan": "Aude + Class"
   },
   "today": {
     "date": "Tuesday, May 15, 2035",
     "numbers": {
       "Form": "74 (90-day average 68)",
       "Rest": "84%, 7 h 20 min of sleep",
-      "Load": "95 minutes this week"
+      "Load": "52 minutes this week"
     },
     "morning_check": {
       "time": "07:01",
       "length": "3 minutes",
-      "status": "Done",
-      "score": "Form 74"
+      "score": "Form 74",
+      "parts": [
+        "Find the error: right. Found the changed due date in the lease the agent drafted yesterday.",
+        "Explain what you approved: 2 of 3 right. Missed the deadline in yesterday's settlement offer.",
+        "Solve before you see: right on 3 of 4 points against the agent's answer."
+      ]
     },
-    "training": {
-      "title": "Writing session, 20 minutes",
-      "time": "07:30",
-      "place": "At home",
-      "load": "+20 min Load"
-    },
+    "training": [
+      {"what": "Exercise: run, 35 minutes", "time": "07:15", "place": "Anywhere, logged by the piece", "load": "+35 min Load"},
+      {"what": "Skill practice: drafting contracts by hand, week 6 of 12, 20 minutes", "time": "12:30", "place": "In the app, without the agent", "load": "+20 min Load"}
+    ],
     "class": {
-      "type": "Strategy",
       "time": "18:30",
-      "gym": "Aude Paulista",
+      "room": "Aude Pinheiros",
       "coach": "Teresa",
       "people": 16,
-      "load": "+50 min Load"
+      "load": "+45 min Load"
     },
-    "week_so_far": {"sessions_at_home": 3, "classes": 1, "minutes": 95},
+    "week_so_far": {"exercise": 1, "practice": 1, "classes": 0, "minutes": 52},
+    "next_quarterly_test": "Friday, June 15, 2035, 09:00, at Aude Vila Madalena",
     "asks_of_agent": [
-      "Stay quiet from 07:30 until the member finishes.",
-      "No drafts and no hints during training.",
-      "Stay quiet during the class, 18:30 to 19:20."
+      "Stay quiet during the skill practice, 12:30 to 12:50.",
+      "No drafts and no hints during practice or the morning check.",
+      "Stay quiet during the class, 18:30 to 19:15."
     ]
   },
   "week_classes": [
-    {"type": "Strategy", "day": "Tue", "time": "18:30", "gym": "Aude Paulista", "coach": "Teresa", "max_people": 16},
-    {"type": "Debate", "day": "Wed", "time": "19:00", "gym": "Aude Pinheiros", "max_people": 16},
-    {"type": "Writing", "day": "Thu", "time": "07:00", "gym": "Aude Paulista", "max_people": 16},
-    {"type": "Decision", "day": "Sat", "time": "10:00", "gym": "Aude Tatuapé", "max_people": 16}
+    {"room": "Aude Pinheiros", "day": "Tue", "time": "18:30", "coach": "Teresa", "max_people": 16},
+    {"room": "Aude Vila Madalena", "day": "Wed", "time": "07:00", "coach": "Caio", "max_people": 16},
+    {"room": "Aude Centro", "day": "Wed", "time": "12:15", "max_people": 16},
+    {"room": "Aude Butantã", "day": "Thu", "time": "19:00", "max_people": 16},
+    {"room": "Aude Tatuapé", "day": "Sat", "time": "10:00", "max_people": 16}
   ],
-  "asks_before_acting": "Ask before you act. Signing up, booking and sharing data all need the person's yes.",
-  "brain_age": "An exam every three months, from sleep recordings. Not a daily number.",
+  "asks_before_acting": "Ask before you act. Signing up, booking, sharing data and letting Aude read the agent's work all need the person's yes.",
   "free_check": {
-    "what": "The same 3-minute check, without the piece, offered through the person's own agent. It gives the person's first Form.",
-    "sample": "A 40-second sample at aude/check.html."
+    "what": "The first Form is free. The person's own agent offers a 3-minute check built on yesterday's agent work, read with the person's permission. Aude keeps the score and does not keep the documents. There is no 90-day baseline yet, so the first Form stands alone.",
+    "sample": "A sample with canned material, since a public page has no access to anyone's agent, is at aude/check.html."
   }
 }

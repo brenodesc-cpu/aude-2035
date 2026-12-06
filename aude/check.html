@@ -3,86 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Aude check, a 40-second sample</title>
-<meta name="description" content="Take a 40-second sample of the Aude morning check: reaction, memory and reasoning, and a sample Form number from your own results.">
+<title>The Aude check, a 90-second sample</title>
+<meta name="description" content="Try a 90-second sample of the Aude morning check: find the error in a draft an agent wrote, answer from memory what it said, and solve a small problem before you see the agent's answer.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
 <style>
   .check { padding: clamp(28px, 6vh, 72px) 0 clamp(72px, 10vw, 128px); background: radial-gradient(56% 60% at 50% 40%, var(--aude-surface) 0%, var(--aude-bg) 72%); }
   .stage {
-    position: relative; max-width: 720px; margin: 0 auto; overflow: hidden;
-    min-height: clamp(460px, 68svh, 600px); display: flex; flex-direction: column;
+    position: relative; max-width: 860px; margin: 0 auto; overflow: hidden;
+    min-height: clamp(480px, 70svh, 640px); display: flex; flex-direction: column;
     background: var(--aude-surface); border-radius: 28px;
     box-shadow: 0 1px 0 var(--aude-line), 0 40px 80px -48px color-mix(in srgb, var(--aude-ink) 40%, transparent);
-    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
   }
   .bar { position: absolute; inset: 0 0 auto; height: 3px; background: var(--aude-line); }
   .bar i { display: block; height: 100%; width: 0; background: var(--aude-accent); transition: width .5s var(--ease); }
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 4vw, 36px) 0; font-size: 14px; color: var(--aude-ink-soft); min-height: 44px; }
-  .step { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px clamp(20px, 5vw, 48px) clamp(28px, 5vw, 44px); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px clamp(20px, 4vw, 36px) 0; font-size: 14px; color: var(--aude-ink-soft); min-height: 44px; }
+  .step { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px clamp(18px, 4vw, 40px) clamp(28px, 5vw, 44px); }
   .step.on { display: flex; animation: step-in .4s var(--ease) both; }
   @keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .step h1 { font-size: clamp(36px, 5.4vw, 60px); max-width: 14ch; }
-  .step h2 { font-size: clamp(28px, 3.6vw, 40px); max-width: 16ch; }
-  .step .lede { margin-top: 16px; max-width: 30ch; }
-  .step .btn { margin-top: 32px; min-width: 180px; min-height: 56px; cursor: pointer; }
-  .step button.btn { border: 0; }
-  .fine { margin-top: 22px; font-size: 13px; color: var(--aude-ink-soft); max-width: 40ch; }
-  .kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--aude-ink-soft); margin-bottom: 14px; }
+  .step h1 { font-size: clamp(34px, 5vw, 56px); max-width: 16ch; }
+  .step h2 { font-size: clamp(24px, 3vw, 34px); max-width: 26ch; }
+  .step .lede { margin-top: 14px; max-width: 40ch; }
+  .btn { cursor: pointer; }
+  button.btn { border: 0; font: 500 17px/1 var(--aude-font-body); }
+  .step .go { margin-top: 28px; min-width: 180px; min-height: 54px; }
+  .fine { margin-top: 20px; font-size: 13px; color: var(--aude-ink-soft); max-width: 46ch; }
+  .plan3 { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 620px; text-align: left; }
+  .plan3 li { background: var(--aude-bg); border-radius: 16px; padding: 14px 16px; font-size: 15px; color: var(--aude-ink-soft); }
+  .plan3 b { display: block; color: var(--aude-ink); font-weight: 500; margin-bottom: 2px; }
+  .hint { font-size: 15px; color: var(--aude-ink-soft); margin-top: 6px; max-width: 52ch; }
 
-  /* reaction */
-  .zone { flex: 1; width: 100%; display: grid; place-items: center; cursor: pointer; border-radius: 20px; touch-action: manipulation; outline: none; }
-  .target { width: clamp(150px, 34vw, 210px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--aude-line); display: grid; place-items: center; transition: background-color .08s, border-color .08s; }
-  .target b { font-weight: 500; font-size: 17px; color: var(--aude-ink-soft); }
-  .zone.go .target { background: var(--aude-accent); border-color: var(--aude-accent); }
-  .zone.go .target b { color: var(--aude-accent-ink); }
-  .zone.early .target { border-color: var(--aude-highlight); }
-  .hint { font-size: 15px; color: var(--aude-ink-soft); min-height: 24px; margin-top: 8px; }
-  .dots { display: flex; gap: 8px; margin-top: 10px; }
-  .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--aude-line); }
-  .dots span.done { background: var(--aude-accent); }
+  /* 1 find the error */
+  .s-find { justify-content: flex-start; }
+  .pair { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 14px; width: 100%; margin-top: 18px; text-align: left; }
+  .doc { background: var(--aude-bg); border-radius: 18px; padding: 16px 18px; }
+  .doc .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--aude-ink-soft); margin-bottom: 8px; }
+  .brief ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.45; }
+  .brief li + li { margin-top: 4px; }
+  .draft { background: var(--aude-surface); border: 1px solid var(--aude-line); }
+  .draft .lines { display: grid; gap: 2px; }
+  .draft button { display: block; width: 100%; text-align: left; border: 0; background: none; border-radius: 10px; padding: 7px 10px; font: 400 15px/1.45 var(--aude-font-body); color: var(--aude-ink); cursor: pointer; touch-action: manipulation; }
+  .draft button:hover { background: color-mix(in srgb, var(--aude-accent) 8%, transparent); }
+  .draft button.miss { background: color-mix(in srgb, var(--aude-highlight) 28%, transparent); }
+  .draft button.hit { background: color-mix(in srgb, var(--aude-accent) 22%, transparent); }
+  .draft button:disabled { cursor: default; }
+  .msg { min-height: 24px; margin-top: 12px; font-size: 15px; font-weight: 500; }
+  .pass { margin-top: 6px; background: none; border: 0; font: 500 15px/1 var(--aude-font-body); color: var(--aude-ink-soft); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 10px; }
 
-  /* memory */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(300px, 78vw); margin-top: 18px; }
-  .grid button { aspect-ratio: 1; border: 0; border-radius: 16px; background: var(--aude-bg); cursor: pointer; transition: background-color .15s; touch-action: manipulation; font: 500 14px/1 var(--aude-font-body); color: transparent; }
-  .grid button.lit { background: var(--aude-accent); }
-  .grid button.tap { background: color-mix(in srgb, var(--aude-accent) 40%, var(--aude-bg)); }
-  .grid button:disabled { cursor: default; }
-
-  /* reasoning */
-  .series { font-size: clamp(34px, 6vw, 54px); font-weight: 500; letter-spacing: -0.03em; margin-top: 10px; font-variant-numeric: tabular-nums; }
-  .series em { font-style: normal; color: var(--aude-ink-soft); }
-  .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(460px, 100%); margin-top: 28px; }
-  .choices button { min-height: 64px; border: 1px solid var(--aude-line); background: var(--aude-surface); border-radius: 16px; font: 500 22px/1 var(--aude-font-body); color: var(--aude-ink); cursor: pointer; touch-action: manipulation; font-variant-numeric: tabular-nums; }
+  /* 2 recall */
+  .q { font-size: clamp(20px, 2.4vw, 26px); font-weight: 500; letter-spacing: -0.015em; max-width: 30ch; margin-top: 8px; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(520px, 100%); margin-top: 22px; }
+  .choices button { min-height: 58px; border: 1px solid var(--aude-line); background: var(--aude-surface); border-radius: 16px; font: 500 17px/1.2 var(--aude-font-body); color: var(--aude-ink); cursor: pointer; touch-action: manipulation; padding: 8px 12px; }
   .choices button:hover { border-color: var(--aude-ink); }
-  .clock { width: min(460px, 100%); height: 2px; background: var(--aude-line); margin-top: 22px; }
-  .clock i { display: block; height: 100%; width: 100%; background: var(--aude-ink-soft); transform-origin: left; }
-  @media (max-width: 420px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .choices button.ok { background: color-mix(in srgb, var(--aude-accent) 22%, var(--aude-surface)); border-color: var(--aude-accent); }
+  .choices button.no { background: color-mix(in srgb, var(--aude-highlight) 28%, var(--aude-surface)); }
+  .choices button:disabled { cursor: default; }
+
+  /* 3 solve before you see */
+  .prob { background: var(--aude-bg); border-radius: 18px; padding: 16px 18px; margin-top: 16px; max-width: 560px; text-align: left; font-size: 16px; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(560px, 100%); margin-top: 18px; text-align: left; }
+  .fields label { font-size: 14px; color: var(--aude-ink-soft); display: grid; gap: 6px; }
+  .fields .in { display: flex; align-items: center; gap: 6px; border: 1px solid var(--aude-line); border-radius: 14px; padding: 0 12px; background: var(--aude-surface); }
+  .fields .in:focus-within { border-color: var(--aude-accent); }
+  .fields .in span { color: var(--aude-ink-soft); font-size: 15px; }
+  .fields input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 500 20px/1 var(--aude-font-body); color: var(--aude-ink); padding: 14px 0; font-variant-numeric: tabular-nums; }
+  .compare { width: min(620px, 100%); margin-top: 18px; border-collapse: collapse; text-align: left; font-size: 16px; }
+  .compare th, .compare td { padding: 10px 8px; border-bottom: 1px solid var(--aude-line); vertical-align: top; }
+  .compare th { font-size: 13px; font-weight: 500; color: var(--aude-ink-soft); }
+  .compare td.v { font-variant-numeric: tabular-nums; font-weight: 500; }
+  .compare .ok { color: var(--aude-accent); }
+  .compare .no { color: color-mix(in srgb, var(--aude-highlight) 70%, var(--aude-ink)); }
+  .agent-note { font-size: 14px; color: var(--aude-ink-soft); margin-top: 10px; max-width: 60ch; }
 
   /* result */
   .step.result { justify-content: flex-start; padding-top: 8px; }
-  .form { position: relative; width: clamp(170px, 32vw, 210px); aspect-ratio: 1; display: grid; place-items: center; }
+  .form { position: relative; width: clamp(160px, 30vw, 200px); aspect-ratio: 1; display: grid; place-items: center; }
   .form svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
   .form .track { fill: none; stroke: var(--aude-line); stroke-width: 5; }
   .form .arc { fill: none; stroke: var(--aude-accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.3s var(--ease) .15s; }
-  .form .num { font-size: clamp(54px, 9vw, 72px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+  .form .num { font-size: clamp(52px, 8vw, 70px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
   .form span { display: block; font-size: 14px; color: var(--aude-ink-soft); margin-top: 4px; }
-  .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; margin-top: 26px; text-align: left; }
-  .part { background: var(--aude-bg); border-radius: 18px; padding: 16px 16px 14px; }
+  .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; margin-top: 24px; text-align: left; }
+  .part { background: var(--aude-bg); border-radius: 18px; padding: 16px; }
   .part .k { font-size: 13px; color: var(--aude-ink-soft); }
-  .part .v { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .part .v { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .part .v small { font-size: 15px; color: var(--aude-ink-soft); letter-spacing: 0; margin-left: 3px; }
-  .part svg { display: block; width: 100%; height: 26px; margin-top: 10px; overflow: visible; }
-  .part svg text { font: 9px var(--aude-font-body); fill: var(--aude-ink-soft); }
-  .part .sub { font-size: 12px; color: var(--aude-ink-soft); margin-top: 6px; }
-  @media (max-width: 560px) { .parts { grid-template-columns: minmax(0, 1fr); } .part { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; column-gap: 14px; } .part svg { grid-column: 2; grid-row: 1 / span 3; margin: 0; } }
-  .formula { font-size: 13px; color: var(--aude-ink-soft); margin-top: 18px; max-width: 54ch; }
-  .own { font-size: 15px; margin-top: 8px; }
-  .result .actions { margin-top: 22px; }
-  .result .actions .btn { margin-top: 0; min-width: 0; min-height: 50px; }
-  .again { margin-top: 18px; background: none; border: 0; font: 500 15px/1 var(--aude-font-body); color: var(--aude-ink-soft); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 12px; }
+  .part .sub { font-size: 13px; color: var(--aude-ink-soft); margin-top: 6px; }
+  .formula { font-size: 13px; color: var(--aude-ink-soft); margin-top: 18px; max-width: 62ch; }
+  .own { font-size: 15px; margin-top: 10px; max-width: 56ch; }
+  .result .actions { margin-top: 20px; }
+  .result .actions .btn { min-height: 50px; }
+  .again { margin-top: 14px; background: none; border: 0; font: 500 15px/1 var(--aude-font-body); color: var(--aude-ink-soft); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 12px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .pair, .plan3, .parts, .fields { grid-template-columns: minmax(0, 1fr); }
+    .choices { grid-template-columns: minmax(0, 1fr); }
+    .choices button { min-height: 50px; }
+  }
 </style>
 </head>
 <body>
@@ -123,41 +141,53 @@
 
       <!-- start -->
       <section class="step on" data-s="start">
-        <h1>The Aude check, a 40&#8209;second sample</h1>
-        <p class="lede">The full check takes 3 minutes every morning.</p>
-        <button class="btn btn-solid" type="button" id="start">Start</button>
-        <p class="fine">A sample from Aude, a fictional company in 2035. It measures nothing clinical.</p>
+        <h1>The Aude check, a 90&#8209;second sample</h1>
+        <p class="lede">Members get it every morning, built on what their own agent did for them yesterday. Here the agent&rsquo;s work is made up.</p>
+        <ol class="plan3">
+          <li><b>1. Find the error</b>One fact in the agent&rsquo;s draft is wrong.</li>
+          <li><b>2. Explain it</b>The draft goes. Answer from memory.</li>
+          <li><b>3. Solve first</b>Then see the agent&rsquo;s answer.</li>
+        </ol>
+        <button class="btn btn-solid go" type="button" id="start">Start</button>
+        <p class="fine">A sample with canned material, from Aude, a fictional company in 2035. No 90-day baseline and no clinical meaning.</p>
       </section>
 
-      <!-- part intro -->
-      <section class="step" data-s="intro">
-        <p class="kicker" id="i-k"></p>
-        <h2 id="i-h"></h2>
-        <p class="lede" id="i-p"></p>
-        <button class="btn btn-solid" type="button" id="go">Ready</button>
-      </section>
-
-      <!-- reaction -->
-      <section class="step" data-s="react">
-        <div class="zone" id="zone" tabindex="-1" aria-label="Reaction area">
-          <div class="target"><b id="t-label">Wait</b></div>
+      <!-- 1 find the error -->
+      <section class="step s-find" data-s="find">
+        <h2>Your agent wrote this from your brief. One fact is wrong.</h2>
+        <p class="hint">Read both, then select the line with the wrong fact. Two tries.</p>
+        <div class="pair">
+          <div class="doc brief"><p class="k">Your brief to the agent</p><ul id="brief"></ul></div>
+          <div class="doc draft"><p class="k">The agent&rsquo;s draft</p><div class="lines" id="draft"></div></div>
         </div>
-        <p class="hint" id="r-hint">Tap or press space when it turns green.</p>
-        <div class="dots" id="r-dots" aria-hidden="true"></div>
+        <p class="msg" id="f-msg" role="status"></p>
+        <button class="pass" type="button" id="f-pass">I can&rsquo;t find it</button>
       </section>
 
-      <!-- memory -->
-      <section class="step" data-s="mem">
-        <p class="hint" id="m-hint">Watch.</p>
-        <div class="grid" id="grid"></div>
-      </section>
-
-      <!-- reasoning -->
-      <section class="step" data-s="reason">
-        <p class="hint">What comes next?</p>
-        <p class="series" id="series"></p>
+      <!-- 2 recall -->
+      <section class="step" data-s="recall">
+        <p class="hint">From memory. The draft is gone.</p>
+        <p class="q" id="q"></p>
         <div class="choices" id="choices"></div>
-        <div class="clock" aria-hidden="true"><i id="clock"></i></div>
+      </section>
+
+      <!-- 3 solve -->
+      <section class="step" data-s="solve">
+        <h2>Solve it before you see the agent&rsquo;s answer.</h2>
+        <p class="prob" id="prob"></p>
+        <form class="fields" id="fields" autocomplete="off">
+          <label><span id="l1"></span><span class="in"><span>US$</span><input id="a1" inputmode="decimal" required></span></label>
+          <label><span id="l2"></span><span class="in"><span>US$</span><input id="a2" inputmode="decimal" required></span></label>
+          <button class="btn btn-solid go" type="submit" style="grid-column: 1 / -1; justify-self: center; margin-top: 8px">Show the agent&rsquo;s answer</button>
+        </form>
+        <div id="cmp" hidden>
+          <table class="compare">
+            <thead><tr><th scope="col">Point</th><th scope="col">You</th><th scope="col">Agent</th><th scope="col"></th></tr></thead>
+            <tbody id="cmp-body"></tbody>
+          </table>
+          <p class="agent-note" id="agent-note"></p>
+          <button class="btn btn-solid go" type="button" id="to-result">See your sample Form</button>
+        </div>
       </section>
 
       <!-- result -->
@@ -167,32 +197,17 @@
           <div><div class="num" id="f-num">0</div><span>sample Form</span></div>
         </div>
         <div class="parts">
-          <div class="part">
-            <p class="k">Reaction, median</p>
-            <p class="v" id="r-v"></p>
-            <svg id="r-svg" viewBox="0 0 200 26" role="img"></svg>
-            <p class="sub" id="r-sub"></p>
-          </div>
-          <div class="part">
-            <p class="k">Sequence held</p>
-            <p class="v" id="m-v"></p>
-            <svg id="m-svg" viewBox="0 0 200 26" role="img"></svg>
-            <p class="sub" id="m-sub"></p>
-          </div>
-          <div class="part">
-            <p class="k">Reasoning</p>
-            <p class="v" id="q-v"></p>
-            <svg id="q-svg" viewBox="0 0 200 26" role="img"></svg>
-            <p class="sub" id="q-sub"></p>
-          </div>
+          <div class="part"><p class="k">Find the error</p><p class="v" id="r1"></p><p class="sub" id="r1s"></p></div>
+          <div class="part"><p class="k">Explain what you approved</p><p class="v" id="r2"></p><p class="sub">From memory, checked against the draft</p></div>
+          <div class="part"><p class="k">Solve before you see</p><p class="v" id="r3"></p><p class="sub">Points that matched the right answer</p></div>
         </div>
-        <p class="formula">Sample score, not a clinical measure. Form = 40% reaction (250 ms scores 100, 600 ms scores 0) + 30% memory (sequence held out of 5) + 30% reasoning (right out of 3).</p>
-        <p class="own">Members read Form against their own last 90 days.</p>
+        <p class="formula">Sample Form, 0 to 100 = 40% find the error (first try 100, second try 50) + 30% explain (right out of 3) + 30% solve (points right out of 2).</p>
+        <p class="own">This is a sample with canned material, no 90-day baseline and no clinical meaning. A member&rsquo;s check uses their own agent&rsquo;s work, new every day, read against their own last 90 days.</p>
         <div class="actions">
-          <a class="btn btn-solid" href="how-it-works.html">See how the piece works</a>
+          <a class="btn btn-solid" href="how-it-works.html#check">How the real check works</a>
           <a class="btn btn-line" href="membership.html">Membership</a>
         </div>
-        <button class="again" type="button" id="again">Try again</button>
+        <button class="again" type="button" id="again">Try another set</button>
       </section>
     </div>
   </div>
@@ -204,7 +219,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html">Beyond</a></li>
+      <li><a href="beyond.html">Where to train</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>
@@ -235,248 +250,195 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
-  var NS = "http://www.w3.org/2000/svg";
 
-  var TRIALS = 5, SPANS = [4, 5], ITEMS = 3;
-  var TOTAL = TRIALS + SPANS.length + ITEMS;
-  var POOL = [
-    { s: [2, 4, 8, 16], a: "32", c: ["24", "30", "32", "36"] },
-    { s: [1, 4, 9, 16], a: "25", c: ["20", "24", "25", "32"] },
-    { s: [21, 18, 15, 12], a: "9", c: ["6", "8", "9", "10"] },
-    { s: [3, 5, 9, 17], a: "33", c: ["25", "31", "33", "34"] },
-    { s: [1, 1, 2, 3, 5], a: "8", c: ["6", "7", "8", "10"] },
-    { s: [2, 3, 5, 8, 12], a: "17", c: ["15", "16", "17", "18"] },
-    { s: [40, 20, 10, 5], a: "2.5", c: ["0", "2.5", "3", "4"] }
+  // canned material: the brief, the agent's draft with one planted wrong fact, three recall questions, one problem
+  var SETS = [
+    {
+      name: "Supplier reply",
+      brief: ["Reply to Marta Lima, our supplier.", "Accept US$ 18,400 for 40 units.", "Ask for delivery by 14 March.", "Keep our 30-day payment term.", "Mention the 2% late-delivery fee in clause 7."],
+      draft: ["Dear Marta, thank you for the revised proposal.", "We accept the price of US$ 18,400 for 40 units.", "Please confirm delivery by 14 March.", "Payment follows our usual 45-day term from the invoice date.", "As set out in clause 7, a 2% fee applies to late delivery.", "Best regards, Ana"],
+      wrong: 3, fix: "The brief says a 30-day payment term. The draft says 45.",
+      qs: [
+        { q: "How many units did the reply accept?", c: ["30", "40", "45", "60"], a: 1 },
+        { q: "Which clause holds the late-delivery fee?", c: ["Clause 3", "Clause 5", "Clause 7", "Clause 9"], a: 2 },
+        { q: "What delivery date did it ask for?", c: ["4 March", "14 March", "14 May", "30 March"], a: 1 }
+      ],
+      prob: "Marta now offers 45 units for US$ 20,250 instead of 40 units for US$ 18,400. Work out the price per unit in each offer.",
+      pts: [{ l: "Price per unit, current offer", v: 460 }, { l: "Price per unit, new offer", v: 450 }],
+      agent: "Agent: 18,400 / 40 = 460 and 20,250 / 45 = 450, so the new offer is US$ 10 a unit cheaper."
+    },
+    {
+      name: "Vendor decision",
+      brief: ["Summarise the hosting decision for the board.", "We chose Atlas over Brio.", "Atlas costs US$ 6,200 a month, Brio US$ 5,400.", "Reason: Atlas guarantees 99.9% uptime.", "Contract starts 1 April and runs 24 months.", "Approved by Rui Costa."],
+      draft: ["The team recommends Atlas as our new hosting vendor.", "Atlas costs US$ 6,200 a month against US$ 5,400 for Brio.", "The deciding factor was Atlas's 99.9% uptime guarantee.", "The contract starts on 1 April and runs for 36 months.", "The choice was approved by Rui Costa."],
+      wrong: 3, fix: "The brief says the contract runs 24 months. The draft says 36.",
+      qs: [
+        { q: "Which vendor lost?", c: ["Atlas", "Brio", "Cirro", "Delta"], a: 1 },
+        { q: "What uptime did the winner guarantee?", c: ["99%", "99.5%", "99.9%", "99.99%"], a: 2 },
+        { q: "Who approved the choice?", c: ["Ana Lima", "Rui Costa", "Marta Reis", "Paulo Dias"], a: 1 }
+      ],
+      prob: "Over the 24-month contract, how much more does Atlas cost than Brio? Give the gap per month and in total.",
+      pts: [{ l: "Gap per month", v: 800 }, { l: "Gap over 24 months", v: 19200 }],
+      agent: "Agent: 6,200 minus 5,400 = 800 a month, times 24 months = US$ 19,200."
+    },
+    {
+      name: "Clinic schedule",
+      brief: ["Write the note for the night team.", "Patient in bed 12, Sr. Paulo Dias.", "Next dose of the antibiotic at 22:00.", "Call Dr. Helena Prado if fever passes 38.5 °C.", "Discharge planned for Thursday."],
+      draft: ["Night note for bed 12, Sr. Paulo Dias.", "The next antibiotic dose is due at 22:00.", "If fever passes 38.5 °C, call Dr. Helena Ramos.", "Discharge is planned for Thursday.", "Thank you, day team."],
+      wrong: 2, fix: "The brief names Dr. Helena Prado. The draft says Dr. Helena Ramos.",
+      qs: [
+        { q: "Which bed is the note about?", c: ["Bed 2", "Bed 12", "Bed 21", "Bed 22"], a: 1 },
+        { q: "When is the next dose?", c: ["20:00", "21:00", "22:00", "23:00"], a: 2 },
+        { q: "When is discharge planned?", c: ["Tuesday", "Wednesday", "Thursday", "Friday"], a: 2 }
+      ],
+      prob: "The ward buys the antibiotic at US$ 14.50 a dose. The patient gets 3 doses a day for 5 more days. Work out the cost per day and in total.",
+      pts: [{ l: "Cost per day", v: 43.5 }, { l: "Cost for 5 days", v: 217.5 }],
+      agent: "Agent: 3 x 14.50 = 43.50 a day, times 5 days = US$ 217.50."
+    }
   ];
 
-  var timers = [];
-  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-  function clearAll() { timers.forEach(clearTimeout); timers = []; }
-
-  var st, phase = "start", done = 0, onKey = null, kbd = false;
-  function focus(e) { if (kbd) e.focus({ preventScroll: true }); }
-
+  var TOTAL = 6; // find, three questions, solve, result
+  var set, st, done = 0, onKey = null, kbd = false;
+  function focus(e) { if (kbd && e) e.focus({ preventScroll: true }); }
   function show(name) {
     document.querySelectorAll(".step").forEach(function (s) { s.classList.toggle("on", s.dataset.s === name); });
-    phase = name;
+    var r = $("stage").getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * .5) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: reduce ? "auto" : "smooth" });
   }
   function progress() { $("bar").style.width = Math.min(100, done / TOTAL * 100) + "%"; }
   function say(t) { $("live").textContent = t; }
-  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-
-  // a short screen before each part; it starts by itself if nobody taps
-  function intro(k, h, p, count, next) {
-    $("i-k").textContent = k; $("i-h").textContent = h; $("i-p").textContent = p;
-    $("where").textContent = k; $("count").textContent = count;
-    show("intro");
-    var fired = false;
-    function go() { if (fired) return; fired = true; clearAll(); onKey = null; next(); }
-    $("go").onclick = go;
-    onKey = function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); go(); } };
-    focus($("go"));
-    later(go, 5000);
+  function nextSet() {
+    var k = 0;
+    try { k = (parseInt(localStorage.getItem("audeCheckSet") || "-1", 10) + 1) % SETS.length; localStorage.setItem("audeCheckSet", k); }
+    catch (e) { k = Math.floor(Math.random() * SETS.length); }
+    return SETS[k];
   }
 
   function start() {
-    clearAll();
-    st = { rt: [], early: 0, miss: 0, held: 0, right: 0, answers: [] };
+    set = nextSet();
+    st = { find: 0, tries: 0, right: 0, pts: 0, t0: performance.now() };
     done = 0; progress();
-    intro("1 of 3 · Reaction", "Tap when the circle turns green.", "Five times. Wait for it.", "~15 s", reaction);
+    find();
   }
 
-  /* 1. reaction: a simple vigilance task */
-  function reaction() {
-    show("react");
-    var zone = $("zone"), label = $("t-label"), hint = $("r-hint"), dots = $("r-dots");
-    dots.innerHTML = ""; for (var i = 0; i < TRIALS; i++) dots.appendChild(document.createElement("span"));
-    var trial = 0, state = "idle", t0 = 0, earlyThis = 0;
-    zone.focus({ preventScroll: true });
-
-    function arm() {
-      clearAll();
-      state = "wait"; zone.className = "zone"; label.textContent = "Wait"; hint.textContent = "Tap or press space when it turns green.";
-      later(fire, 1500 + Math.random() * 2500);
-    }
-    function fire() {
-      state = "go"; zone.className = "zone go"; label.textContent = "Tap"; t0 = performance.now();
-      say("Now");
-      later(function () { if (state === "go") { st.miss++; finish("No tap"); } }, 2000);
-    }
-    function hit() {
-      if (state === "wait") {
-        st.early++; earlyThis++; clearAll();
-        state = "early"; zone.className = "zone early"; label.textContent = "Too soon";
-        if (earlyThis >= 2) { st.miss++; later(function () { finish(null); }, 700); }
-        else later(arm, 900);
-        return;
-      }
-      if (state !== "go") return;
-      var ms = performance.now() - t0;
-      st.rt.push(ms); clearAll();
-      finish(Math.round(ms) + " ms");
-    }
-    function finish(txt) {
-      state = "rest"; zone.className = "zone"; if (txt) label.textContent = txt;
-      dots.children[trial].className = "done";
-      trial++; done++; progress(); earlyThis = 0;
-      $("count").textContent = trial + " / " + TRIALS;
-      later(function () { if (trial < TRIALS) arm(); else memoryIntro(); }, 750);
-    }
-    zone.onpointerdown = function (e) { e.preventDefault(); hit(); };
-    onKey = function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) hit(); } };
-    $("count").textContent = "0 / " + TRIALS;
-    arm();
-  }
-
-  /* 2. memory: a position span on a 3 by 3 grid */
-  function memoryIntro() {
-    onKey = null;
-    intro("2 of 3 · Memory", "Repeat the squares in order.", "Two rounds. The second is longer.", "~12 s", function () { memory(0); });
-  }
-  function memory(round) {
-    show("mem");
-    var len = SPANS[round], grid = $("grid"), hint = $("m-hint");
-    $("count").textContent = (round + 1) + " / " + SPANS.length;
-    grid.innerHTML = "";
-    var cells = [];
-    for (var i = 0; i < 9; i++) {
-      var b = document.createElement("button"); b.type = "button"; b.disabled = true;
-      b.setAttribute("aria-label", "Square " + (i + 1)); b.dataset.i = i; b.textContent = i + 1;
-      grid.appendChild(b); cells.push(b);
-    }
-    var seq = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, len);
-    var input = [], over = false;
-    hint.textContent = "Watch.";
-    say("Watch the squares.");
-    seq.forEach(function (c, k) {
-      later(function () { cells[c].classList.add("lit"); }, 500 + k * 650);
-      later(function () { cells[c].classList.remove("lit"); }, 500 + k * 650 + 450);
+  /* 1. find the error */
+  function find() {
+    show("find");
+    $("where").textContent = "1 of 3 · Find the error"; $("count").textContent = set.name;
+    var b = $("brief"), d = $("draft"), msg = $("f-msg");
+    b.innerHTML = ""; d.innerHTML = ""; msg.textContent = "";
+    set.brief.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; b.appendChild(li); });
+    var btns = set.draft.map(function (t, i) {
+      var x = document.createElement("button"); x.type = "button"; x.textContent = t;
+      x.setAttribute("aria-label", "Line " + (i + 1) + ": " + t);
+      x.onclick = function () { pick(i); };
+      d.appendChild(x); return x;
     });
-    later(function () {
-      hint.textContent = "Your turn."; say("Your turn. Tap the squares in order.");
-      cells.forEach(function (b) { b.disabled = false; });
-      focus(cells[0]);
-      later(function () { end(); }, 9000);
-    }, 500 + len * 650);
-
-    function pick(i) {
-      if (over || cells[i].disabled) return;
-      input.push(i);
-      cells[i].classList.add("tap");
-      later(function () { cells[i].classList.remove("tap"); }, 220);
-      if (input[input.length - 1] !== seq[input.length - 1]) { end(); return; }
-      if (input.length === len) { st.held = Math.max(st.held, len); end(); }
-    }
-    function end() {
-      if (over) return; over = true; clearAll();
-      cells.forEach(function (b) { b.disabled = true; b.classList.remove("tap"); });
-      var ok = input.length === len && input.every(function (v, k) { return v === seq[k]; });
-      hint.textContent = ok ? "Right." : "Missed it.";
+    var over = false;
+    say("Compare the brief with the agent's draft and select the line with the wrong fact.");
+    focus(btns[0]);
+    function end(txt) {
+      over = true; btns.forEach(function (x) { x.disabled = true; });
+      btns[set.wrong].classList.add("hit");
+      msg.textContent = txt + " " + set.fix; say(msg.textContent);
+      $("f-pass").disabled = true;
       done++; progress();
-      later(function () { if (round + 1 < SPANS.length) memory(round + 1); else reasonIntro(); }, 700);
+      setTimeout(function () { recall(0); }, reduce ? 2600 : 3200);
     }
-    grid.onclick = function (e) { var b = e.target.closest("button"); if (b) pick(+b.dataset.i); };
-    onKey = function (e) { if (/^[1-9]$/.test(e.key)) pick(+e.key - 1); };
+    function pick(i) {
+      if (over || btns[i].disabled) return;
+      st.tries++;
+      if (i === set.wrong) { st.find = st.tries === 1 ? 100 : 50; end(st.tries === 1 ? "Found it." : "Found it on the second try."); return; }
+      btns[i].classList.add("miss"); btns[i].disabled = true;
+      if (st.tries >= 2) end("Not this time.");
+      else { msg.textContent = "That line matches the brief. One more try."; say(msg.textContent); }
+    }
+    $("f-pass").disabled = false;
+    $("f-pass").onclick = function () { if (!over) end("Passed."); };
+    onKey = null;
   }
 
-  /* 3. reasoning: number series against a clock */
-  function reasonIntro() {
-    onKey = null;
-    intro("3 of 3 · Reasoning", "Pick the next number.", "Three series, 8 seconds each.", "~12 s", function () { reason(shuffle(POOL).slice(0, ITEMS), 0); });
-  }
-  function reason(items, n) {
-    show("reason");
-    var it = items[n], over = false, ch = $("choices"), clock = $("clock");
-    $("count").textContent = (n + 1) + " / " + ITEMS;
-    $("series").innerHTML = it.s.join(", ") + ", <em>?</em>";
-    say("Series " + it.s.join(", ") + ". What comes next?");
+  /* 2. explain from memory */
+  function recall(n) {
+    show("recall");
+    var it = set.qs[n], ch = $("choices");
+    $("where").textContent = "2 of 3 · Explain from memory"; $("count").textContent = (n + 1) + " / 3";
+    $("q").textContent = it.q; say("Question " + (n + 1) + ". " + it.q);
     ch.innerHTML = "";
-    it.c.forEach(function (c, k) {
+    var btns = it.c.map(function (c, k) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = c;
       b.setAttribute("aria-label", "Option " + (k + 1) + ": " + c);
-      b.onclick = function () { answer(c); };
-      ch.appendChild(b);
+      b.onclick = function () { answer(k); };
+      ch.appendChild(b); return b;
     });
-    focus(ch.firstChild);
-    clock.style.transition = "none"; clock.style.transform = "scaleX(1)";
-    void clock.offsetWidth;
-    if (!reduce) { clock.style.transition = "transform 8s linear"; clock.style.transform = "scaleX(0)"; }
-    later(function () { answer(null); }, 8000);
-    onKey = function (e) { if (/^[1-4]$/.test(e.key)) answer(it.c[+e.key - 1]); };
-
-    function answer(c) {
-      if (over) return; over = true; clearAll(); onKey = null;
-      var ok = c === it.a; if (ok) st.right++;
-      st.answers.push(ok);
+    focus(btns[0]);
+    var over = false;
+    onKey = function (e) { if (/^[1-4]$/.test(e.key)) answer(+e.key - 1); };
+    function answer(k) {
+      if (over) return; over = true; onKey = null;
+      var ok = k === it.a; if (ok) st.right++;
+      btns.forEach(function (b) { b.disabled = true; });
+      btns[it.a].classList.add("ok"); if (!ok) btns[k].classList.add("no");
+      say(ok ? "Right." : "Not quite. It said " + it.c[it.a] + ".");
       done++; progress();
-      later(function () { if (n + 1 < ITEMS) reason(items, n + 1); else result(); }, 250);
+      setTimeout(function () { if (n < 2) recall(n + 1); else solve(); }, reduce ? 700 : 1100);
     }
+  }
+
+  /* 3. solve before you see */
+  function num(v) { v = String(v).replace(/[^0-9.,-]/g, ""); if (/,\d{1,2}$/.test(v)) v = v.replace(/\./g, "").replace(",", "."); else v = v.replace(/,/g, ""); return parseFloat(v); }
+  function fmt(v) { return isNaN(v) ? "&ndash;" : "US$ " + v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function solve() {
+    show("solve");
+    $("where").textContent = "3 of 3 · Solve before you see"; $("count").textContent = "";
+    $("prob").textContent = set.prob;
+    $("l1").textContent = set.pts[0].l; $("l2").textContent = set.pts[1].l;
+    $("a1").value = ""; $("a2").value = "";
+    $("fields").hidden = false; $("cmp").hidden = true;
+    say(set.prob);
+    $("a1").focus({ preventScroll: true });
+    $("fields").onsubmit = function (e) {
+      e.preventDefault();
+      var mine = [num($("a1").value), num($("a2").value)], rows = "";
+      st.pts = 0;
+      set.pts.forEach(function (p, k) {
+        var ok = Math.abs(mine[k] - p.v) < 0.01; if (ok) st.pts++;
+        rows += "<tr><td>" + p.l + "</td><td class='v'>" + fmt(mine[k]) + "</td><td class='v'>" + fmt(p.v) + "</td><td class='" + (ok ? "ok'>Match" : "no'>Differs") + "</td></tr>";
+      });
+      $("cmp-body").innerHTML = rows; $("agent-note").textContent = set.agent;
+      $("fields").hidden = true; $("cmp").hidden = false;
+      say(st.pts + " of 2 points match. " + set.agent);
+      done++; progress();
+      $("to-result").focus({ preventScroll: true });
+    };
+    $("to-result").onclick = result;
   }
 
   /* result */
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
-  function median(a) { if (!a.length) return null; var s = a.slice().sort(function (x, y) { return x - y; }); var m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
-  function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
-
   function result() {
-    onKey = null; done = TOTAL; progress();
-    $("where").textContent = "Your sample"; $("count").textContent = "";
-    var med = median(st.rt);
-    var R = med == null ? 0 : clamp((600 - med) / 350) * 100;
-    var M = st.held / SPANS[SPANS.length - 1] * 100;
-    var Q = st.right / ITEMS * 100;
-    var form = Math.round(0.4 * R + 0.3 * M + 0.3 * Q);
-
-    // reaction: each tap on a 150 to 700 ms line, median as a tick
-    var rs = $("r-svg"); rs.innerHTML = "";
-    var x = function (ms) { return 4 + clamp((ms - 150) / 550) * 192; };
-    rs.appendChild(el("line", { x1: 4, y1: 10, x2: 196, y2: 10, stroke: "var(--aude-line)", "stroke-width": 2 }));
-    [["150 ms", 4, "start"], ["700 ms", 196, "end"]].forEach(function (l) { var t = el("text", { x: l[1], y: 26, "text-anchor": l[2] }); t.textContent = l[0]; rs.appendChild(t); });
-    st.rt.forEach(function (ms) { rs.appendChild(el("circle", { cx: x(ms), cy: 10, r: 4.5, fill: "var(--aude-accent)", "fill-opacity": 0.45 })); });
-    if (med != null) rs.appendChild(el("line", { x1: x(med), y1: 1, x2: x(med), y2: 19, stroke: "var(--aude-ink)", "stroke-width": 2 }));
-    rs.setAttribute("aria-label", st.rt.length ? "Your taps: " + st.rt.map(function (v) { return Math.round(v) + " ms"; }).join(", ") : "No taps recorded");
-    $("r-v").innerHTML = med == null ? "&ndash;" : Math.round(med) + "<small>ms</small>";
-    var notes = [st.rt.length + " of " + TRIALS + " taps"];
-    if (st.early) notes.push(st.early + " too soon");
-    $("r-sub").textContent = notes.join(", ");
-
-    // memory: squares, filled up to the longest held
-    var ms = $("m-svg"); ms.innerHTML = "";
-    var max = SPANS[SPANS.length - 1];
-    for (var i = 0; i < max; i++) ms.appendChild(el("rect", { x: i * 40 + 4, y: 1, width: 32, height: 24, rx: 6, fill: i < st.held ? "var(--aude-accent)" : "var(--aude-line)" }));
-    ms.setAttribute("aria-label", st.held + " of " + max + " squares held");
-    $("m-v").innerHTML = st.held + "<small>squares</small>";
-    $("m-sub").textContent = "Rounds of " + SPANS.join(" and ");
-
-    // reasoning: one mark per series
-    var qs = $("q-svg"); qs.innerHTML = "";
-    st.answers.forEach(function (ok, k) {
-      var cx = k * 64 + 34;
-      qs.appendChild(el("circle", { cx: cx, cy: 13, r: 11, fill: ok ? "var(--aude-accent)" : "none", stroke: ok ? "var(--aude-accent)" : "var(--aude-line)", "stroke-width": 2 }));
-      if (ok) qs.appendChild(el("path", { d: "M" + (cx - 5) + " 13 l3.5 3.5 l6.5 -7", fill: "none", stroke: "var(--aude-accent-ink)", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-    });
-    qs.setAttribute("aria-label", st.right + " of " + ITEMS + " right");
-    $("q-v").innerHTML = st.right + "<small>of " + ITEMS + "</small>";
-    $("q-sub").textContent = "8 seconds each";
-
+    done = TOTAL; progress();
+    $("where").textContent = "Your sample"; $("count").textContent = Math.round((performance.now() - st.t0) / 1000) + " s";
+    var form = Math.round(0.4 * st.find + 0.3 * (st.right / 3 * 100) + 0.3 * (st.pts / 2 * 100));
+    $("r1").innerHTML = st.find === 100 ? "First try" : st.find === 50 ? "Second try" : "Missed";
+    $("r1s").textContent = set.fix;
+    $("r2").innerHTML = st.right + "<small>of 3</small>";
+    $("r3").innerHTML = st.pts + "<small>of 2</small>";
     show("result");
-    var arc = $("arc"), num = $("f-num");
-    arc.style.strokeDashoffset = 100;
-    void arc.getBoundingClientRect();
+    var arc = $("arc"), n = $("f-num");
+    arc.style.strokeDashoffset = 100; void arc.getBoundingClientRect();
     requestAnimationFrame(function () { arc.style.strokeDashoffset = 100 - form; });
-    if (reduce) num.textContent = form;
-    else {
-      var t0 = performance.now();
-      (function tick(t) { var p = clamp((t - t0) / 1200); num.textContent = Math.round(form * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
-    }
-    say("Sample Form " + form + ". Reaction median " + (med == null ? "none" : Math.round(med) + " milliseconds") + ", " + st.held + " squares held, " + st.right + " of " + ITEMS + " right.");
-    window.__audeCheck = { form: form, median: med, held: st.held, right: st.right, early: st.early, miss: st.miss, rt: st.rt };
+    if (reduce) n.textContent = form;
+    else { var t0 = performance.now(); (function tick(t) { var p = clamp((t - t0) / 1200); n.textContent = Math.round(form * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0); }
+    say("Sample Form " + form + " out of 100. Sample only, no clinical meaning.");
+    focus($("again"));
+    window.__audeCheck = { form: form, set: set.name, find: st.find, right: st.right, pts: st.pts };
   }
 
   document.addEventListener("keydown", function (e) { kbd = true; if (onKey) onKey(e); });
   document.addEventListener("pointerdown", function () { kbd = false; }, true);
   $("start").onclick = start;
-  $("again").onclick = function () { start(); $("stage").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); };
+  $("again").onclick = function () { start(); $("stage").scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); };
 })();
 </script>
 <script src="base.js"></script>

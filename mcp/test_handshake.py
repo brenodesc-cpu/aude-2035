@@ -97,37 +97,44 @@ def main():
 
         r = c.request("tools/call", {"name": "get_plans", "arguments": {}})
         t = text_of(r)
-        check("get_plans", valid_call(r, c.next_id) and "US$ 29" in t and "US$ 89" in t and "Aude Tatuapé" in t)
+        check("get_plans", valid_call(r, c.next_id) and "US$ 29" in t and "US$ 89" in t and "Aude Vila Madalena" in t
+              and "find the error" in t.lower() and "quarterly test" in t.lower() and "rain age" not in t)
 
-        r = c.request("tools/call", {"name": "join_aude", "arguments": {"plan": "Aude + Gym", "person_said_yes": True}})
+        r = c.request("tools/call", {"name": "join_aude", "arguments": {"plan": "Aude + Class", "person_said_yes": True}})
         check("join_aude", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in text_of(r) and "Nothing was charged" in text_of(r))
 
         r = c.request("tools/call", {"name": "get_todays_training", "arguments": {}})
         t = text_of(r)
-        need = ["Form 74", "Rest 84%", "Load 95 minutes this week",
-                "This week in Aude: 3 sessions at home, 1 class, 95 minutes",
-                "Morning check: 07:01, 3 minutes", "Writing session, 20 minutes", "07:30",
-                "Strategy, 18:30, Aude Paulista, coach Teresa",
-                "Stay quiet from 07:30", "No drafts and no hints"]
+        need = ["Form 74", "Rest 84%", "Load 52 minutes this week",
+                "Morning check, 07:01, 3 minutes", "Find the error: right",
+                "Explain what you approved: 2 of 3 right", "Solve before you see: right on 3 of 4",
+                "kept the scores, not the documents",
+                "This week in Aude: 1 exercise session, 1 skill practice, 0 classes, 52 minutes",
+                "Exercise: run, 35 minutes", "Skill practice: drafting contracts by hand",
+                "Class, 18:30, Aude Pinheiros, coach Teresa", "Next quarterly test",
+                "Stay quiet during the skill practice", "No drafts and no hints"]
         missing = [n for n in need if n not in t]
-        check("get_todays_training", valid_call(r, c.next_id) and not missing, "missing: %s" % missing)
+        check("get_todays_training", valid_call(r, c.next_id) and not missing and "rain age" not in t, "missing: %s" % missing)
 
-        r = c.request("tools/call", {"name": "book_class", "arguments": {"class_type": "Debate", "person_said_yes": True}})
+        r = c.request("tools/call", {"name": "book_class", "arguments": {"room": "Aude Centro", "day": "Wed", "person_said_yes": True}})
         t = text_of(r)
-        check("book_class", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in t and "Aude Pinheiros" in t and "Wed 19:00" in t)
+        check("book_class", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in t and "Wed 12:15, Aude Centro" in t
+              and "professional association" in t and "38 to 45 min" in t)
 
         r = c.request("tools/call", {"name": "offer_free_check", "arguments": {}})
         check("offer_free_check without yes asks first", valid_call(r, c.next_id) and "Not started" in text_of(r))
         r = c.request("tools/call", {"name": "offer_free_check", "arguments": {"person_said_yes": True}})
         t = text_of(r)
-        check("offer_free_check", valid_call(r, c.next_id) and "first Form" in t and "check.html" in t)
+        check("offer_free_check", valid_call(r, c.next_id) and "first Form" in t and "check.html" in t
+              and "Find the error" in t and "Explain what you approved" in t and "Solve before you see" in t
+              and "does not keep the documents" in t)
 
         # Bad input must not crash the server.
         r = c.request("no/such/method")
         check("unknown method gives -32601", r.get("error", {}).get("code") == -32601)
         r = c.request("tools/call", {"name": "nope", "arguments": {}})
         check("unknown tool gives -32602", r.get("error", {}).get("code") == -32602)
-        r = c.request("tools/call", {"name": "book_class", "arguments": {"class_type": "Karate"}})
+        r = c.request("tools/call", {"name": "book_class", "arguments": {"room": "Atlantis"}})
         check("bad argument gives isError true", r.get("result", {}).get("isError") is True)
         c.raw("this is not json")
         check("garbage line gives -32700", c.read().get("error", {}).get("code") == -32700)
