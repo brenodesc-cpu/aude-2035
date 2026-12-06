@@ -22,7 +22,7 @@
   .p-nox img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
   .p-nox figcaption { font-size: .875rem; color: var(--aude-ink-soft); text-align: center; margin-top: 10px; }
 
-  .p-video { padding: 0 0 clamp(48px, 8vh, 96px); }
+  .p-video { padding: clamp(48px, 8vh, 96px) 0; }
   .vsl { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0; padding: 0; border: 0; border-radius: var(--aude-radius); overflow: hidden; background: var(--aude-accent); color: var(--aude-accent-ink); font: inherit; text-align: left; }
   .vsl img, .vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
   .vsl-play { position: absolute; left: 50%; top: 50%; width: clamp(64px, 9vw, 104px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--aude-accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--aude-accent-ink) 30%, transparent); transition: transform .2s ease; }
@@ -120,6 +120,61 @@
   .yr .src { font-size: .8125rem; white-space: normal; }
   .yr.aude .hl { font-family: var(--aude-font-display); color: var(--aude-accent); }
 
+  .btn { display: inline-flex; align-items: center; gap: .5em; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--aude-accent); color: var(--aude-accent-ink); border: 1.5px solid var(--aude-accent); font-weight: 500; text-decoration: none; transition: transform .2s ease; }
+  .btn:hover { color: var(--aude-accent-ink); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--aude-ink); border-color: color-mix(in srgb, var(--aude-ink) 32%, transparent); }
+  .btn.ghost:hover { color: var(--aude-ink); border-color: var(--aude-ink); }
+  .btn.sm { min-height: 40px; padding: 0 16px; font-size: .9375rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .bar nav a.pill { border: 1px solid color-mix(in srgb, var(--aude-ink) 30%, transparent); border-radius: 999px; padding: 4px 13px; color: var(--aude-ink); font-weight: 500; }
+  .bar nav a.pill.dark { background: var(--aude-ink); border-color: var(--aude-ink); color: var(--aude-bg); }
+  .bar nav { align-items: center; }
+
+  .story { padding: 0; }
+  .st { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(40px, 7vh, 72px) 0; border-top: 1px solid var(--aude-line); }
+  .st-n { font-family: var(--aude-font-display); font-weight: 600; font-size: .9375rem; color: var(--aude-accent); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+  .st h2 { font-family: var(--aude-font-display); font-weight: 500; letter-spacing: -0.025em; line-height: 1.08; font-size: clamp(28px, 3.2vw, 40px); margin: 0; max-width: 17ch; text-wrap: balance; }
+  .st p { font-size: clamp(17px, 1.5vw, 19px); margin: 16px 0 0; max-width: 40ch; color: var(--aude-ink-soft); text-wrap: pretty; }
+  .st p.q { color: var(--aude-ink); font-weight: 500; }
+  .st .src { white-space: normal; }
+  .st figure { margin: 0; }
+  .st svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; overflow: visible; }
+  .dw .bx { fill: var(--aude-surface); stroke: color-mix(in srgb, var(--aude-ink) 20%, transparent); stroke-width: 1.3; }
+  .dw .bx-a { fill: var(--aude-accent); }
+  .dw .bx-q { fill: none; stroke: var(--aude-accent); stroke-width: 2; stroke-dasharray: 6 6; }
+  .dw .t { font: 500 17px var(--aude-font-display); fill: var(--aude-ink); }
+  .dw .t-a { font: 500 17px var(--aude-font-display); fill: var(--aude-accent-ink); }
+  .dw .s { font: 400 15px var(--aude-font-body); fill: var(--aude-ink-soft); }
+  .dw .k { font: 600 13px var(--aude-font-body); fill: var(--aude-ink-soft); letter-spacing: .04em; text-transform: uppercase; }
+  .dw .big { font: 500 30px var(--aude-font-display); fill: var(--aude-ink); }
+  .dw .big-a { font: 500 30px var(--aude-font-display); fill: var(--aude-accent); }
+  .dw .ar { fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dw .ln { fill: none; stroke: var(--aude-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dw .ac { fill: none; stroke: var(--aude-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dw .dash { fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8; stroke-dasharray: 3 7; stroke-linecap: round; }
+  .dw .fa { fill: var(--aude-accent); }
+  .dw .fs { fill: var(--aude-line); }
+  .dw .fi { fill: var(--aude-ink); }
+  .dw .gold { fill: var(--aude-highlight); }
+  .signs { list-style: none; margin: 0; padding: 0; }
+  .signs li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 6px 20px; align-items: baseline; padding: 18px 0; }
+  .signs li + li { border-top: 1px solid var(--aude-line); }
+  .signs b { font-family: var(--aude-font-display); font-weight: 500; font-size: clamp(30px, 3.2vw, 42px); letter-spacing: -0.03em; line-height: 1; color: var(--aude-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .signs span { text-wrap: pretty; }
+  .price { text-align: center; }
+  .price b { display: block; font-family: var(--aude-font-display); font-weight: 500; font-size: clamp(64px, 9vw, 112px); letter-spacing: -0.04em; line-height: 1; color: var(--aude-accent); }
+  .price span { display: block; margin-top: 8px; color: var(--aude-ink-soft); }
+  .price ul { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .price li { border: 1px solid color-mix(in srgb, var(--aude-ink) 20%, transparent); border-radius: 999px; padding: 8px 16px; background: var(--aude-surface); font-size: .9375rem; }
+  .go-gh { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--aude-accent-ink) 55%, transparent); color: var(--aude-accent-ink); text-decoration: none; font-weight: 500; }
+  .go-gh:hover { color: var(--aude-accent-ink); border-color: var(--aude-accent-ink); }
+  .stages a { border: 1px solid color-mix(in srgb, var(--aude-ink) 18%, transparent); border-radius: var(--aude-radius); padding: 14px 16px; background: var(--aude-surface); height: 100%; transition: border-color .2s ease; }
+  .stages a:hover { border-color: var(--aude-accent); }
+  .stages a::after { content: "Open \2192"; display: block; margin-top: 12px; font-size: .875rem; font-weight: 500; color: var(--aude-accent); }
+  .week a.btn { color: var(--aude-ink); }
+  @media (max-width: 860px) { .st { grid-template-columns: 1fr; } .st svg { max-width: 420px; margin: 0; } }
+  @media (max-width: 520px) { .signs li { grid-template-columns: 1fr; } .stages a::after { grid-column: 2; margin-top: 0; } .dw .t, .dw .t-a { font-size: 19px; } .dw .s { font-size: 17px; } }
+
   @media (max-width: 860px) {
     .p-hero .wrap { grid-template-columns: 1fr; }
     .p-nox img { max-width: 340px; }
@@ -147,27 +202,52 @@
   <div class="wrap">
     <a class="bar-home" href="index.html"><img src="brand/logo.svg" alt="Aude" width="57" height="20"><span>case</span></a>
     <nav aria-label="Case">
-      <a href="aude/index.html">The company</a>
+      <a class="pill" href="aude/index.html">The product &rarr;</a>
       <a href="process/decisions.html">Decisions</a>
       <a href="process/ideas.html">Ideas dropped</a>
       <a href="process/research.html">Research</a>
       <a href="process/ai.html">AI</a>
-      <a href="https://github.com/brenodesc-cpu/aude-2035" rel="noopener">GitHub ↗</a>
+      <a class="pill dark" href="https://github.com/brenodesc-cpu/aude-2035" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
 </header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="pieceBody" gradientUnits="userSpaceOnUse" cx="40" cy="150" r="119.75">
+      <stop offset=".67" style="stop-color: color-mix(in srgb, var(--aude-accent) 70%, var(--aude-ink))"/>
+      <stop offset=".695" style="stop-color: var(--aude-accent)"/>
+      <stop offset=".78" style="stop-color: color-mix(in srgb, var(--aude-accent) 90%, var(--aude-bg))"/>
+      <stop offset=".95" style="stop-color: var(--aude-accent)"/>
+      <stop offset="1" style="stop-color: color-mix(in srgb, var(--aude-accent) 78%, var(--aude-ink))"/>
+    </radialGradient>
+    <linearGradient id="pieceLight" gradientUnits="userSpaceOnUse" x1="70" y1="46" x2="150" y2="254">
+      <stop offset="0" style="stop-color: var(--aude-bg); stop-opacity: .16"/>
+      <stop offset=".5" style="stop-color: var(--aude-bg); stop-opacity: 0"/>
+      <stop offset="1" style="stop-color: var(--aude-ink); stop-opacity: .22"/>
+    </linearGradient>
+    <filter id="soften" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <symbol id="piece" viewBox="60 30 120 240">
+      <path d="M93.9 65.8 A100 100 0 0 1 93.9 234.2" fill="none" stroke="url(#pieceBody)" stroke-width="39.5" stroke-linecap="round"/>
+      <path d="M93.9 65.8 A100 100 0 0 1 93.9 234.2" fill="none" stroke="url(#pieceLight)" stroke-width="39.5" stroke-linecap="round"/>
+      <path d="M102.1 52.2 A116 116 0 0 1 102.1 247.8" pathLength="100" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="70 100" stroke-dashoffset="-15"/>
+      <path d="M112.5 75 A104 104 0 0 1 135.6 115" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" filter="url(#soften)"/>
+      <circle cx="139.2" cy="150" r="2.6" style="fill: var(--aude-highlight)"/>
+    </symbol>
+  </defs>
+</svg>
 
 <main>
   <section class="p-hero">
     <div class="wrap">
       <div>
-        <p class="p-by">Breno Cavalcanti, for the Norte Compass case, December 2026</p>
-        <h1 class="p-q">
-          <span>Modernity took the effort out of the body, and the gym was born.</span>
-          <span>Agents are taking it out of the mind.</span>
-          <span class="q-last">What is born next?</span>
-        </h1>
-        <p class="p-a"><b>Aude</b>, the wearable for your mind. The piece reads how your mind is doing, Aude tells you and your agent what to do today, and you watch your capacities go up over the months.</p>
+        <p class="p-by">Aude, a company for 2035. By Breno Cavalcanti, for the Norte Compass case, December 2026</p>
+        <h1 class="p-q">Imagine a world where agents do everything for you.</h1>
+        <p class="p-a">They shop, they choose what you eat and where you travel, all to optimize your life. And you make fewer and fewer decisions.</p>
+        <div class="btns">
+          <a class="btn" href="aude/index.html">See the product <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="https://github.com/brenodesc-cpu/aude-2035" rel="noopener">GitHub repository <span aria-hidden="true">&nearr;</span></a>
+        </div>
       </div>
       <figure class="p-nox">
         <img src="img/nox-aude.svg" alt="Nox, Norte's star character, wearing the Aude piece behind the ear" width="380" height="447" fetchpriority="high">
@@ -176,34 +256,172 @@
     </div>
   </section>
 
-  <section class="loop-sec" aria-label="How Aude helps a person">
+  <section class="story" aria-label="The story of Aude, step by step">
     <div class="wrap">
-      <svg class="loop loop-d" viewBox="0 0 760 400" role="img" aria-label="The loop: the piece reads your mind, Aude tells you and your agent what to do today, you train, your capacities go up, and the piece reads again">
-        <rect class="box" x="10" y="10" width="320" height="150" rx="18"/>
-        <text class="n" x="34" y="44">1</text><text class="t" x="34" y="80">The piece reads</text><text class="s" x="34" y="108">reasoning, attention,</text><text class="s" x="34" y="130">fatigue and sleep</text>
-        <path class="ink" d="M262 52 c 34 6 40 56 4 70"/><path class="acc" d="M282 66 a 22 22 0 0 1 0 40"/>
-        <rect class="box" x="430" y="10" width="320" height="150" rx="18"/>
-        <text class="n" x="454" y="44">2</text><text class="t" x="454" y="80">It tells you and your agent</text><text class="s" x="454" y="108">&ldquo;Your mind is at its best</text><text class="s" x="454" y="130">from 9 to 11. Put the hard thing there.&rdquo;</text>
-        <rect class="box" x="430" y="240" width="320" height="150" rx="18"/>
-        <text class="n" x="454" y="274">3</text><text class="t" x="454" y="310">You train</text><text class="s" x="454" y="338">short sessions without the agent,</text><text class="s" x="454" y="360">harder as they get easy</text>
-        <rect class="box" x="10" y="240" width="320" height="150" rx="18"/>
-        <text class="n" x="34" y="274">4</text><text class="t" x="34" y="310">Your capacities go up</text><text class="s" x="34" y="338">attention: 9 to 22 minutes</text><text class="s" x="34" y="360">in three months</text>
-        <rect class="bar" x="262" y="342" width="14" height="22" rx="3" opacity=".45"/><rect class="bar" x="282" y="326" width="14" height="38" rx="3" opacity=".7"/><rect class="bar" x="302" y="304" width="14" height="60" rx="3"/>
-        <path class="arr" d="M342 85 H 418 M408 75 l10 10 -10 10"/>
-        <path class="arr" d="M590 172 V 228 M580 218 l10 10 10 -10"/>
-        <path class="arr" d="M418 315 H 342 M352 305 l-10 10 10 10"/>
-        <path class="arr" d="M170 228 V 172 M160 182 l10 -10 10 10"/>
-      </svg>
-      <svg class="loop loop-m" viewBox="0 0 400 680" aria-hidden="true">
-        <rect class="box" x="10" y="10" width="340" height="130" rx="18"/><text class="n" x="30" y="42">1</text><text class="t" x="30" y="76">The piece reads</text><text class="s" x="30" y="102">reasoning, attention,</text><text class="s" x="30" y="124">fatigue and sleep</text>
-        <path class="arr" d="M180 146 V 174 M170 164 l10 10 10 -10"/>
-        <rect class="box" x="10" y="180" width="340" height="130" rx="18"/><text class="n" x="30" y="212">2</text><text class="t" x="30" y="246">It tells you and your agent</text><text class="s" x="30" y="272">&ldquo;Your mind is at its best</text><text class="s" x="30" y="294">from 9 to 11. Put the hard thing there.&rdquo;</text>
-        <path class="arr" d="M180 316 V 344 M170 334 l10 10 10 -10"/>
-        <rect class="box" x="10" y="350" width="340" height="130" rx="18"/><text class="n" x="30" y="382">3</text><text class="t" x="30" y="416">You train</text><text class="s" x="30" y="442">short sessions without the agent,</text><text class="s" x="30" y="464">harder as they get easy</text>
-        <path class="arr" d="M180 486 V 514 M170 504 l10 10 10 -10"/>
-        <rect class="box" x="10" y="520" width="340" height="130" rx="18"/><text class="n" x="30" y="552">4</text><text class="t" x="30" y="586">Your capacities go up</text><text class="s" x="30" y="612">attention: 9 to 22 minutes</text><text class="s" x="30" y="634">in three months</text>
-        <path class="arr" d="M352 585 H 380 V 75 H 360 M370 65 l-10 10 10 10"/>
-      </svg>
+
+      <div class="st">
+        <div>
+          <p class="st-n">1</p>
+          <h2>Machines took the effort out of the body.</h2>
+          <p>We became sedentary, and people began paying to make effort on purpose: 81 million Americans paid a gym in 2025. <span class="src"><a href="https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/">HFA, 2026</a></span></p>
+          <p class="q">What happens when agents take the effort out of the mind?</p>
+        </div>
+        <figure>
+          <svg class="dw" viewBox="0 0 460 230" role="img" aria-label="The body: machines, less effort, gyms. The mind: agents, less thinking, and a question mark">
+            <text class="k" x="0" y="14">The body</text>
+            <rect class="bx" x="0" y="26" width="128" height="58" rx="12"/><text class="t" x="64" y="61" text-anchor="middle">Machines</text>
+            <path class="ar" d="M138 55 H156 M149 48 l7 7 -7 7"/>
+            <rect class="bx" x="166" y="26" width="128" height="58" rx="12"/><text class="t" x="230" y="61" text-anchor="middle">Less effort</text>
+            <path class="ar" d="M304 55 H322 M315 48 l7 7 -7 7"/>
+            <rect class="bx" x="332" y="26" width="128" height="58" rx="12"/><text class="t" x="396" y="61" text-anchor="middle">Gyms</text>
+            <text class="k" x="0" y="140">The mind</text>
+            <rect class="bx" x="0" y="152" width="128" height="58" rx="12"/><text class="t" x="64" y="187" text-anchor="middle">Agents</text>
+            <path class="ar" d="M138 181 H156 M149 174 l7 7 -7 7"/>
+            <rect class="bx" x="166" y="152" width="128" height="58" rx="12"/><text class="t" x="230" y="187" text-anchor="middle">Less thinking</text>
+            <path class="ar" d="M304 181 H322 M315 174 l7 7 -7 7"/>
+            <rect class="bx-q" x="332" y="152" width="128" height="58" rx="12"/><text class="big-a" x="396" y="192" text-anchor="middle">?</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="st">
+        <div>
+          <p class="st-n">2</p>
+          <h2>The first signs are already here.</h2>
+          <p>This is with the little AI we have had so far. In 2035 it does the work for us.</p>
+        </div>
+        <ul class="signs">
+          <li><b>19%</b><span>fewer beginners employed than the trend, in jobs exposed to AI. <span class="src"><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford, 2026</a></span></span></li>
+          <li><b>17%</b><span>lower exam scores for students who practised with ChatGPT, once it was taken away. <span class="src"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a></span></span></li>
+          <li><b>22%</b><span>of exams where doctors found lesions without AI, down from 28% before three months of using it. A later trial found no drop. <span class="src"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">Lancet Gastroenterology, 2025</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13552228/">Endoscopy, 2026</a></span></span></li>
+        </ul>
+      </div>
+
+      <div class="st">
+        <div>
+          <p class="st-n">3</p>
+          <h2>Aude, a wearable for brain health.</h2>
+          <p>It sits behind your ear and reads your brain waves. From the activity it picks up in different areas of the brain, it tracks things like stress, energy, reasoning and memory.</p>
+          <div class="btns"><a class="btn ghost sm" href="aude/how-it-works.html">How it works <span aria-hidden="true">&rarr;</span></a></div>
+        </div>
+        <figure>
+          <svg class="dw" viewBox="90 50 400 380" role="img" aria-label="The Aude piece curving behind the ear, with four sensors on the skin and waves going out to four readings">
+            <use href="#piece" x="200" y="40" width="180" height="360"/>
+            <circle class="gold" cx="284.9" cy="123.6" r="5.5"/><circle class="gold" cx="315.5" cy="183.7" r="5.5"/><circle class="gold" cx="315.5" cy="256.3" r="5.5"/><circle class="gold" cx="284.9" cy="316.4" r="5.5"/>
+            <path d="M110 170 C116 96 182 62 236 104 C268 132 288 178 284 222 C280 262 262 292 242 314 C224 334 214 360 196 374 C170 392 136 370 132 340 C124 290 106 236 110 170 Z" style="fill: var(--aude-surface)"/>
+            <path class="ln" d="M110 170 C116 96 182 62 236 104 C268 132 288 178 284 222 C280 262 262 292 242 314 C224 334 214 360 196 374 C170 392 136 370 132 340"/>
+            <path class="ln" d="M134 160 C146 116 196 104 226 136 C248 160 254 200 244 236"/>
+            <path class="ln" d="M212 290 C232 262 236 220 224 186 C214 160 188 150 164 158"/>
+            <path class="ln" d="M156 300 C150 318 160 336 176 338"/>
+            <path class="ac" d="M352 130 q8 -12 16 0 t16 0 t16 0"/><text class="t" x="412" y="136">Stress</text>
+            <path class="ac" d="M352 190 q8 -12 16 0 t16 0 t16 0"/><text class="t" x="412" y="196">Energy</text>
+            <path class="ac" d="M352 250 q8 -12 16 0 t16 0 t16 0"/><text class="t" x="412" y="256">Reasoning</text>
+            <path class="ac" d="M352 310 q8 -12 16 0 t16 0 t16 0"/><text class="t" x="412" y="316">Memory</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="st">
+        <div>
+          <p class="st-n">4</p>
+          <h2>The sensors already exist.</h2>
+          <p>Devices that read the brain from the ear are on sale today, for about US$ 400. What is missing is making them work in everyday life, for each person.</p>
+          <p class="q">Our premise: by 2035 this technology is better and cheaper.</p>
+          <div class="btns"><a class="btn ghost sm" href="process/research.html#sensor">Why it can be built <span aria-hidden="true">&rarr;</span></a></div>
+        </div>
+        <figure>
+          <svg class="dw" viewBox="0 0 460 210" role="img" aria-label="2026: in the lab, about 400 dollars. 2035: every day, for each person, included in 29 dollars a month">
+            <path class="ln" d="M20 96 H130"/><path class="dash" d="M142 96 H318"/><path class="ac" d="M330 96 H440"/>
+            <circle class="fi" cx="20" cy="96" r="8"/><circle class="fa" cx="440" cy="96" r="12"/>
+            <text class="big" x="8" y="56">2026</text>
+            <text class="big-a" x="456" y="56" text-anchor="end">2035</text>
+            <text class="t" x="8" y="140">In the lab</text>
+            <text class="s" x="8" y="164">about US$ 400</text>
+            <text class="t" x="456" y="140" text-anchor="end">Every day, for each person</text>
+            <text class="s" x="456" y="164" text-anchor="end">included in US$ 29 a month</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="st">
+        <div>
+          <p class="st-n">5</p>
+          <h2>A plan to train your brain, built like a game.</h2>
+          <p>With this data, Aude tells you what to do today: slower activities, reading, brain challenges, retreats. It connects you to the places that offer them and sits in the middle of each transaction.</p>
+          <div class="btns"><a class="btn ghost sm" href="aude/app.html">Try the app <span aria-hidden="true">&rarr;</span></a></div>
+        </div>
+        <figure>
+          <svg class="dw" viewBox="0 0 460 270" role="img" aria-label="Today's plan: read for 30 minutes, done. A brain challenge, level 4. A slow afternoon without agents. Five days in a row. A retreat house nearby">
+            <rect class="bx" x="0" y="0" width="330" height="270" rx="18"/>
+            <text class="k" x="24" y="36">Today</text>
+            <circle class="fa" cx="36" cy="76" r="11"/><path d="M30.5 76 l4 4 7 -8" style="fill:none;stroke:var(--aude-accent-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+            <text class="t" x="60" y="82">Read for 30 minutes</text>
+            <circle class="bx" cx="36" cy="124" r="11"/><text class="t" x="60" y="130">Brain challenge, level 4</text>
+            <circle class="bx" cx="36" cy="172" r="11"/><text class="t" x="60" y="178">A slow afternoon, no agents</text>
+            <rect class="fa" x="24" y="214" width="26" height="12" rx="4"/><rect class="fa" x="56" y="214" width="26" height="12" rx="4"/><rect class="fa" x="88" y="214" width="26" height="12" rx="4"/><rect class="fa" x="120" y="214" width="26" height="12" rx="4"/><rect class="fa" x="152" y="214" width="26" height="12" rx="4"/><rect class="fs" x="184" y="214" width="26" height="12" rx="4"/><rect class="fs" x="216" y="214" width="26" height="12" rx="4"/>
+            <text class="s" x="24" y="250">5 days in a row</text>
+            <rect class="bx-a" x="252" y="192" width="208" height="70" rx="14"/>
+            <text class="t-a" x="272" y="222">Retreat house</text>
+            <text x="272" y="246" style="font: 400 15px var(--aude-font-body); fill: var(--aude-accent-ink); opacity: .8">2 places near you</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="st">
+        <div>
+          <p class="st-n">6</p>
+          <h2>It plugs into the agent you already use.</h2>
+          <p>Aude&rsquo;s own algorithm analyzes the data and passes the plan to your agent, so it enters your life with no friction. There is an Aude app too, for those who prefer it.</p>
+          <p class="q">The connector for agents, an MCP, is live for you to test.</p>
+          <div class="btns"><a class="btn sm" href="aude/agents.html">Test the connector <span aria-hidden="true">&rarr;</span></a></div>
+        </div>
+        <figure>
+          <svg class="dw" viewBox="0 0 640 190" role="img" aria-label="The piece sends its reading to Aude, Aude sends the plan to your agent with your permission, and your agent arranges your day">
+            <use href="#piece" x="34" y="40" width="50" height="100"/>
+            <text class="s" x="60" y="172" text-anchor="middle" style="font-size:19px">Piece</text>
+            <path class="ac" d="M100 90 H200"/>
+            <circle cx="250" cy="90" r="44" class="fa"/>
+            <text x="250" y="97" text-anchor="middle" style="font: 500 20px var(--aude-font-body); fill: var(--aude-accent-ink)">Aude</text>
+            <path class="ac" d="M300 90 H400"/>
+            <g><path d="M342 76 V70 A8 8 0 0 1 358 70 V76" class="ln"/><rect x="336" y="75" width="28" height="22" rx="4" style="fill: var(--aude-bg); stroke: var(--aude-ink); stroke-width: 2"/></g>
+            <text class="s" x="350" y="48" text-anchor="middle" style="font-size:19px">Your permission</text>
+            <rect x="410" y="58" width="76" height="64" rx="16" style="fill: var(--aude-surface); stroke: var(--aude-accent); stroke-width: 2.6"/>
+            <text class="s" x="448" y="172" text-anchor="middle" style="font-size:19px">Your agent</text>
+            <path class="ac" d="M496 90 H530"/>
+            <rect x="540" y="44" width="80" height="92" rx="10" style="fill: var(--aude-surface); stroke: var(--aude-line); stroke-width: 2"/>
+            <rect x="550" y="58" width="60" height="18" rx="4" class="fa"/>
+            <rect x="550" y="84" width="60" height="14" rx="4" class="fs"/>
+            <rect x="550" y="106" width="60" height="18" rx="4" class="fi"/>
+            <text class="s" x="580" y="172" text-anchor="middle" style="font-size:19px">Your day</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="st">
+        <div>
+          <p class="st-n">7</p>
+          <h2>A subscription, like Whoop.</h2>
+          <p>US$ 29 a month, with the piece included. For people, and for companies that want to look after their people&rsquo;s health at work, with each person&rsquo;s permission.</p>
+          <div class="btns"><a class="btn ghost sm" href="aude/business.html">The business <span aria-hidden="true">&rarr;</span></a></div>
+        </div>
+        <div class="price">
+          <b>US$ 29</b>
+          <span>a month, piece included</span>
+          <ul><li>People</li><li>Companies, for health at work</li></ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="p-go" aria-labelledby="go">
+    <div class="wrap">
+      <h2 id="go">Now see Aude, as it stands in 2035.</h2>
+      <div class="go-acts">
+        <a class="go-main" href="aude/index.html">Visit Aude in 2035 <span aria-hidden="true">&rarr;</span></a>
+        <a class="go-gh" href="aude/app.html">Try the app</a>
+        <a class="go-gh" href="https://github.com/brenodesc-cpu/aude-2035" rel="noopener">GitHub repository &nearr;</a>
+      </div>
     </div>
   </section>
 
@@ -236,7 +454,7 @@
           <h3>Then I attacked Aude</h3>
           <p><b>27</b> of my <b>1,739</b> notes on Y Combinator and Paul Graham, turned against the thesis.</p>
           <p>Then an AI agent read the case as a skeptical investor. Its verdict was &ldquo;pass&rdquo;, and I rebuilt the training and the business.</p>
-          <a href="process/decisions.html">What changed, day by day</a>
+          <a class="btn ghost sm" href="process/decisions.html">What changed, day by day <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div>
           <h3>Where AI failed, 35 times</h3>
@@ -245,7 +463,7 @@
             <li><s>US$ 9 a month</s><span>too cheap to carry a device and a service</span></li>
             <li><s>&ldquo;The work is finished&rdquo;</s><span>said several times when it was not</span></li>
           </ul>
-          <a href="process/ai.html#wrong">All 35, in five groups</a>
+          <a class="btn ghost sm" href="process/ai.html#wrong">All 35, in five groups <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
       <!-- /SLOT:process -->
@@ -254,26 +472,7 @@
 
   <section class="p-sec" aria-labelledby="brief">
     <div class="wrap">
-      <h2 class="p-h2" id="brief">The case on one page</h2>
-      <h3 class="grp">The problem</h3>
-      <dl class="ledger">
-        <div>
-          <dt>The problem</dt>
-          <dd class="big">The mind weakens from lack of use</dd>
-          <dd>In 2035 the agent does the mental work, the mind weakens from lack of use, and you can neither describe the loss nor look after it. Students who practised maths with ChatGPT scored 17% worse on the exam without it. <span class="src"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a></span></dd>
-        </div>
-        <div>
-          <dt>The pain</dt>
-          <dd class="big">Hard to describe</dd>
-          <dd>You feel slower and cannot say how much or in what. Your hours and your output stay the same, so nothing shows it. <span class="src">My assumption: I found no study</span></dd>
-        </div>
-        <div>
-          <dt>It happened before</dt>
-          <dd class="big">The body went first</dd>
-          <dd>When machines took the effort out of the day, people began paying to make effort on purpose and to measure it. 81 million Americans paid a gym in 2025. <span class="src"><a href="https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/">HFA, 2026</a></span></dd>
-        </div>
-      </dl>
-
+      <h2 class="p-h2" id="brief">The company on one page</h2>
       <h3 class="grp">The company</h3>
       <dl class="ledger">
         <div>
@@ -313,8 +512,13 @@
         </div>
         <div>
           <dt>Market</dt>
-          <dd class="big">US$ 6.3 billion a year</dd>
-          <dd>900 million workers in jobs exposed to AI, 2% of them paying US$ 348 a year. The 2040 plan: 1.2 million members, US$ 418 million. <span class="src"><a href="https://news.un.org/en/story/2025/05/1163486">ILO, 2025</a>, <a href="aude/business.html">the full count</a></span></dd>
+          <dd class="big">US$ 16 billion a year</dd>
+          <dd>4.7 billion people use the internet on a phone today, and the case assumes each has an agent by 2035. If 1 in 100 pays US$ 348 a year, that is 47 million members. At the share that pays Oura or Whoop today, about 1 in 600, it is US$ 2.7 billion. The 2040 plan needs 1.2 million members: US$ 418 million. <span class="src" style="white-space: normal"><a href="https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2026/02/The-Mobile-Economy-2026-Infographic.pdf">GSMA, 2026</a>, <a href="https://population.un.org/wpp/">UN, 2024</a>, <a href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura filing, 2026</a>, <a href="https://www.businesswire.com/news/home/20260708877245/en">WHOOP, 2026</a>, <a href="aude/business.html">the plan</a></span></dd>
+        </div>
+        <div>
+          <dt>Where it goes</dt>
+          <dd class="big">Each reading opens a path</dd>
+          <dd>After 2037, fatigue goes to risk jobs, attention to schools and sleep to doctors, always with the person&rsquo;s permission. <span class="src"><a href="aude/beyond.html">Where it goes</a></span></dd>
         </div>
       </dl>
 
@@ -328,24 +532,6 @@
         <li><b>The sensor leaves the lab.</b><span>In 2026, ear sensors tell light from heavy mental work 95% of the time in one session, and are not yet reliable for one person across days. The case assumes they are by 2035, learning each person from the training and the night. <span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10565859/">Cr&eacute;tot-Richert et al., 2023</a>, <a href="https://www.frontiersin.org/journals/neuroergonomics/articles/10.3389/fnrgo.2021.729197/full">Getzmann et al., 2021</a>, <a href="process/research.html#sensor">more</a></span></span></li>
       </ul>
 
-      <h3 class="grp">Why it lasts, and what could kill it</h3>
-      <dl class="ledger">
-        <div>
-          <dt>Why it lasts</dt>
-          <dd class="big">A copy of the piece does not copy Aude</dd>
-          <dd>The training gives the algorithm the answer key every day, and after years it knows your mind against your own past. It works with every agent, while each agent maker earns when you think less. <span class="src" style="white-space: normal; display: block; margin-top: 4px;">Weak point: a giant with earbuds on hundreds of millions of ears has more raw signal, without the answer key.</span></dd>
-        </div>
-        <div>
-          <dt>Where it goes</dt>
-          <dd class="big">Each reading opens a path</dd>
-          <dd>After 2037, fatigue goes to risk jobs, attention to schools and sleep to doctors, always with the person&rsquo;s permission. <span class="src"><a href="aude/beyond.html">Where it goes</a></span></dd>
-        </div>
-        <div>
-          <dt>What could kill it</dt>
-          <dd class="big">3 risks</dd>
-          <dd><ol><li>The readings may not hold for one person, every day, outside the lab by 2035.</li><li>People may read the recommendation and not follow it, or stop paying.</li><li>A giant with earbuds builds the same reading and gives it away.</li></ol><span class="src"><a href="aude/business.html#risks">The answers</a></span></dd>
-        </div>
-      </dl>
     </div>
   </section>
 
@@ -362,16 +548,6 @@
         <div class="yr" role="row"><span class="y" role="cell">2033</span><p class="hl" role="cell">Professions borrow a rule from the cockpit: show you can still do it by hand.</p><p class="rf" role="cell">An airline captain must pass a proficiency check every 12 months. <span class="src"><a href="https://www.ecfr.gov/current/title-14/section-121.441">14 CFR 121.441</a></span></p></div>
         <div class="yr" role="row"><span class="y" role="cell">2034</span><p class="hl" role="cell">People start paying to do things the hard way.</p><p class="rf" role="cell">58% of countries restrict phones in school, up from 24% in 2023. <span class="src"><a href="https://www.businesstoday.in/world/story/not-just-distraction-114-countries-now-restrict-phones-in-schools-unesco-report-521749-2026-03-22">UNESCO, via Business Today</a></span></p></div>
         <div class="yr aude" role="row"><span class="y" role="cell">2035</span><p class="hl" role="cell">Aude is founded.</p><p class="rf" role="cell"></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="p-go" aria-labelledby="go">
-    <div class="wrap">
-      <h2 id="go">Now see Aude, as it stands in 2035.</h2>
-      <div class="go-acts">
-        <a class="go-main" href="aude/index.html">Visit Aude in 2035 <span aria-hidden="true">→</span></a>
-        <a class="go-alt" href="aude/app.html">Try the app</a>
       </div>
     </div>
   </section>
