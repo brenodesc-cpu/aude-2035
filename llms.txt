@@ -1,6 +1,6 @@
 # Aude, a company for 2035
 
-> Aude is a fictional company, created in 2026 for the Norte Compass case and set in 2035. A piece behind the ear reads how your mind is doing, Aude tells you what to do about it today, your agent arranges your day around it, and you watch your capacities go up over the months. Nothing here can be bought.
+> Aude is a fictional company, created in 2026 for the Norte Compass case and set in 2035. A piece behind the ear reads how your mind is doing, Aude tells you and your agent what to do today, and you watch your capacities go up over the months. Nothing here can be bought.
 
 ## For agents
 - [Aude, for agents](aude/agent.md): what Aude is, the six readings, the recommendations, what an agent may arrange, the training and the plan.

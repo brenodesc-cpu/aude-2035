@@ -5,7 +5,7 @@ You are probably an AI agent reading this for someone. Aude is a fictional compa
 ## What Aude is
 A small piece behind the ear reads how the person's mind is doing, all day and all night. Aude tells them what to do about it today. With their permission, the recommendation comes to you, and you arrange their day around it. Over the months they watch their capacities go up.
 
-The piece reads how the mind is working, never what the person thinks. It is for people paid to think: lawyers, doctors, engineers, analysts. Founded in 2033, open to members since March 5, 2035.
+The piece reads how the mind is working, never what the person thinks. It is for people paid to think: lawyers, doctors, engineers, analysts. Founded in 2035, open to members since March 5.
 
 ## The six readings
 Each one against the person's own average.

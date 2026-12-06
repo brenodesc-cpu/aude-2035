@@ -1,6 +1,6 @@
 # Aude
 
-> Aude is a piece worn behind the ear. It reads how your mind is doing (reasoning, attention, fatigue, sleep, stress, recovery), Aude tells you what to do about it today, your agent arranges your day around it, and short training sessions raise five capacities over the months. US$ 29 a month, piece included, first 30 days free. Set in 2035, for people paid to think. A fictional company created in 2026 for the Norte Compass case. Nothing here can be bought.
+> Aude is a piece worn behind the ear. It reads how your mind is doing (reasoning, attention, fatigue, sleep, stress, recovery), Aude tells you and your agent what to do today, and short training sessions raise five capacities over the months. US$ 29 a month, piece included, first 30 days free. Set in 2035, for people paid to think. A fictional company created in 2026 for the Norte Compass case. Nothing here can be bought.
 
 ## For agents
 - [Aude, for agents](agent.md): the readings, the recommendations, what an agent may arrange, the training, the plan and the connector.

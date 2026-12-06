@@ -6,7 +6,7 @@ In 2035 the agent does the mental work, the mind weakens from lack of use, and y
 
 Aude is a small piece worn behind the ear. It reads how your mind is doing, all day and all night: reasoning, attention, fatigue, sleep, stress and recovery, each against your own average. It never reads what you think. Aude tells you what to do about it today ("be asleep by 22:30", "put the hard thing between 9 and 11"). With your permission the recommendation goes to the agent you already have, and the agent arranges your day around it. Short training sessions without the agent, with real activities such as long reading or an instrument, raise five capacities you watch go up over the months.
 
-Aude is for people paid to think: lawyers, doctors, engineers, analysts. It is founded in 2033 and opens to members on March 5, 2035, at US$ 29 a month with the piece included. The first 30 days are free, and you pay if you keep it.
+Aude is for people paid to think: lawyers, doctors, engineers, analysts. It is founded in 2035 and opens to members on March 5, at US$ 29 a month with the piece included. The first 30 days are free, and you pay if you keep it.
 
 Everything about Aude is invented: the company, the people, the 2035 headlines and the numbers. Every real fact on the site has its source on the sources page.
 
