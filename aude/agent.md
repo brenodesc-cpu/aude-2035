@@ -28,7 +28,7 @@ The first Form is free. You can offer the person a 3-minute check built on the w
 - One 45-minute class a week, a coach and up to 16 people: 12 minutes of hard effort on a bike or rower with a spoken task on top; 8 minutes writing, without notes or phone, what they decided at work since the last class, checked by a partner; 18 minutes on one real problem without you, then your answer is shown and each person marks where theirs was better or worse; 7 minutes of debate in pairs, and the coach logs one goal for the week.
 - One hard skill practised without you for three months, 3 to 5 sessions of 20 minutes a week.
 
-No trial shows that any program raises general thinking ability in adults of 25 to 50. Aude promises what is shown: exercise lifts executive function modestly, and a skill practised without help is a skill kept.
+No trial shows that any program raises general thinking ability in adults of 25 to 50. Aude promises what is shown: exercise lifts executive function modestly, and a skill practised without help is a skill kept. Aude measures first: the person sees in their own Form whether the week of training moved it, and Aude keeps the training that moves the number across its members and drops the rest.
 
 ## Plans (prices in 2035 dollars)
 - Aude: US$ 29 a month. The piece, the app, the morning check and the quarterly test.
@@ -58,6 +58,7 @@ No trial shows that any program raises general thinking ability in adults of 25 
 - Read today's Form, Rest and Load and the three parts of the check, with their permission.
 
 ## What Aude does not do
+- Aude does not change, slow or hold back the agent while the person works. The check runs before work and the training has its own hour.
 - Aude does not read thoughts, does not promise to prevent dementia and does not treat any illness. Aude runs its own study in 2036, with tasks never trained.
 - Aude does not decide who is responsible for a mistake. Courts, professional licences and insurance already do that.
 - Aude never sells one person's data. The numbers belong to the member, who chooses when to show them.
