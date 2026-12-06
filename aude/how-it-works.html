@@ -66,6 +66,14 @@
     .cap { grid-template-columns: minmax(0, 1fr) 96px; }
     .cap .bar { grid-column: 1 / -1; grid-row: 2; }
   }
+  .reads { padding-top: 0; }
+  .reads .split { margin-top: 0; }
+  .reads .say { display: grid; gap: 14px; margin-top: 22px; max-width: 40ch; }
+  .reads .say p { margin: 0; color: var(--aude-ink-soft); }
+  .reads figure { margin: 0; }
+  .reads figure svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; overflow: visible; }
+  .rd { font: 500 17px var(--aude-font-body); fill: var(--aude-ink-soft); }
+  @media (max-width: 600px) { .rd { font-size: 22px; } }
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 </style>
 </head>
@@ -189,6 +197,36 @@
           <li><div><b>Battery</b><span>A week per charge.</span></div></li>
         </ol>
       </div>
+    </div>
+  </section>
+
+
+  <section class="sec reads">
+    <div class="wrap split">
+      <div>
+        <h2>How it learns to read you.</h2>
+        <div class="say">
+          <p>It sits behind the ear, on skin with no hair, and its curve leaves room for sensors all around the ear.</p>
+          <p>It reads best while you are still: asleep, and in training. Chewing, walking and sweat blur the signal, so the daytime reading is coarser.</p>
+          <p>The first 30 days are when it learns you. In every session you do a task whose result Aude knows, and the piece records your signal against it, so the reading gets sharper month after month.</p>
+          <p>The piece is included in the US$ 29 a month.</p>
+        </div>
+      </div>
+      <figure data-reveal>
+        <svg viewBox="0 0 560 310" role="img" aria-label="A wide band that narrows over twelve months: the reading starts coarse and gets sharper, with a training session marked as a dot every few days and the first 30 days set apart as the time the piece learns you">
+          <path class="f-soft" d="M40 62 C90 78 130 92 150 96 C260 116 400 126 530 129 L530 151 C400 154 260 164 150 184 C130 188 90 202 40 218 Z"/>
+          <path class="accent" d="M40 140 H530"/>
+          <circle cx="50" cy="140" r="4" class="f-gold"/><circle cx="62" cy="140" r="4" class="f-gold"/><circle cx="74" cy="140" r="4" class="f-gold"/><circle cx="86" cy="140" r="4" class="f-gold"/><circle cx="98" cy="140" r="4" class="f-gold"/><circle cx="110" cy="140" r="4" class="f-gold"/><circle cx="122" cy="140" r="4" class="f-gold"/><circle cx="134" cy="140" r="4" class="f-gold"/><circle cx="146" cy="140" r="4" class="f-gold"/><circle cx="175" cy="140" r="4" class="f-gold"/><circle cx="205" cy="140" r="4" class="f-gold"/><circle cx="235" cy="140" r="4" class="f-gold"/><circle cx="265" cy="140" r="4" class="f-gold"/><circle cx="295" cy="140" r="4" class="f-gold"/><circle cx="325" cy="140" r="4" class="f-gold"/><circle cx="355" cy="140" r="4" class="f-gold"/><circle cx="385" cy="140" r="4" class="f-gold"/><circle cx="415" cy="140" r="4" class="f-gold"/><circle cx="445" cy="140" r="4" class="f-gold"/><circle cx="475" cy="140" r="4" class="f-gold"/><circle cx="505" cy="140" r="4" class="f-gold"/>
+          <path class="lead" d="M150 40 V250"/>
+          <text class="rd" x="95" y="34" text-anchor="middle">Learns you</text>
+          <path class="line-soft" d="M40 250 H530"/>
+          <text class="rd" x="40" y="280" text-anchor="start">Day 1</text>
+          <text class="rd" x="150" y="280" text-anchor="middle">Day 30</text>
+          <text class="rd" x="530" y="280" text-anchor="end">Month 12</text>
+          <circle cx="330" cy="62" r="5" class="f-gold"/>
+          <text class="rd" x="344" y="68">A session, known result</text>
+        </svg>
+      </figure>
     </div>
   </section>
 
