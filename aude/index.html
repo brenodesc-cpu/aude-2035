@@ -136,26 +136,6 @@
   html.js .fig .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease) .2s; }
   html.js .fig.in .draw { stroke-dashoffset: 0; }
 
-  /* why Aude exists: the thesis in five steps */
-  .why { list-style: none; padding: 0; margin: clamp(48px, 7vw, 88px) auto 0; max-width: 1000px; display: grid; gap: clamp(40px, 6vw, 72px); text-align: left; counter-reset: w; }
-  .why li { counter-increment: w; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
-  .why .tx::before { content: counter(w); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--aude-accent); color: var(--aude-accent-ink); font-size: 15px; font-weight: 600; margin-bottom: 16px; }
-  .why h3 { font: 500 clamp(26px, 3.1vw, 40px)/1.08 var(--aude-font-display); letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
-  .why p { margin-top: 14px; font-size: clamp(17px, 1.6vw, 20px); color: var(--aude-ink-soft); max-width: 36ch; text-wrap: pretty; }
-  .why figure { background: var(--aude-surface); border-radius: 22px; padding: clamp(16px, 2.4vw, 28px); }
-  .why svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .w-t { font: 500 14px var(--aude-font-body); fill: var(--aude-ink-soft); }
-  .w-ink { fill: var(--aude-ink); }
-  .w-ax { stroke: var(--aude-line); stroke-width: 2; }
-  .w-acc { fill: none; stroke: var(--aude-accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-  .w-soft { fill: none; stroke: var(--aude-ink-soft); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 8; }
-  .w-ol { fill: none; stroke: var(--aude-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .w-fill { fill: var(--aude-accent); }
-  .w-gold { fill: none; stroke: var(--aude-highlight); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-  html.js .why .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) .2s; }
-  html.js .why li.in .draw { stroke-dashoffset: 0; }
-  @media (max-width: 760px) { .why li { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
-
   /* readings */
   .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 6vw, 72px); text-align: left; }
   .tile { background: var(--aude-bg); border-radius: 22px; padding: 22px 22px 20px; }
@@ -354,78 +334,21 @@
 
   <section class="sec" id="problem">
     <div class="wrap">
-      <h2>Why Aude exists.</h2>
-      <ol class="why">
-        <li data-reveal>
-          <div class="tx">
-            <h3>A skill lasts while you use it.</h3>
-            <p>A language you stop speaking fades, and so does the reasoning you hand to someone else.</p>
-          </div>
-          <figure>
-            <svg viewBox="0 0 360 200" role="img" aria-label="A skill stays level while you use it and falls when you stop">
-              <path class="w-acc draw" pathLength="1" d="M20 62 H196 C250 62 290 96 340 128"/>
-              <g class="w-fill"><rect x="20" y="150" width="6" height="22" rx="3"/><rect x="35" y="150" width="6" height="22" rx="3"/><rect x="50" y="150" width="6" height="22" rx="3"/><rect x="65" y="150" width="6" height="22" rx="3"/><rect x="80" y="150" width="6" height="22" rx="3"/><rect x="95" y="150" width="6" height="22" rx="3"/><rect x="110" y="150" width="6" height="22" rx="3"/><rect x="125" y="150" width="6" height="22" rx="3"/><rect x="140" y="150" width="6" height="22" rx="3"/><rect x="155" y="150" width="6" height="22" rx="3"/><rect x="170" y="150" width="6" height="22" rx="3"/><rect x="185" y="150" width="6" height="22" rx="3"/><rect x="200" y="150" width="6" height="22" rx="3"/></g>
-              <line class="w-soft" x1="216" y1="170" x2="340" y2="170"/>
-              <text class="w-t w-ink" x="20" y="42">The skill</text>
-              <text class="w-t" x="20" y="194">You use it</text>
-              <text class="w-t" x="340" y="194" text-anchor="end">You stop</text>
-            </svg>
-          </figure>
-        </li>
-        <li data-reveal>
-          <div class="tx">
-            <h3>Your agent does the hard part and you lose the practice.</h3>
-            <p>The work comes out the same, so nobody notices what your mind is losing. You feel slower and cannot say in what.</p>
-          </div>
-          <figure>
-            <svg viewBox="0 0 360 200" role="img" aria-label="Over two years with an agent the work stays level while your own thinking falls, and nobody can say by how much">
-              <line class="w-ax" x1="20" y1="168" x2="340" y2="168"/>
-              <path class="w-acc draw" pathLength="1" d="M20 58 C120 56 230 55 340 54"/>
-              <path class="w-soft" d="M20 66 C110 74 190 108 306 144"/>
-              <text class="w-t w-ink" x="20" y="38">The work</text>
-              <text class="w-t" x="36" y="132">Your own thinking</text>
-              <circle cx="326" cy="146" r="13" style="fill: var(--aude-highlight)"/>
-              <text class="w-t w-ink" x="326" y="151" text-anchor="middle">?</text>
-              <text class="w-t" x="20" y="192">The agent starts</text>
-              <text class="w-t" x="340" y="192" text-anchor="end">Two years later</text>
-            </svg>
-          </figure>
-        </li>
-        <li data-reveal>
-          <div class="tx">
-            <h3>It happened to the body first.</h3>
-            <p>Machines took the effort out of work. People began to make the effort on purpose and to wear something that measures it.</p>
-          </div>
-          <figure>
-            <svg viewBox="0 0 360 200" role="img" aria-label="A dumbbell for effort made on purpose and a wristband that measures it">
-              <path class="w-ol" d="M66 92 H134"/>
-              <g class="w-fill"><rect x="50" y="64" width="16" height="56" rx="5"/><rect x="34" y="74" width="12" height="36" rx="5"/><rect x="134" y="64" width="16" height="56" rx="5"/><rect x="154" y="74" width="12" height="36" rx="5"/></g>
-              <rect class="w-ol" x="236" y="44" width="48" height="96" rx="22"/>
-              <rect class="w-fill" x="242" y="72" width="36" height="40" rx="9"/>
-              <path class="w-gold draw" pathLength="1" d="M247 94 h6 l4 -10 l6 20 l4 -10 h6"/>
-              <text class="w-t" x="100" y="176" text-anchor="middle">Effort on purpose</text>
-              <text class="w-t" x="260" y="176" text-anchor="middle">Measured</text>
-            </svg>
-          </figure>
-        </li>
-        <li data-reveal>
-          <div class="tx">
-            <h3>The mind can train at home.</h3>
-            <p>A body needs weights and a place to lift them, and a mind needs only a hard task done without the agent. What is missing is knowing where you stand and what to do today.</p>
-          </div>
-          <figure>
-            <svg viewBox="0 0 360 200" role="img" aria-label="Weights inside a building on one side, and an open book on the other">
-              <path class="w-ol" d="M40 150 V52 H160 V150"/>
-              <line class="w-ax" x1="24" y1="150" x2="176" y2="150"/>
-              <path class="w-ol" d="M78 112 H122"/>
-              <g class="w-fill"><rect x="68" y="94" width="11" height="36" rx="4"/><rect x="121" y="94" width="11" height="36" rx="4"/></g>
-              <path class="w-ol" d="M262 82 C246 72 226 72 212 78 V138 C226 132 246 132 262 142 C278 132 298 132 312 138 V78 C298 72 278 72 262 82 Z M262 82 V142"/>
-              <text class="w-t" x="100" y="180" text-anchor="middle">Weight, in a building</text>
-              <text class="w-t" x="262" y="180" text-anchor="middle">A hard task, at home</text>
-            </svg>
-          </figure>
-        </li>
-      </ol>
+      <h2>Your agent does the thinking.</h2>
+      <p class="lede">The work comes out the same, so nobody notices the practice you lose. It happened to the body first: machines took the effort, and people began to train on purpose and to measure it.</p>
+      <figure class="fig" data-reveal>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Over the months with an agent, your output stays flat while your own thinking falls, and you cannot see by how much">
+          <line class="ax" x1="40" y1="260" x2="600" y2="260"/>
+          <path class="ln-acc draw" pathLength="1" d="M40 90 C200 88 400 86 560 84"/>
+          <path class="ln-soft" d="M40 100 C200 112 330 170 560 226"/>
+          <text class="t t-acc" x="40" y="66">Your output</text>
+          <text class="t" x="170" y="212">Your own thinking</text>
+          <circle cx="590" cy="226" r="20" style="fill: var(--aude-highlight)"/>
+          <text class="t t-ink" x="590" y="233" text-anchor="middle">?</text>
+          <text class="t" x="40" y="290">The agent starts</text>
+          <text class="t" x="600" y="290" text-anchor="end">Two years later</text>
+        </svg>
+      </figure>
     </div>
   </section>
 
