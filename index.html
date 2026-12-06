@@ -260,6 +260,19 @@
   .pm details p b { color: var(--aude-ink); font-weight: 600; }
   .pm details .src { white-space: normal; }
   @media (max-width: 860px) { .pm-head { display: none; } .pm > li { grid-template-columns: 1.75rem 1fr; border-top: 1px solid var(--aude-line); } .pm > li:first-child { border-top: 1.5px solid var(--aude-ink); } .pm > li > div { grid-column: 2; } }
+  .news-side-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+  .news-nav { display: inline-flex; gap: 8px; }
+  .news-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--aude-ink) 32%, transparent); background: transparent; color: var(--aude-ink); font: 500 1.125rem/1 var(--aude-font-body); cursor: pointer; }
+  .news-nav button:hover { border-color: var(--aude-ink); }
+  .news-scroll { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 16px; scrollbar-width: thin; }
+  .news-row { display: flex; list-style: none; margin: 0; padding: 0; }
+  .news-row li { flex: 0 0 clamp(270px, 32vw, 400px); padding: 26px clamp(20px, 2.4vw, 32px) 8px; border-left: 1px solid var(--aude-line); scroll-snap-align: start; }
+  .news-row li:first-child { padding-left: 0; border-left: 0; }
+  .news-row .news-y { font-size: .9375rem; margin-bottom: 12px; }
+  .news-row p { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.12; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+  .news-row li.aude p { font-family: var(--aude-font-display); color: var(--aude-accent); }
+  .news .btns { margin-top: 22px; }
+  @media (max-width: 860px) { .news-row li { flex-basis: 74vw; } }
 </style>
 </head>
 <body>
@@ -325,15 +338,26 @@
     <div class="wrap">
       <div class="news-top">
         <p class="news-mast">Quarterlight</p>
-        <p class="news-tag">The road to 2035, in headlines <i>invented</i></p>
+        <div class="news-side-top">
+          <p class="news-tag">The road to 2035, in headlines <i>invented</i></p>
+          <div class="news-nav">
+            <button type="button" aria-label="Earlier headlines" onclick="document.getElementById('news').scrollBy({left:-360,behavior:'smooth'})">&larr;</button>
+            <button type="button" aria-label="Later headlines" onclick="document.getElementById('news').scrollBy({left:360,behavior:'smooth'})">&rarr;</button>
+          </div>
+        </div>
       </div>
-      <div class="news-grid">
-        <div class="news-lead"><span class="news-y">2031</span><p>Tested without their agents, workers score a third lower than five years ago.</p></div>
-        <ul class="news-side">
+      <div class="news-scroll" id="news" tabindex="0" role="region" aria-label="Nine headlines in order of year, from 2027 to 2035. Scroll sideways">
+        <ol class="news-row">
+          <li><span class="news-y">2027</span><p>Companies hire half as many beginners: agents now do the work that used to train them.</p></li>
+          <li><span class="news-y">2028</span><p>New phones, earbuds and glasses come with the agent always on.</p></li>
           <li><span class="news-y">2029</span><p>Universities bring back the oral exam. Four in ten final-year students fail it.</p></li>
+          <li><span class="news-y">2030</span><p>People accept nine in ten of their agent&rsquo;s suggestions without opening them.</p></li>
+          <li><span class="news-y">2031</span><p>Tested without their agents, workers score a third lower than five years ago.</p></li>
           <li><span class="news-y">2032</span><p>The main agents go offline for eleven hours, and offices, clinics and courts stop.</p></li>
-          <li><span class="news-y">2034</span><p>People say they think slower than before. No test can tell them how much.</p></li>
-        </ul>
+          <li><span class="news-y">2033</span><p>Regulators give doctors and lawyers the pilots&rsquo; rule: prove you can still do it by hand.</p></li>
+          <li><span class="news-y">2034</span><p>Handwriting clubs and chess halls fill up: people pay to do things the hard way.</p></li>
+          <li class="aude"><span class="news-y">2035</span><p>Aude is founded.</p></li>
+        </ol>
       </div>
       <div class="btns"><a class="btn ghost sm" href="#years">The real fact behind each <span aria-hidden="true">&darr;</span></a><a class="btn ghost sm" href="#premises">The seven premises <span aria-hidden="true">&darr;</span></a></div>
     </div>
@@ -676,9 +700,8 @@
         <div class="yr" role="row"><span class="y" role="cell">2030</span><p class="hl" role="cell">People accept nine in ten of their agent&rsquo;s suggestions without opening them.</p><p class="rf" role="cell">In Anthropic tests, people given the weaker agent got worse deals without noticing. <span class="src"><a href="https://www.anthropic.com/features/project-deal">Anthropic, 2026</a></span></p></div>
         <div class="yr" role="row"><span class="y" role="cell">2031</span><p class="hl" role="cell">Tested without their agents, workers score a third lower than five years ago.</p><p class="rf" role="cell">Students who practised with ChatGPT scored 17% lower on the exam once it was taken away. <span class="src"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a></span></p></div>
         <div class="yr" role="row"><span class="y" role="cell">2032</span><p class="hl" role="cell">The main agents go offline for eleven hours, and offices, clinics and courts stop.</p><p class="rf" role="cell">Doctors found lesions in 22.4% of exams done without AI after three months of using it, down from 28.4%. A later trial found no drop. <span class="src"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">Lancet Gastroenterology, 2025</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13552228/">Endoscopy, 2026</a></span></p></div>
-        <div class="yr" role="row"><span class="y" role="cell">2033</span><p class="hl" role="cell">Professions borrow a rule from the cockpit: show you can still do it by hand.</p><p class="rf" role="cell">An airline captain must pass a proficiency check every 12 months. <span class="src"><a href="https://www.ecfr.gov/current/title-14/section-121.441">14 CFR 121.441</a></span></p></div>
-        <div class="yr" role="row"><span class="y" role="cell">2034</span><p class="hl" role="cell">People say they think slower than before. No test can tell them how much.</p><p class="rf" role="cell">No study measures this in people who work with agents. With sleep it is known: after two weeks at six hours a night, people performed as after up to two nights awake and were largely unaware of it. <span class="src"><a href="https://pubmed.ncbi.nlm.nih.gov/12683469/">Van Dongen et al., Sleep, 2003</a></span></p></div>
-        <div class="yr" role="row"><span class="y" role="cell">2034</span><p class="hl" role="cell">People start paying to do things the hard way.</p><p class="rf" role="cell">58% of countries restrict phones in school, up from 24% in 2023. <span class="src"><a href="https://www.businesstoday.in/world/story/not-just-distraction-114-countries-now-restrict-phones-in-schools-unesco-report-521749-2026-03-22">UNESCO, via Business Today</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2033</span><p class="hl" role="cell">Regulators give doctors and lawyers the pilots&rsquo; rule: prove you can still do it by hand.</p><p class="rf" role="cell">An airline captain must pass a proficiency check every 12 months. <span class="src"><a href="https://www.ecfr.gov/current/title-14/section-121.441">14 CFR 121.441</a></span></p></div>
+        <div class="yr" role="row"><span class="y" role="cell">2034</span><p class="hl" role="cell">Handwriting clubs and chess halls fill up: people pay to do things the hard way.</p><p class="rf" role="cell">58% of countries restrict phones in school, up from 24% in 2023. <span class="src"><a href="https://www.businesstoday.in/world/story/not-just-distraction-114-countries-now-restrict-phones-in-schools-unesco-report-521749-2026-03-22">UNESCO, via Business Today</a></span></p></div>
         <div class="yr aude" role="row"><span class="y" role="cell">2035</span><p class="hl" role="cell">Aude is founded.</p><p class="rf" role="cell"></p></div>
       </div>
     </div>
