@@ -32,3 +32,5 @@ The case was built with Claude Code (Anthropic), with research and debate in Cla
 ## License
 
 MIT. See `LICENSE`.
+
+One exception: Nox, the star character in `img/nox-aude.svg` and `img/nox-aude-head.svg`, belongs to Norte Ventures. It appears here wearing an Aude as a tribute for the Norte Compass case and is not covered by the MIT license.

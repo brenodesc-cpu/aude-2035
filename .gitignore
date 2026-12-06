@@ -5,3 +5,4 @@ content/
 brand/amostras.html
 brand/direcoes.html
 __pycache__/
+.vercel

@@ -10,21 +10,13 @@
 <script>document.documentElement.classList.add("js");</script>
 <style>
   .list-sec { padding: 0 0 clamp(88px, 11vw, 150px); }
-  .group {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px clamp(32px, 6vw, 96px);
-    padding: clamp(40px, 5vw, 64px) 0; border-top: 1px solid var(--aude-line);
-  }
-  .group h2 { font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.02em; line-height: 1.15; max-width: 14ch; }
-  .group h2 .count { display: block; margin-top: 10px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--aude-ink-soft); }
-  .group ul { list-style: none; margin: 0; padding: 0; }
-  .group li { padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--aude-line) 60%, transparent); }
-  .group li:first-child { padding-top: 0; }
-  .group li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .group li p { font-size: 17px; line-height: 1.45; text-wrap: pretty; }
-  .group li .links { margin-top: 4px; font-size: 14px; color: var(--aude-ink-soft); }
-  .group li .links a { text-underline-offset: 4px; overflow-wrap: anywhere; }
-  .group li .links a:hover { color: var(--aude-ink); }
-  .group.unsure li p { color: var(--aude-ink-soft); }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 16px clamp(32px, 6vw, 96px); padding: clamp(32px, 4vw, 48px) 0; border-top: 1px solid var(--aude-line); }
+  .group h2 { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.02em; line-height: 1.15; max-width: 14ch; }
+  .group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .group li { font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+  .group .links { margin-left: 6px; font-size: 14px; color: var(--aude-ink-soft); }
+  .group .links a { text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .group .links a:hover { color: var(--aude-ink); }
   @media (max-width: 820px) { .group { grid-template-columns: minmax(0, 1fr); } .group h2 { max-width: none; } }
 </style>
 </head>
@@ -62,7 +54,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>What is real, and where it comes from.</h1>
-      <p class="lede">Every fact dated 2026 or earlier on this site, with its link, checked on December 5, 2026. Everything about Aude itself is fiction.</p>
+      <p class="lede">Links checked December 5, 2026.</p>
     </div>
   </section>
 
@@ -70,159 +62,149 @@
     <div class="wrap">
 
       <div class="group">
-        <h2>The world from 2027 to 2035 (Our story)</h2>
+        <h2>The decade to 2035</h2>
         <ul>
-          <li><p>Meta and OpenAI each launched a personal agent that keeps working after the app is closed, September 2026.</p><p class="links"><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta</a> · <a href="https://openai.com/index/introducing-dots/">OpenAI</a></p></li>
-          <li><p>iFood&rsquo;s agent takes an order on WhatsApp and pays with Pix; since August 2026 it charges a saved card after one tap.</p><p class="links"><a href="https://canaltech.com.br/apps/nova-ia-do-i-food-deixa-voce-fazer-pedidos-no-whats-app-com-apenas-um-clique">Canaltech, Jul 2026</a> · <a href="https://www.mobiletime.com.br/noticias/28/08/2026/ifood-pagamento-agentico/">Mobile Time, Aug 2026</a></p></li>
-          <li><p>More than 250 million customers used Amazon&rsquo;s shopping assistant in 2025.</p><p class="links"><a href="https://aboutamazon.com/news/retail/amazon-agentic-ai-gen-ai-shopping">Amazon</a></p></li>
-          <li><p>95% of UK undergraduates used AI in 2026, up from 66% in 2024.</p><p class="links"><a href="https://www.timeshighereducation.com/node/741841">Times Higher Education, Mar 2026</a></p></li>
-          <li><p>Sales of handwritten exam booklets rose 80% in two years at UC Berkeley.</p><p class="links"><a href="https://www.entrepreneur.com/business-news/college-professors-turn-back-to-blue-books-to-combat-chatgpt/492450">Entrepreneur, May 2025</a></p></li>
-          <li><p>In Brazil, 70% of high school students use AI for schoolwork and 32% got any guidance from school.</p><p class="links"><a href="https://www.cnnbrasil.com.br/educacao/70-dos-alunos-do-ensino-medio-usam-ia-sem-preparo-nas-escolas-diz-estudo/">CNN Brasil, Sep 2025</a></p></li>
-          <li><p>72% of American teenagers have used an AI companion.</p><p class="links"><a href="https://about.commonsensemedia.org/press-room/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds">Common Sense Media, Jul 2025</a></p></li>
-          <li><p>One in three Gen Z singles has engaged with AI as a romantic companion.</p><p class="links"><a href="https://www.psychologytoday.com/us/blog/a-funny-bone-to-pick/202506/ai-use-in-dating-jumps-333">Match, via Psychology Today, 2025</a></p></li>
-          <li><p>46% of 16 to 24 year olds in the UK have used AI instead of contacting a real person about their mental health.</p><p class="links"><a href="https://www.bacp.co.uk/news/news-from-bacp/2026/3-july-young-people-turning-to-ai-as-loneliness-takes-toll-on-mental-health/">BACP and YouGov, Jul 2026</a></p></li>
-          <li><p>About 0.15% of ChatGPT users in a given week show signs of suicidal planning, by OpenAI&rsquo;s own estimate.</p><p class="links"><a href="https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/">OpenAI, Oct 2025</a></p></li>
-          <li><p>In a four-week trial with 981 people, those who chose to use a chatbot more ended up lonelier and more dependent on it.</p><p class="links"><a href="https://www.media.mit.edu/publications/how-ai-and-human-behaviors-shape-psychosocial-effects-of-chatbot-use-a-longitudinal-controlled-study/">MIT Media Lab, 2025</a></p></li>
-          <li><p>On 10 June 2025 ChatGPT ran with errors for about 15 hours.</p><p class="links"><a href="https://status.openai.com/incidents/01JXCAW3K3JAE0EP56AEZ7CBG3">OpenAI status page</a></p></li>
-          <li><p>Since 2013 the US aviation regulator has told airlines to keep pilots practicing manual flight.</p><p class="links"><a href="https://www.faasafety.gov/files/events/SO/SO15/2025/SO15138466/ManualFlightOps-FAA.pdf">FAA, SAFO 13002</a></p></li>
-          <li><p>Kant described the person who has a book that thinks for him and a physician who prescribes his diet: &ldquo;I have no need to think, if only I can pay.&rdquo;</p><p class="links"><a href="https://columbia.edu/acis/ets/CCREAD/etscc/kant.html">Kant, 1784, via Columbia University</a></p></li>
-          <li><p>In May 2026 Pope Leo XIV published an encyclical on safeguarding the human person in the time of artificial intelligence.</p><p class="links"><a href="https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html">Vatican, May 2026</a></p></li>
-          <li><p>In 2025 a 32-year-old woman in Japan held a wedding ceremony with a ChatGPT character.</p><p class="links"><a href="https://www.euronews.com/2025/12/18/japanese-woman-marries-chatgpt-ai-character-in-symbolic-ceremony">Euronews</a></p></li>
-          <li><p>Agents closed 186 deals for 69 people; those represented by the weaker model got worse deals and did not notice.</p><p class="links"><a href="https://www.anthropic.com/features/project-deal">Anthropic, Apr 2026</a></p></li>
-          <li><p>A US court ruled that documents made with a public AI tool were not protected by attorney-client privilege.</p><p class="links"><a href="https://www.freshfields.com/en/our-thinking/blogs/a-fresh-take/your-ai-chatbot-is-not-your-lawyer-ai-privilege-issues-in-litigation-102mimn">Freshfields</a></p></li>
-          <li><p>A project that turns a colleague&rsquo;s chat history and files into a reusable AI skill went viral in China, April 2026.</p><p class="links"><a href="https://www.technologyreview.com/2026/04/20/1136149/chinese-tech-workers-ai-colleagues/">MIT Technology Review</a></p></li>
+          <li>Agents that keep working after the app closes, 2026 <span class="links"><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta</a>, <a href="https://openai.com/index/introducing-dots/">OpenAI</a></span></li>
+          <li>iFood&rsquo;s agent orders and pays in one tap <span class="links"><a href="https://canaltech.com.br/apps/nova-ia-do-i-food-deixa-voce-fazer-pedidos-no-whats-app-com-apenas-um-clique">Canaltech</a>, <a href="https://www.mobiletime.com.br/noticias/28/08/2026/ifood-pagamento-agentico/">Mobile Time</a></span></li>
+          <li>250 million+ users of Amazon&rsquo;s shopping assistant, 2025 <span class="links"><a href="https://aboutamazon.com/news/retail/amazon-agentic-ai-gen-ai-shopping">Amazon</a></span></li>
+          <li>UK undergraduates using AI: 66% (2024), 95% (2026) <span class="links"><a href="https://www.timeshighereducation.com/node/741841">Times Higher Education</a></span></li>
+          <li>UC Berkeley exam booklet sales up 80% <span class="links"><a href="https://www.entrepreneur.com/business-news/college-professors-turn-back-to-blue-books-to-combat-chatgpt/492450">Entrepreneur</a></span></li>
+          <li>Brazilian high schoolers: 70% use AI, 32% got school guidance <span class="links"><a href="https://www.cnnbrasil.com.br/educacao/70-dos-alunos-do-ensino-medio-usam-ia-sem-preparo-nas-escolas-diz-estudo/">CNN Brasil</a></span></li>
+          <li>72% of US teens have used an AI companion <span class="links"><a href="https://about.commonsensemedia.org/press-room/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds">Common Sense Media</a></span></li>
+          <li>AI romantic companions: one in three Gen Z singles <span class="links"><a href="https://www.psychologytoday.com/us/blog/a-funny-bone-to-pick/202506/ai-use-in-dating-jumps-333">Match, via Psychology Today</a></span></li>
+          <li>UK, 16 to 24: 46% chose AI over a person for mental health <span class="links"><a href="https://www.bacp.co.uk/news/news-from-bacp/2026/3-july-young-people-turning-to-ai-as-loneliness-takes-toll-on-mental-health/">BACP and YouGov</a></span></li>
+          <li>0.15% of weekly ChatGPT users show signs of suicidal planning <span class="links"><a href="https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/">OpenAI</a></span></li>
+          <li>981 people: more chosen chatbot use, more loneliness and dependence <span class="links"><a href="https://www.media.mit.edu/publications/how-ai-and-human-behaviors-shape-psychosocial-effects-of-chatbot-use-a-longitudinal-controlled-study/">MIT Media Lab</a></span></li>
+          <li>ChatGPT errors for about 15 hours, June 2025 <span class="links"><a href="https://status.openai.com/incidents/01JXCAW3K3JAE0EP56AEZ7CBG3">OpenAI status page</a></span></li>
+          <li>Keep pilots practicing manual flight, since 2013 <span class="links"><a href="https://www.faasafety.gov/files/events/SO/SO15/2025/SO15138466/ManualFlightOps-FAA.pdf">FAA, SAFO 13002</a></span></li>
+          <li>Pope Leo XIV&rsquo;s encyclical on AI, 2026 <span class="links"><a href="https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html">Vatican</a></span></li>
+          <li>Japan: a wedding ceremony with a ChatGPT character, 2025 <span class="links"><a href="https://www.euronews.com/2025/12/18/japanese-woman-marries-chatgpt-ai-character-in-symbolic-ceremony">Euronews</a></span></li>
+          <li>186 agent deals: weaker model, worse deals, unnoticed <span class="links"><a href="https://www.anthropic.com/features/project-deal">Anthropic</a></span></li>
+          <li>US court: public AI tool documents not privileged <span class="links"><a href="https://www.freshfields.com/en/our-thinking/blogs/a-fresh-take/your-ai-chatbot-is-not-your-lawyer-ai-privilege-issues-in-litigation-102mimn">Freshfields</a></span></li>
+          <li>China: colleagues turned into AI skills, 2026 <span class="links"><a href="https://www.technologyreview.com/2026/04/20/1136149/chinese-tech-workers-ai-colleagues/">MIT Technology Review</a></span></li>
         </ul>
       </div>
 
       <div class="group">
-        <h2>Market size (Business)</h2>
+        <h2>Market size</h2>
         <ul>
-          <li><p>900 million people, 25% of the world&rsquo;s 3.6 billion workers, are in jobs where AI can already do part of the tasks.</p><p class="links"><a href="https://news.un.org/en/story/2025/05/1163486">ILO, 2025</a> · <a href="https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_AGE_NB_A&amp;ref_area=X01&amp;sex=SEX_T&amp;classif1=AGE_YTHADULT_YGE15&amp;timefrom=2023&amp;timeto=2026&amp;type=label&amp;format=.csv">ILO data, 2025</a></p></li>
-          <li><p>One in four Americans belonged to a gym in 2024.</p><p class="links"><a href="https://www.healthandfitness.org/one-in-four-americans-belonged-to-a-gym-in-2024/">Health &amp; Fitness Association, 2025</a></p></li>
-          <li><p>7% of Brazilians pay for a gym, 14.7 million people.</p><p class="links"><a href="https://sgbonline.com/hfa-report-gyms-driving-double-digit-revenue-global-growth-in-2025/">Health &amp; Fitness Association, via SGB, 2026</a></p></li>
-          <li><p>Whoop and Oura have about 7.5 million paying members between them and sell about US$ 2 billion a year.</p><p class="links"><a href="https://www.mubadala.com/en/news/whoop-raises-dollar-575-million-at-dollar-10-billion-valuation-to-advance-global-health-platform">Whoop, Mar 2026</a> · <a href="https://www.sec.gov/Archives/edgar/data/2133022/000119312526396051/d119865ds1a.htm">Oura filing, Sep 2026</a></p></li>
-          <li><p>37% of American adults wear a smartwatch.</p><p class="links"><a href="https://www.pewresearch.org/chart/just-under-half-of-adults-under-50-have-a-smartwatch-while-smaller-shares-of-older-adults-say-so/">Pew Research, 2026</a></p></li>
-          <li><p>Wellhub has over 6 million subscribers paid by more than 60,000 companies in 19 countries.</p><p class="links"><a href="https://wellhub.com/en-us/blog/press-releases/wellhub-turns-1-5-billion-check-ins-into-a-new-global-mission/">Wellhub, Nov 2026</a></p></li>
-          <li><p>Almost 30 million Brazilians work in jobs exposed to AI.</p><p class="links"><a href="https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre">FGV IBRE, Apr 2026</a></p></li>
+          <li>900 million workers (25%) in jobs AI can partly do <span class="links"><a href="https://news.un.org/en/story/2025/05/1163486">ILO</a>, <a href="https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_AGE_NB_A&amp;ref_area=X01&amp;sex=SEX_T&amp;classif1=AGE_YTHADULT_YGE15&amp;timefrom=2023&amp;timeto=2026&amp;type=label&amp;format=.csv">ILO data</a></span></li>
+          <li>Gym members: one in four Americans, 2024 <span class="links"><a href="https://www.healthandfitness.org/one-in-four-americans-belonged-to-a-gym-in-2024/">Health &amp; Fitness Association</a></span></li>
+          <li>7% of Brazilians (14.7 million) pay for a gym <span class="links"><a href="https://sgbonline.com/hfa-report-gyms-driving-double-digit-revenue-global-growth-in-2025/">Health &amp; Fitness Association, via SGB</a></span></li>
+          <li>Whoop and Oura: 7.5 million members, US$&nbsp;2 billion a year <span class="links"><a href="https://www.mubadala.com/en/news/whoop-raises-dollar-575-million-at-dollar-10-billion-valuation-to-advance-global-health-platform">Whoop</a>, <a href="https://www.sec.gov/Archives/edgar/data/2133022/000119312526396051/d119865ds1a.htm">Oura filing</a></span></li>
+          <li>37% of US adults wear a smartwatch <span class="links"><a href="https://www.pewresearch.org/chart/just-under-half-of-adults-under-50-have-a-smartwatch-while-smaller-shares-of-older-adults-say-so/">Pew Research</a></span></li>
+          <li>Wellhub: over 6 million subscribers, 60,000+ companies, 19 countries <span class="links"><a href="https://wellhub.com/en-us/blog/press-releases/wellhub-turns-1-5-billion-check-ins-into-a-new-global-mission/">Wellhub</a></span></li>
+          <li>Almost 30 million Brazilians in AI-exposed jobs <span class="links"><a href="https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre">FGV IBRE</a></span></li>
         </ul>
       </div>
 
       <div class="group">
         <h2>Agents and decisions</h2>
         <ul>
-          <li><p>Task length an agent completes alone doubles every 3.6 months.</p><p class="links"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, Q4 2026 capability update</a></p></li>
-          <li><p>The price of the same level of intelligence falls about 13 times a year.</p><p class="links"><a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI, The plunging price of thought</a></p></li>
-          <li><p>Agent payment protocols with prior authorization.</p><p class="links"><a href="https://finray.tech/intelligence/agent-payment-protocols-tracker/">Finray, agent payment protocols tracker</a></p></li>
-          <li><p>Employment of 22 to 25 year olds in AI-exposed jobs 19% below trend.</p><p class="links"><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford Digital Economy Lab, Aug 2026</a></p></li>
-          <li><p>15% of day-to-day work decisions made by agents by 2028.</p><p class="links"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, June 2025</a></p></li>
-          <li><p>94% want AI to ask permission before acting.</p><p class="links"><a href="https://www.iftf.org/projects/iftf-urgent-future-forecast-perspective-the-human-verification-crisis/">IFTF, The human verification crisis</a></p></li>
+          <li>Agent task length doubles every 3.6 months <span class="links"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a></span></li>
+          <li>Same intelligence about 13 times cheaper each year <span class="links"><a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI</a></span></li>
+          <li>Agent payment protocols with prior authorization <span class="links"><a href="https://finray.tech/intelligence/agent-payment-protocols-tracker/">Finray</a></span></li>
+          <li>Ages 22 to 25, AI-exposed jobs: 19% below trend <span class="links"><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford</a></span></li>
+          <li>Agents making 15% of work decisions by 2028 <span class="links"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner</a></span></li>
+          <li>94% want AI to ask permission before acting <span class="links"><a href="https://www.iftf.org/projects/iftf-urgent-future-forecast-perspective-the-human-verification-crisis/">IFTF</a></span></li>
         </ul>
       </div>
 
       <div class="group">
-        <h2>Attention, AI and the ability to think</h2>
+        <h2>Attention and thinking</h2>
         <ul>
-          <li><p>Attention on a screen: 2.5 minutes in 2004, 47 seconds in 2020.</p><p class="links"><a href="https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024">University of California, interview with Gloria Mark</a></p></li>
-          <li><p>GPS use and spatial memory, 50 drivers, three year follow-up with 13.</p><p class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7156656/">McGill, Scientific Reports, 2020</a></p></li>
-          <li><p>Learning a new tool with AI: 50% against 67% on a test.</p><p class="links"><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, 2026</a></p></li>
-          <li><p>Endoscopists&rsquo; detection rate without AI after three months with it, 28.4% to 22.4%.</p><p class="links"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">The Lancet Gastroenterology &amp; Hepatology, 2025</a></p></li>
-          <li><p>Writing with ChatGPT and brain connectivity, 54 people with EEG (small and not yet peer reviewed).</p><p class="links"><a href="https://www.scientificamerican.com/article/does-using-chatgpt-really-change-your-brain-activity/">Scientific American</a> · <a href="https://arxiv.org/abs/2601.00856v1">a critique</a></p></li>
-          <li><p>Trust in AI and self-reported critical thinking, 319 workers.</p><p class="links"><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf">Microsoft and Carnegie Mellon, 2025</a></p></li>
-          <li><p>IQ scores fell for Norwegians born after the mid 1970s, 730,000 tests.</p><p class="links"><a href="https://time.com/5311672/iq-scores-decline-environment">Time</a></p></li>
-          <li><p>114 education systems, 58% of countries, restrict phones in school, against 24% in 2023.</p><p class="links"><a href="https://www.businesstoday.in/world/story/not-just-distraction-114-countries-now-restrict-phones-in-schools-unesco-report-521749-2026-03-22">UNESCO report, via Business Today</a></p></li>
+          <li>Screen attention: 2.5 minutes (2004), 47 seconds (2020) <span class="links"><a href="https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024">University of California</a></span></li>
+          <li>GPS use and spatial memory, 50 drivers <span class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7156656/">McGill, Scientific Reports</a></span></li>
+          <li>Learning with AI: 50% on a test, 67% without <span class="links"><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic</a></span></li>
+          <li>Doctors&rsquo; detection without AI, after AI use: 28.4% to 22.4% <span class="links"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">The Lancet Gastroenterology &amp; Hepatology</a></span></li>
+          <li>ChatGPT writing and brain connectivity, 54 people (preprint) <span class="links"><a href="https://www.scientificamerican.com/article/does-using-chatgpt-really-change-your-brain-activity/">Scientific American</a>, <a href="https://arxiv.org/abs/2601.00856v1">a critique</a></span></li>
+          <li>Trust in AI and self-reported critical thinking, 319 workers <span class="links"><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf">Microsoft and Carnegie Mellon</a></span></li>
+          <li>IQ fell for Norwegians born after the mid 1970s <span class="links"><a href="https://time.com/5311672/iq-scores-decline-environment">Time</a></span></li>
+          <li>58% of countries restrict school phones, up from 24% (2023) <span class="links"><a href="https://www.businesstoday.in/world/story/not-just-distraction-114-countries-now-restrict-phones-in-schools-unesco-report-521749-2026-03-22">UNESCO, via Business Today</a></span></li>
         </ul>
       </div>
 
       <div class="group">
-        <h2>Brain health and the economy</h2>
+        <h2>Brain health</h2>
         <ul>
-          <li><p>Dementia, 57 million cases in 2019 and 153 million projected for 2050; 45% of cases could be prevented or delayed.</p><p class="links"><a href="https://doi.org/10.1016/s0140-6736(24)01296-0">The Lancet Commission, 2024</a></p></li>
-          <li><p>Brain health as a country&rsquo;s capital, up to US$ 6.2 trillion of GDP by 2050.</p><p class="links"><a href="https://www.mckinsey.com/mhi/our-insights/the-human-advantage-stronger-brains-in-the-age-of-ai">World Economic Forum and McKinsey Health Institute, Jan 2026</a></p></li>
-          <li><p>Brain disorders cost US$ 5 trillion a year; a global brain capital index launched at Davos.</p><p class="links"><a href="https://fortune.com/2026/03/05/poor-brain-health-costs-world-economy-5-trillion-year-alzheimers-george-vradenburg-davos/">Fortune, March 2026</a></p></li>
-          <li><p>Dementia costs US$ 1.3 trillion a year (2019).</p><p class="links"><a href="https://www.who.int/news/item/02-09-2021-world-failing-to-address-dementia-challenge">WHO</a></p></li>
+          <li>Dementia: 57 million (2019), 153 million (2050), 45% preventable or delayable <span class="links"><a href="https://doi.org/10.1016/s0140-6736(24)01296-0">The Lancet Commission</a></span></li>
+          <li>Brain health: up to US$&nbsp;6.2 trillion GDP by 2050 <span class="links"><a href="https://www.mckinsey.com/mhi/our-insights/the-human-advantage-stronger-brains-in-the-age-of-ai">WEF and McKinsey Health Institute</a></span></li>
+          <li>Brain disorders: US$&nbsp;5 trillion a year; Davos brain capital index <span class="links"><a href="https://fortune.com/2026/03/05/poor-brain-health-costs-world-economy-5-trillion-year-alzheimers-george-vradenburg-davos/">Fortune</a></span></li>
+          <li>Dementia costs US$&nbsp;1.3 trillion a year (2019) <span class="links"><a href="https://www.who.int/news/item/02-09-2021-world-failing-to-address-dementia-challenge">WHO</a></span></li>
         </ul>
       </div>
 
       <div class="group">
-        <h2>What training can do</h2>
+        <h2>Training</h2>
         <ul>
-          <li><p>ACTIVE: speed training with boosters, 25% fewer dementia diagnoses after 20 years.</p><p class="links"><a href="https://www.hopkinsmedicine.org/news/newsroom/news-releases/2026/02/cognitive-speed-training-linked-to-lower-dementia-incidence-up-to-20-years-later">Johns Hopkins, Feb 2026</a></p></li>
-          <li><p>U.S. POINTER: a guided program beat the self-guided one.</p><p class="links"><a href="https://alz.org/us-pointer/study-results">Alzheimer&rsquo;s Association</a></p></li>
-          <li><p>A mentally active life linked to Alzheimer&rsquo;s five years later (association, not cause).</p><p class="links"><a href="https://www.health.harvard.edu/blog/can-physical-or-cognitive-activity-prevent-dementia-202109162595">Harvard Health</a></p></li>
+          <li>ACTIVE: speed training, 25% fewer dementia diagnoses after 20 years <span class="links"><a href="https://www.hopkinsmedicine.org/news/newsroom/news-releases/2026/02/cognitive-speed-training-linked-to-lower-dementia-incidence-up-to-20-years-later">Johns Hopkins</a></span></li>
+          <li>U.S. POINTER: guided beat self-guided <span class="links"><a href="https://alz.org/us-pointer/study-results">Alzheimer&rsquo;s Association</a></span></li>
+          <li>Mentally active life and later Alzheimer&rsquo;s (association only) <span class="links"><a href="https://www.health.harvard.edu/blog/can-physical-or-cognitive-activity-prevent-dementia-202109162595">Harvard Health</a></span></li>
         </ul>
       </div>
 
       <div class="group">
         <h2>Reading the brain</h2>
         <ul>
-          <li><p>Neurable One, US$ 499 headphones with 12 brain sensors.</p><p class="links"><a href="https://www.engadget.com/2271652/neurable-one-eeg-headphones/">Engadget</a> · <a href="https://spectrum.ieee.org/eeg-headphones-neurable-one">IEEE Spectrum</a> · <a href="https://www.businesswire.com/news/home/20251219993709/en/Neurable-Raises-$35-Million-Series-A-to-Accelerate-Deployment-of-Everyday-Brain-Computer-Interface-Technology">funding</a></p></li>
-          <li><p>Muse weekly brain age.</p><p class="links"><a href="https://gadgetsandwearables.com/2026/10/13/muse-brain-age-eeg-tracking/">Gadgets &amp; Wearables, Oct 2026</a> · <a href="https://fourweekmba.com/ai-muse-headband-maker-says-it-trained-ai-on-50000-eeg-hours/">500,000 devices</a></p></li>
-          <li><p>Sens.ai brain age.</p><p class="links"><a href="https://sens.ai/brainyears">Sens.ai</a></p></li>
-          <li><p>Apple patent application for AirPods with electrodes.</p><p class="links"><a href="https://9to5mac.com/2025/11/28/airpods-brain-signal-study-patent/">9to5Mac</a></p></li>
-          <li><p>12 sensors in and around the ear, light against heavy tasks 95% and 85% of the time.</p><p class="links"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10565859/">Study, 2023</a> · <a href="https://eprints.soton.ac.uk/499459/1/Tremmel_2024_J._Neural_Eng._21_066022.pdf">in-ear sensors, 2024</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5383730/">around-the-ear sensors</a></p></li>
-          <li><p>The front-of-head slow rhythm as a signal of mental load.</p><p class="links"><a href="https://www.frontiersin.org/journals/neuroergonomics/articles/10.3389/fnrgo.2025.1621309/full">Frontiers review, 2025</a> · <a href="https://hal-cea.archives-ouvertes.fr/ACHIL/hal-03556815v1">meta-analysis</a></p></li>
-          <li><p>About 26 Neuralink patients in 2026.</p><p class="links"><a href="https://fourweekmba.com/ai-neuralinks-brain-implants-hit-26-vs-synchrons-15-ceo-says/">FourWeekMBA</a> · <a href="https://thedebrief.org/tech/neuralink-reaches-21-patients-as-elon-musk-continues-push-for-high-volume-brain-chip-production">The Debrief</a></p></li>
-          <li><p>Merge Labs raised US$ 252 million.</p><p class="links"><a href="https://www.bloomberg.com/news/articles/2026-01-15/altman-s-merge-raises-252-million-to-link-brains-and-computers">Bloomberg, Jan 2026</a></p></li>
-          <li><p>US states treating brain data as sensitive.</p><p class="links"><a href="https://www.cooley.com/news/insight/2026/2026-02-23-your-brain-their-rules-the-growing-patchwork-of-neural-data-regulation">Cooley, Feb 2026</a></p></li>
+          <li>Neurable One: US$&nbsp;499 headphones, 12 brain sensors <span class="links"><a href="https://www.engadget.com/2271652/neurable-one-eeg-headphones/">Engadget</a>, <a href="https://spectrum.ieee.org/eeg-headphones-neurable-one">IEEE Spectrum</a>, <a href="https://www.businesswire.com/news/home/20251219993709/en/Neurable-Raises-$35-Million-Series-A-to-Accelerate-Deployment-of-Everyday-Brain-Computer-Interface-Technology">funding</a></span></li>
+          <li>Muse weekly brain age <span class="links"><a href="https://gadgetsandwearables.com/2026/10/13/muse-brain-age-eeg-tracking/">Gadgets &amp; Wearables</a>, <a href="https://fourweekmba.com/ai-muse-headband-maker-says-it-trained-ai-on-50000-eeg-hours/">500,000 devices</a></span></li>
+          <li>Sens.ai brain age <span class="links"><a href="https://sens.ai/brainyears">Sens.ai</a></span></li>
+          <li>Apple patent application for AirPods with electrodes <span class="links"><a href="https://9to5mac.com/2025/11/28/airpods-brain-signal-study-patent/">9to5Mac</a></span></li>
+          <li>12 ear sensors tell light from heavy tasks: 95% and 85% (abstract) <span class="links"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10565859/">Study, 2023</a>, <a href="https://eprints.soton.ac.uk/499459/1/Tremmel_2024_J._Neural_Eng._21_066022.pdf">in-ear sensors, 2024</a>, <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5383730/">around-the-ear sensors</a></span></li>
+          <li>Frontal slow rhythm as a mental load signal <span class="links"><a href="https://www.frontiersin.org/journals/neuroergonomics/articles/10.3389/fnrgo.2025.1621309/full">Frontiers review, 2025</a>, <a href="https://hal-cea.archives-ouvertes.fr/ACHIL/hal-03556815v1">meta-analysis</a></span></li>
+          <li>About 26 Neuralink patients in 2026 <span class="links"><a href="https://fourweekmba.com/ai-neuralinks-brain-implants-hit-26-vs-synchrons-15-ceo-says/">FourWeekMBA</a>, <a href="https://thedebrief.org/tech/neuralink-reaches-21-patients-as-elon-musk-continues-push-for-high-volume-brain-chip-production">The Debrief</a></span></li>
+          <li>Merge Labs raised US$&nbsp;252 million <span class="links"><a href="https://www.bloomberg.com/news/articles/2026-01-15/altman-s-merge-raises-252-million-to-link-brains-and-computers">Bloomberg</a></span></li>
+          <li>US states treating brain data as sensitive <span class="links"><a href="https://www.cooley.com/news/insight/2026/2026-02-23-your-brain-their-rules-the-growing-patchwork-of-neural-data-regulation">Cooley</a></span></li>
         </ul>
       </div>
 
       <div class="group">
         <h2>The body went first</h2>
         <ul>
-          <li><p>Kenneth Cooper&rsquo;s 12 minute test, 1968.</p><p class="links"><a href="https://www.cooperinstitute.org/blog/50-years-of-the-cooper-12-minute-run">Cooper Institute</a></p></li>
-          <li><p>Physical activity, US$ 1.23 trillion a year.</p><p class="links"><a href="https://www.healthclubmanagement.co.uk/health-club-management-news/Global-wellness-economy-reaches-US75trn-forecast-to-hit-US109trn-by-2030/363861">Global Wellness Institute, via Health Club Management</a></p></li>
-          <li><p>Life insurers and blood pressure, from 1906.</p><p class="links"><a href="https://profiles.nlm.nih.gov/spotlight/risk-factors/feature/collecting-and-applying-data-to-reduce-risks-life-insurance-companies-and-public-health-agencies-1900-1950">US National Library of Medicine</a></p></li>
-          <li><p>IQ tests given to US Army recruits in the First World War (1.5 to 2 million, depending on the source).</p><p class="links"><a href="https://en.wikipedia.org/wiki/Army_Alpha">Army Alpha</a> · <a href="https://behavioralscientist.org/psychologists-go-war/">Behavioral Scientist</a></p></li>
+          <li>Kenneth Cooper&rsquo;s 12 minute test, 1968 <span class="links"><a href="https://www.cooperinstitute.org/blog/50-years-of-the-cooper-12-minute-run">Cooper Institute</a></span></li>
+          <li>Physical activity, US$&nbsp;1.23 trillion a year <span class="links"><a href="https://www.healthclubmanagement.co.uk/health-club-management-news/Global-wellness-economy-reaches-US75trn-forecast-to-hit-US109trn-by-2030/363861">Global Wellness Institute, via Health Club Management</a></span></li>
+          <li>Life insurers and blood pressure, from 1906 <span class="links"><a href="https://profiles.nlm.nih.gov/spotlight/risk-factors/feature/collecting-and-applying-data-to-reduce-risks-life-insurance-companies-and-public-health-agencies-1900-1950">US National Library of Medicine</a></span></li>
+          <li>WWI US Army IQ tests: 1.5 to 2 million recruits, by source <span class="links"><a href="https://en.wikipedia.org/wiki/Army_Alpha">Army Alpha</a>, <a href="https://behavioralscientist.org/psychologists-go-war/">Behavioral Scientist</a></span></li>
         </ul>
       </div>
 
       <div class="group">
-        <h2>Companies that show the model</h2>
+        <h2>Companies</h2>
         <ul>
-          <li><p>Whoop, US$ 199 to 359 a year with the band, 2.5M+ members, US$ 10.1B valuation.</p><p class="links"><a href="https://trackervs.com/pricing/whoop-pricing/">pricing</a> · <a href="https://www.bloomberg.com/news/articles/2026-03-31/whoop-raises-575-million-at-a-10-billion-valuation-on-its-way-to-an-ipo">Bloomberg</a></p></li>
-          <li><p>Oura, 5 million paying members, US$ 908 million revenue in 2025.</p><p class="links"><a href="https://the5krunner.com/2026/09/04/oura-ipo-s1-revenue/">the5krunner</a></p></li>
-          <li><p>Smart Fit, 2,113 gyms in 16 countries, about 80% its own.</p><p class="links"><a href="https://www.riotimesonline.com/latin-americas-largest-gym-chain-smart-fit-posts-47-profit-jump-crosses-2100-locations/">Rio Times</a></p></li>
-          <li><p>CrossFit, 9,899 affiliates at US$ 4,500 a year.</p><p class="links"><a href="https://barbend.com/news/crossfits-affiliate-fee-increase-one-year-later/">BarBend</a></p></li>
-          <li><p>Orangetheory and heart rate on the studio wall.</p><p class="links"><a href="https://en.wikipedia.org/wiki/Orangetheory_Fitness">Wikipedia</a></p></li>
-          <li><p>Kumon, about 3.5 million students in 23,500 to 25,000 centers in 62 countries.</p><p class="links"><a href="https://kumongroup.com/eng/about/report/index.html">Kumon Group</a> · <a href="https://www.franchise.org/2026/01/kumon-north-america-recognized-as-top-franchise-brand-following-a-year-of-strong-growth-and-expansion/">franchise.org</a></p></li>
-          <li><p>Wellhub, 5 million+ subscribers.</p><p class="links"><a href="https://en.wikipedia.org/wiki/Wellhub">Wikipedia</a></p></li>
-          <li><p>John Hancock Vitality, insurance discounts for proven exercise.</p><p class="links"><a href="https://www.johnhancock.com/vitality.html">John Hancock</a></p></li>
-          <li><p>Lumosity paid US$ 2 million to settle FTC charges over brain training claims, January 2016.</p><p class="links"><a href="https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program">FTC</a></p></li>
-          <li><p>Cogstate has supported more than 125 Alzheimer&rsquo;s industry trials.</p><p class="links"><a href="https://www.cogstate.com/alzheimers-disease-and-dementia/">Cogstate</a></p></li>
-          <li><p>Les Mills licenses its workouts to gyms around the world.</p><p class="links"><a href="https://www.lesmills.com/clubs-and-facilities/research-insights/case-studies/les-mills-50-years-strong">Les Mills</a></p></li>
+          <li>Whoop: US$&nbsp;199 to 359 a year, 2.5M+ members, US$&nbsp;10.1B valuation <span class="links"><a href="https://trackervs.com/pricing/whoop-pricing/">pricing</a>, <a href="https://www.bloomberg.com/news/articles/2026-03-31/whoop-raises-575-million-at-a-10-billion-valuation-on-its-way-to-an-ipo">Bloomberg</a></span></li>
+          <li>Oura: 5 million members, US$&nbsp;908 million revenue (2025) <span class="links"><a href="https://the5krunner.com/2026/09/04/oura-ipo-s1-revenue/">the5krunner</a></span></li>
+          <li>Smart Fit: 2,113 gyms, 16 countries, about 80% company-owned <span class="links"><a href="https://www.riotimesonline.com/latin-americas-largest-gym-chain-smart-fit-posts-47-profit-jump-crosses-2100-locations/">Rio Times</a></span></li>
+          <li>CrossFit: 9,899 affiliates at US$&nbsp;4,500 a year <span class="links"><a href="https://barbend.com/news/crossfits-affiliate-fee-increase-one-year-later/">BarBend</a></span></li>
+          <li>Orangetheory: heart rate on the wall <span class="links"><a href="https://en.wikipedia.org/wiki/Orangetheory_Fitness">Wikipedia</a></span></li>
+          <li>Kumon: 3.5 million students, 23,500 to 25,000 centers by source, 62 countries <span class="links"><a href="https://kumongroup.com/eng/about/report/index.html">Kumon Group</a>, <a href="https://www.franchise.org/2026/01/kumon-north-america-recognized-as-top-franchise-brand-following-a-year-of-strong-growth-and-expansion/">franchise.org</a></span></li>
+          <li>Wellhub: 5 million+ subscribers <span class="links"><a href="https://en.wikipedia.org/wiki/Wellhub">Wikipedia</a></span></li>
+          <li>John Hancock Vitality: insurance discounts for proven exercise <span class="links"><a href="https://www.johnhancock.com/vitality.html">John Hancock</a></span></li>
+          <li>Lumosity: US$&nbsp;2 million FTC brain training settlement, 2016 <span class="links"><a href="https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program">FTC</a></span></li>
+          <li>Cogstate: 125+ Alzheimer&rsquo;s industry trials <span class="links"><a href="https://www.cogstate.com/alzheimers-disease-and-dementia/">Cogstate</a></span></li>
+          <li>Les Mills licenses workouts to gyms worldwide <span class="links"><a href="https://www.lesmills.com/clubs-and-facilities/research-insights/case-studies/les-mills-50-years-strong">Les Mills</a></span></li>
         </ul>
       </div>
 
       <div class="group">
         <h2>Employers and governments</h2>
         <ul>
-          <li><p>52% of employers use AI-run interviews.</p><p class="links"><a href="https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications">Greenhouse</a></p></li>
-          <li><p>Google, McKinsey and Cisco bring back in-person interviews.</p><p class="links"><a href="https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041">Entrepreneur</a></p></li>
-          <li><p>SmartCap fatigue readings for mining operators.</p><p class="links"><a href="https://www.wencomine.com/news/eu-osha-wenco-smartcap-worker-safety">Wenco</a></p></li>
-          <li><p>Singapore&rsquo;s national program with Fitbit, 2019.</p><p class="links"><a href="https://blog.google/products/fitbit/singapore-health-promotion-board">Google</a></p></li>
-          <li><p>Brazil&rsquo;s Academia da Saúde program, 366 sites accredited in May 2025.</p><p class="links"><a href="https://www.gov.br/saude/pt-br/composicao/saps/academia-da-saude">Ministério da Saúde</a> · <a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt6912_06_05_2025.html">Ordinance</a></p></li>
-          <li><p>Attention headbands stopped at a school in China, 2019.</p><p class="links"><a href="https://www.scmp.com/news/china/society/article/3035983/chinese-primary-school-stops-using-headbands-study-pupils">South China Morning Post</a></p></li>
+          <li>52% of employers use AI-run interviews <span class="links"><a href="https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications">Greenhouse</a></span></li>
+          <li>Google, McKinsey and Cisco bring back in-person interviews <span class="links"><a href="https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041">Entrepreneur</a></span></li>
+          <li>SmartCap fatigue readings for mining operators <span class="links"><a href="https://www.wencomine.com/news/eu-osha-wenco-smartcap-worker-safety">Wenco</a></span></li>
+          <li>Singapore&rsquo;s national program with Fitbit, 2019 <span class="links"><a href="https://blog.google/products/fitbit/singapore-health-promotion-board">Google</a></span></li>
+          <li>Academia da Saúde, Brazil: 366 sites accredited, 2025 <span class="links"><a href="https://www.gov.br/saude/pt-br/composicao/saps/academia-da-saude">Ministério da Saúde</a>, <a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt6912_06_05_2025.html">Ordinance</a></span></li>
+          <li>China school stops attention headbands, 2019 <span class="links"><a href="https://www.scmp.com/news/china/society/article/3035983/chinese-primary-school-stops-using-headbands-study-pupils">South China Morning Post</a></span></li>
         </ul>
       </div>
 
       <div class="group">
         <h2>The name</h2>
         <ul>
-          <li><p>Immanuel Kant, <em>An Answer to the Question: What Is Enlightenment?</em>, 1784.</p><p class="links"><a href="https://columbia.edu/acis/ets/CCREAD/etscc/kant.html">Columbia University</a></p></li>
+          <li>Kant, <em>What Is Enlightenment?</em>, 1784 <span class="links"><a href="https://columbia.edu/acis/ets/CCREAD/etscc/kant.html">Columbia University</a></span></li>
         </ul>
       </div>
 
-      <div class="group unsure">
-        <h2>Not fully checked</h2>
-        <ul>
-          <li><p>The number of First World War recruits tested varies between 1.5 and 2 million by source.</p></li>
-          <li><p>Kumon&rsquo;s center count varies between 23,500 and 25,000 by source.</p></li>
-          <li><p>The 2023 in-ear study figures were taken from the abstract.</p></li>
-        </ul>
-      </div>
-
-      <div class="next"><a href="press-2035.html">&larr; Launch day in the press</a><a href="index.html">Back to the start &rarr;</a></div>
+      <div class="next"><a href="press-2035.html">Launch day in the press</a><a href="index.html">Back to the start</a></div>
     </div>
   </section>
 

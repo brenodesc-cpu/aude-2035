@@ -277,7 +277,7 @@
                 <span>Tue, May 15</span>
               </div>
               <p class="hi">Good morning, Marina.</p>
-              <p class="plan-tag">Founding member &middot; Aude + Gym</p>
+              <p class="plan-tag">Founding member, Aude + Gym</p>
 
               <div class="seg" role="group" aria-label="Your three numbers">
                 <button type="button" data-n="0" aria-pressed="true">Load</button>
@@ -334,12 +334,12 @@
                 <h3>Today&rsquo;s training</h3>
                 <button type="button" class="todo" data-i="0" aria-pressed="false">
                   <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Write for 20 minutes on your own</b><small id="todo0">07:30 at home &middot; time set by your agent</small></span>
+                  <span class="tx"><b>Write for 20 minutes on your own</b><small id="todo0">07:30 at home, time set by your agent</small></span>
                   <span class="plus">+24</span>
                 </button>
                 <button type="button" class="todo" data-i="1" aria-pressed="false">
                   <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Strategy class <span class="gym-tag">Gym</span></b><small id="todo1">18:30 at Aude Paulista &middot; Coach Teresa</small></span>
+                  <span class="tx"><b>Strategy class <span class="gym-tag">Gym</span></b><small id="todo1">18:30 at Aude Paulista with Coach Teresa</small></span>
                   <span class="plus">+38</span>
                 </button>
               </div>
@@ -356,7 +356,7 @@
           <div class="view" id="v-agent" role="tabpanel" aria-labelledby="t-agent">
             <div class="a-head">
               <span class="av" aria-hidden="true"><i></i></span>
-              <div><b>Marina&rsquo;s agent</b><span>Connected to Aude &middot; asks before it acts</span></div>
+              <div><b>Marina&rsquo;s agent</b><span>Connected to Aude, asks before it acts</span></div>
             </div>
             <div class="scroll" id="chatScroll">
               <div class="a-chat" id="chat" aria-live="polite"></div>
@@ -370,7 +370,7 @@
               <div class="w-head">
                 <span class="live">Live from the wall</span>
                 <div class="w-title">
-                  <div><b>Strategy</b><span>Coach Teresa &middot; Aude Paulista &middot; 16 people</span></div>
+                  <div><b>Strategy</b><span>16 people with Coach Teresa at Aude Paulista</span></div>
                   <div class="clock" id="clock">00:00</div>
                 </div>
                 <p class="phase" id="phase">Warm-up</p>
@@ -577,7 +577,7 @@
       r.onclick = function () {
         used = {}; chat.innerHTML = "";
         todos[1].off = false;
-        document.getElementById("todo1").textContent = "18:30 at Aude Paulista · Coach Teresa";
+        document.getElementById("todo1").textContent = "18:30 at Aude Paulista with Coach Teresa";
         renderToday(); startChat();
       };
       chips.appendChild(r);
@@ -595,11 +595,11 @@
   /* ---------- class wall ---------- */
   var names = ["Marina", "Rafael", "Bia", "Thiago", "Ana C.", "Jonas", "Lia", "Pedro", "Camila", "Otávio", "Yuki", "Renata", "Igor", "Sofia", "Davi", "Helô"];
   var plan = [
-    { until: 8, phase: "Warm-up · recall without notes", base: 2.4 },
-    { until: 20, phase: "Set 1 · build the plan alone", base: 3.8 },
+    { until: 8, phase: "Warm-up: recall without notes", base: 2.4 },
+    { until: 20, phase: "Set 1: build the plan alone", base: 3.8 },
     { until: 24, phase: "Rest", base: 1.6 },
-    { until: 40, phase: "Set 2 · defend it, then attack it", base: 4.2 },
-    { until: 50, phase: "Cool-down · Teresa reads the wall", base: 2.0 }
+    { until: 40, phase: "Set 2: defend it, then attack it", base: 4.2 },
+    { until: 50, phase: "Cool-down: Teresa reads the wall", base: 2.0 }
   ];
   var people = names.map(function (n, i) { return { n: n, z: 2, fit: 0.7 + ((i * 37) % 10) / 20, me: i === 0 }; });
   var tilesEl = document.getElementById("tiles");

@@ -15,24 +15,28 @@
   .prompt h2 { font-size: clamp(26px, 3vw, 36px); margin: 0 0 20px; }
   .prompt .q { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 16px; line-height: 1.6; background: var(--aude-bg); border-radius: 16px; padding: 20px 22px; margin: 0; overflow-wrap: anywhere; color: var(--aude-ink); }
   .prompt .actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: 22px; }
-  .prompt .small { margin-top: 16px; font-size: 14px; color: var(--aude-ink-soft); }
+  .prompt .small { margin-top: 18px; font-size: 16px; color: var(--aude-ink-soft); }
+  .prompt .lede { margin: 0 0 20px; font-size: 17px; max-width: 52ch; }
   .prompt .done { font-size: 14px; color: var(--aude-accent); min-height: 1.4em; margin-top: 10px; }
-  .asks ol { list-style: none; padding: 0; margin: clamp(32px, 4vw, 48px) 0 0; counter-reset: ask; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-  .asks li { counter-increment: ask; background: var(--aude-surface); border-radius: 22px; padding: 24px 20px; font-size: 16px; }
-  .asks li::before { content: counter(ask); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--aude-accent); color: var(--aude-accent); font-size: 14px; font-weight: 500; margin-bottom: 16px; }
-  .asks li b { display: block; font-weight: 500; font-size: 19px; letter-spacing: -0.015em; margin-bottom: 8px; }
-  .tools ul { list-style: none; padding: 0; margin: clamp(32px, 4vw, 48px) 0 0; }
-  .tools li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--aude-line); align-items: baseline; }
-  .tools code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; color: var(--aude-accent); }
-  .tools li span { font-size: 17px; }
-  .conn { text-align: center; }
-  .conn p { max-width: 52ch; margin: 0 auto; }
-  .conn .text-link { display: inline-block; margin-top: 22px; }
-  .end { text-align: center; font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; max-width: 24ch; margin: 0 auto; text-wrap: balance; }
-  @media (max-width: 1000px) { .asks ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  button.btn { cursor: pointer; border: 0; font-family: var(--aude-font-body); }
+  button.btn-line { background: transparent; border: 1px solid color-mix(in srgb, var(--aude-ink) 22%, transparent); }
+
+  /* what Aude asks of an agent */
+  .asks .split { align-items: start; }
+  .asks h2 { font-size: clamp(30px, 4vw, 48px); max-width: 16ch; }
+  .asks figure { margin-top: 40px; }
+  .asks figure svg { display: block; width: 132px; height: auto; overflow: visible; }
+  .asks ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+  .asks li { font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+  .asks li:first-child { color: var(--aude-accent); }
+
+  /* the sample connector */
+  .tools { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; }
+  .tools li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 16px; align-items: baseline; font-size: 16px; color: var(--aude-ink-soft); }
+  .tools code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; color: var(--aude-accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; font-size: 16px; }
   @media (max-width: 560px) {
-    .asks ol { grid-template-columns: minmax(0, 1fr); }
-    .tools li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .tools li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
 </style>
 </head>
@@ -70,7 +74,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>Aude is read by agents.</h1>
-      <p class="lede">In 2035 most people never open this site. Their agent reads Aude for them. So Aude has a page written for agents, and it asks them for something no other service asks: to do less.</p>
+      <p class="lede">In 2035 most people never open this site. Their agent reads Aude for them.</p>
     </div>
   </section>
 
@@ -84,55 +88,52 @@
           <button type="button" class="btn btn-line" id="copyAll">Copy the whole page instead</button>
         </div>
         <p class="done" id="done" aria-live="polite"></p>
-        <p class="small">Works with any AI that can open a link.</p>
       </div>
     </div>
   </section>
 
   <section class="sec white asks">
-    <div class="wrap">
-      <h2>What Aude asks of an agent.</h2>
-      <ol>
-          <li data-reveal><b>Stay quiet during training.</b>From the start of a session until the person finishes, send nothing, answer nothing, summarize nothing.</li>
-          <li data-reveal><b>Hand back their decisions.</b>Each day's plan names the decisions that are the person's. Do not decide them or prepare a recommendation.</li>
-          <li data-reveal><b>Do not do the training.</b>No drafts, no hints, no checking the answer before they finish.</li>
-          <li data-reveal><b>Tell Aude what they did.</b>Decisions made, pages written, minutes read, with their permission. It becomes the line &ldquo;Yesterday, yours&rdquo;.</li>
-          <li data-reveal><b>Ask before you act.</b>Signing up, booking and sharing data all need the person&rsquo;s yes.</li>
+    <div class="wrap split">
+      <div>
+        <h2>Most services ask your agent to do more for you. Aude asks it to do less.</h2>
+        <figure aria-hidden="true">
+          <svg viewBox="0 0 120 96">
+            <path d="M14 12 H100 A8 8 0 0 1 108 20 V60 A8 8 0 0 1 100 68 H46 L26 84 V68 H14 A8 8 0 0 1 6 60 V20 A8 8 0 0 1 14 12 Z" style="fill: none; stroke: var(--aude-ink); stroke-width: 2.2; stroke-linejoin: round"/>
+            <path d="M28 32 H86 M28 46 H66" style="stroke: color-mix(in srgb, var(--aude-ink-soft) 45%, transparent); stroke-width: 1.6; stroke-linecap: round"/>
+            <path d="M8 6 L112 90" style="stroke: var(--aude-accent); stroke-width: 3; stroke-linecap: round"/>
+          </svg>
+        </figure>
+      </div>
+      <ol data-reveal aria-label="What Aude asks of an agent">
+        <li>Stay quiet during training.</li>
+        <li>Hand back the person&rsquo;s decisions.</li>
+        <li>Don&rsquo;t do the training for them.</li>
+        <li>Tell Aude what they did on their own.</li>
+        <li>Ask before you act.</li>
       </ol>
     </div>
   </section>
 
-  <section class="sec tools">
+  <section class="sec conn">
     <div class="wrap">
-      <h2>What an agent can do at Aude.</h2>
-      <ul>
-          <li data-reveal><code>get_plans</code><span>See the plans, the prices and where the gyms are.</span></li>
-          <li data-reveal><code>join_aude</code><span>Join a plan, with the person&rsquo;s yes.</span></li>
-          <li data-reveal><code>get_todays_training</code><span>Read today&rsquo;s training, the three numbers and the decisions that are the person&rsquo;s.</span></li>
-          <li data-reveal><code>book_class</code><span>Book a class at a gym.</span></li>
-          <li data-reveal><code>report_own_work</code><span>Report what the person did on their own.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec white conn">
-    <div class="wrap">
-      <h2>The sample connector.</h2>
-      <p class="lede">Aude also runs a sample connector (MCP) with example data, so your agent can talk to Aude with no website in between. In the video, Claude asks Aude for today&rsquo;s training and Aude asks it to stay quiet until the training is done.</p>
-      <p>To try it in Claude, open Settings, then Connectors, choose &ldquo;Add custom connector&rdquo; and paste this address:</p>
-      <p class="q" id="mcpUrl">/mcp</p>
-      <div class="actions">
-        <button type="button" class="btn btn-line" id="copyMcp">Copy the address</button>
+      <div class="prompt">
+        <h2>The sample connector.</h2>
+        <p class="lede">An MCP server with example data. In Claude, open Settings, then Connectors, choose &ldquo;Add custom connector&rdquo; and paste:</p>
+        <p class="q" id="mcpUrl">/mcp</p>
+        <div class="actions">
+          <button type="button" class="btn btn-line" id="copyMcp">Copy the address</button>
+        </div>
+        <p class="done" id="doneMcp" aria-live="polite"></p>
+        <p class="small">Then ask: &ldquo;What is my training today at Aude?&rdquo;</p>
+        <ul class="tools" aria-label="What an agent can do at Aude">
+          <li><code>get_plans</code><span>Plans, prices and gyms</span></li>
+          <li><code>join_aude</code><span>Join, with the person&rsquo;s yes</span></li>
+          <li><code>get_todays_training</code><span>Today&rsquo;s training, numbers and decisions</span></li>
+          <li><code>book_class</code><span>Book a class</span></li>
+          <li><code>report_own_work</code><span>What they did on their own</span></li>
+        </ul>
+        <p class="links"><a class="text-link" href="https://github.com/brenodesc-cpu/aude-2035">Code on GitHub</a><a class="text-link" href="agent.md">The page for agents</a></p>
       </div>
-      <p class="done" id="doneMcp" aria-live="polite"></p>
-      <p class="small">Then ask Claude: &ldquo;What is my training today at Aude?&rdquo; The code is open on <a class="text-link" href="https://github.com/brenodesc-cpu/aude-2035">GitHub</a>.</p>
-      <a class="text-link" href="agent.md">Read the page for agents</a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <p class="end" data-reveal>Most services ask your agent to do more for you. Aude asks it to do less.</p>
     </div>
   </section>
 
