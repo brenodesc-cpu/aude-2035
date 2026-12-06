@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aude membership</title>
-<meta name="description" content="Two plans. US$ 29: the piece, the app, the morning check and the quarterly test. US$ 89: all of that plus an optional weekly class in any Aude room. The first 30 days with the piece are free.">
+<meta name="description" content="One plan: US$ 29 a month, the piece included. The first 30 days are free, and you pay if you keep it.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -21,6 +21,7 @@
 
   /* plans */
   .plans { padding: 0 0 clamp(88px, 11vw, 150px); }
+  .plans .one { max-width: 560px; margin: 0 auto; }
   .plans .grid2 { gap: clamp(20px, 3vw, 32px); align-items: stretch; }
   .plan { display: flex; flex-direction: column; }
   .plan .art { height: 150px; margin-bottom: 28px; }
@@ -137,14 +138,14 @@
 
   <section class="page-hero">
     <div class="wrap">
-      <h1>Two plans. The piece comes with both.</h1>
+      <h1>One plan. The piece is included.</h1>
     </div>
   </section>
 
   <!-- 1 the two plans -->
   <section class="plans" id="plans">
     <div class="wrap">
-      <div class="grid2">
+      <div class="one">
 
         <article class="card plan" data-reveal>
           <div class="art" aria-hidden="true">
@@ -154,43 +155,16 @@
           </div>
           <h2>Aude</h2>
           <p class="amount">US$ 29<small>a month, worldwide</small></p>
-          <p class="infl">In 2026 money: about US$ 23, at 2.5% inflation a year. <a href="https://budget.house.gov/imo/media/doc/cbo_baseline_february_2026.pdf">CBO</a>, <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm">Fed</a>, <a href="https://www.imf.org/-/media/files/publications/weo/2026/october/english/ch1.pdf">IMF</a></p>
           <div class="rule"></div>
           <ul>
             <li>The piece, mailed anywhere</li>
-            <li>The app, with Form, Rest and Load</li>
-            <li>The 3-minute morning check of your attention, memory and reasoning</li>
-            <li>The quarterly test: 45 minutes on tasks you never trained, in an Aude room with a coach, or at home with the piece on where no room is open yet</li>
+            <li>Your six readings and advice for each day</li>
+            <li>Training at home, starting with the first-week assessment</li>
+            <li>Your agent reads Aude when you allow it</li>
           </ul>
-          <button type="button" class="btn btn-line">Join Aude</button>
+          <button type="button" class="btn btn-solid">Start the 30 days</button>
         </article>
 
-        <article class="card plan" data-reveal>
-          <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 220 150">
-              <use class="piece-art" href="#piece" x="14" y="4" width="70" height="140"/>
-              <circle class="f-ink" cx="162" cy="28" r="8"/>
-              <g class="f-acc">
-                <circle cx="120" cy="62" r="7"/><circle cx="148" cy="62" r="7"/><circle cx="176" cy="62" r="7"/><circle cx="204" cy="62" r="7"/>
-                <circle cx="120" cy="88" r="7"/><circle cx="148" cy="88" r="7"/><circle cx="176" cy="88" r="7"/><circle cx="204" cy="88" r="7"/>
-                <circle cx="120" cy="114" r="7"/><circle cx="176" cy="114" r="7"/><circle cx="204" cy="114" r="7"/>
-                <circle cx="120" cy="140" r="7"/><circle cx="148" cy="140" r="7"/><circle cx="176" cy="140" r="7"/><circle cx="204" cy="140" r="7"/>
-              </g>
-              <circle class="f-gold" cx="148" cy="114" r="7"/>
-            </svg>
-          </div>
-          <h2>Aude + Class</h2>
-          <p class="amount">US$ 89<small>a month, any Aude room</small></p>
-          <p class="infl">In 2026 money: about US$ 71, at 2.5% inflation a year. <a href="https://budget.house.gov/imo/media/doc/cbo_baseline_february_2026.pdf">CBO</a>, <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm">Fed</a>, <a href="https://www.imf.org/-/media/files/publications/weo/2026/october/english/ch1.pdf">IMF</a></p>
-          <div class="rule"></div>
-          <ul>
-            <li>Everything in Aude, the quarterly test included</li>
-            <li>Optional: one 45-minute class a week in any Aude room, for people who want to train with others</li>
-            <li>A certified coach, up to 16 people</li>
-            <li>Class minutes count in your Load</li>
-          </ul>
-          <button type="button" class="btn btn-solid">Join Aude + Class</button>
-        </article>
 
       </div>
 
@@ -203,7 +177,7 @@
               <circle cx="9.5" cy="45" r="3.6"/><circle cx="6" cy="32" r="3.6"/><circle cx="9.5" cy="19" r="3.6"/><circle cx="19" cy="9.5" r="3.6"/>
             </g>
           </svg>
-          <p>The first 30 days with the piece are free. Keep it, and you pay for 12 months.</p>
+          <p>The first 30 days are free. You pay if you keep it.</p>
         </div>
         <div class="term">
           <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -227,7 +201,7 @@
   <!-- 2 the first day -->
   <section class="sec white start">
     <div class="wrap">
-      <h2>Your numbers arrive the next morning.</h2>
+      <h2>It learns you in 30 days.</h2>
       <div class="grid3 steps" data-reveal>
 
         <div class="step">
@@ -260,11 +234,11 @@
             <rect x="80" y="14" width="84" height="160" rx="13" style="fill: var(--aude-surface)"/>
             <rect x="108" y="20" width="28" height="6" rx="3" style="fill: var(--aude-ink)"/>
             <path d="M118 46 A9 9 0 0 1 118 62" style="fill: none; stroke: var(--aude-accent); stroke-width: 3.5; stroke-linecap: round"/>
-            <text class="phone-num" x="122" y="114" text-anchor="middle">74</text>
+            <text class="phone-num" x="122" y="114" text-anchor="middle" style="font-size:34px">9&ndash;11</text>
             <rect x="96" y="132" width="52" height="5" rx="2.5" style="fill: var(--aude-line)"/>
             <rect x="96" y="132" width="35" height="5" rx="2.5" style="fill: var(--aude-accent)"/>
           </svg>
-          <p>Form, Rest and Load when you wake.</p>
+          <p>Advice that fits you.</p>
         </div>
 
       </div>
@@ -276,7 +250,7 @@
     <div class="wrap split">
       <div>
         <h2>Your numbers are yours.</h2>
-        <p class="lede">Others see them only when you share, one request at a time. The place that hosts your class never sees them. Delete everything from the app.</p>
+        <p class="lede">Others see them only when you share, one request at a time. Delete everything from the app.</p>
       </div>
       <figure class="hub" data-reveal>
         <svg viewBox="0 0 640 400" role="img" aria-label="You at the center, connected to your agent. Employer, doctor and coach sit outside, each behind a lock you open one request at a time.">
@@ -314,7 +288,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html">Where to train</a></li>
+      <li><a href="beyond.html">Where it goes</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>

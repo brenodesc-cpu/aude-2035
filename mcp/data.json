@@ -1,172 +1,165 @@
 {
   "company": {
     "name": "Aude",
-    "headline": "The wearable for your mind.",
-    "what": "Aude is a wearable for your mind. A piece behind your ear reads how much your mind worked and how well it rested, a 3-minute check shows how sharp it is, and you train it outside work.",
-    "in_short": "A number for your mind, read on your body, and a way to look after it outside work.",
+    "headline": "A mind in shape.",
+    "what": "The piece reads how your mind is doing, Aude tells you what to do about it today, your agent arranges your day around it, and you watch your capacities go up over the months.",
     "problem": "In 2035 the agent does the mental work, the mind weakens from lack of use, and you can neither describe the loss nor look after it.",
-    "for_whom": "For people paid to think: lawyers, doctors, engineers, analysts. Their agent does most of the work, and their value is still their own judgement. Aude sells online to the person, who pays out of their own pocket; it does not sell to employers, insurers, schools or governments.",
-    "what_you_get": "A mind in shape: you see each day how much you used your mind and how sharp it is, and you train what slips.",
-    "founded": "Founded in 2033 by Breno Cavalcanti. Open to members since March 5, 2035.",
+    "for_whom": "For people paid to think: lawyers, doctors, engineers, analysts. Their agent does most of the work, and their value is still their own judgement.",
+    "data_rule": "At launch Aude sells only to the person. The data is the person's, it leaves only when the person authorises it, and Aude never sells an individual's data.",
+    "founded": "Founded in 2033. Open to members since March 5, 2035.",
     "tagline": "Dare to think for yourself.",
     "sample_notice": "Sample data from Aude, a fictional company created for the Norte Compass case."
   },
-  "numbers_explained": {
-    "Form": "0 to 100, how sharp the person's mind is today. A 3-minute check each morning, read against their own last 90 days. Three parts, each answered by the person and marked right or wrong: attention, memory and reasoning.",
-    "Rest": "Last night's sleep, read by the piece.",
-    "Load": "Minutes of mental effort each day, read by the piece from the brain's electrical activity behind the ear, shown against the person's own average. It reads how hard the mind works, never what the person thinks. It counts any hard mental effort: at work, studying, in the class, practising a skill."
-  },
-  "check_parts": [
-    "Attention: find the one fact Aude changed in a text from your own day.",
-    "Memory: explain from memory a decision you made yesterday.",
-    "Reasoning: solve one small problem before you see any answer."
+  "piece": "A small piece behind the ear with dry sensors on the skin. The brain runs on electricity and each state has its own rhythm; the sensors pick the rhythms up, the way a watch picks up your pulse. It reads how your mind is working, all day and all night, never what you think.",
+  "readings_explained": [
+    "Reasoning: minutes of the day your mind spent solving something hard.",
+    "Attention: how long you stayed on one thing without drifting, and your longest stretch.",
+    "Fatigue: at what hours your mind was fresh and at what hours it was spent.",
+    "Sleep: how much deep sleep you had, which is when the mind fixes what it practised.",
+    "Stress: read from the heart.",
+    "Recovery: how long your mind takes to recover after effort."
   ],
-  "check_privacy": "The check is built on the person's own work of the day before, read only with their permission, which is why it is new every day. Aude keeps the scores and does not keep the documents. On a day with no work to read, it uses a public text. The check runs before work.",
-  "piece": "Worn behind the ear. Dry electrodes read the brain's electrical activity: sleep at night (Rest) and mental effort during the day (Load). A motion sensor and a heart sensor log exercise. It does not read thoughts. It comes with the membership.",
-  "quarterly_test": "Every three months, 45 minutes on tasks the person never trained on, in an Aude room with a coach present and the piece on. Where no room is open yet, at home with the piece on. By 2035 any test taken on a screen can be answered by an agent, so the number only counts when it is read on the body or taken in a room with someone present.",
-  "plans": [
-    {
-      "name": "Aude",
-      "price": "US$ 29 a month",
-      "includes": "The piece, the app, the morning check and the quarterly test."
-    },
-    {
-      "name": "Aude + Class",
-      "price": "US$ 89 a month",
-      "includes": "Everything in Aude, plus a 45-minute class each week in an Aude room, with a coach and up to 16 people. For people who want to train with others."
-    }
-  ],
-  "plan_terms": [
-    "The class starts in São Paulo.",
-    "Prices are in 2035 dollars: about US$ 23 and US$ 71 in 2026 money (assumption: 2.5% inflation a year).",
-    "30 days with the piece: the person uses it for 30 days and pays if they keep it.",
-    "The piece is replaced free every three years."
-  ],
-  "gym_city": "São Paulo",
-  "network": "15 Aude rooms in São Paulo in 2035. A room is where the test every three months and the optional class happen, with a certified coach. Rooms sit inside gyms, universities and professional associations, under licence. The host never sees a member's numbers.",
-  "rooms": [
-    {
-      "name": "Aude Vila Madalena",
-      "kind": "licensed room inside Ladeira Gym Vila Madalena"
-    },
-    {
-      "name": "Aude Pinheiros",
-      "kind": "licensed room inside Ladeira Gym"
-    },
-    {
-      "name": "Aude Butantã",
-      "kind": "licensed room inside Universidade Serra Alta"
-    },
-    {
-      "name": "Aude Centro",
-      "kind": "licensed room inside Casa Larga, a professional association"
-    },
-    {
-      "name": "Aude Tatuapé",
-      "kind": "licensed room inside Ladeira Gym Tatuapé"
-    }
+  "capacities_explained": [
+    "How long you can hold attention at most.",
+    "How much you keep in memory.",
+    "What level of problem you solve.",
+    "How fast you respond.",
+    "How much effort the same task costs you."
   ],
   "training": [
-    "Effort on purpose. The care is use: the person picks something hard to do with their own head, outside work, and the piece counts the minutes of real effort (Load).",
-    "Aude points to the two things with trial evidence: aerobic exercise and learning a hard skill without the agent.",
-    "How much a person needs is read from their own Load against their own average. Aude sets no weekly dose."
+    "Assessment: in the first week Aude measures each capacity and shows which is weakest.",
+    "Training: short sessions without the agent, each for one capacity, with real activities: long reading, retelling from memory what you read, a hard problem or writing your own part before you see the agent's, a musical instrument or a language, aerobic exercise. No games.",
+    "Difficulty: the piece reads your effort during the session and the difficulty follows. When the task gets easy for you, it goes up.",
+    "Progress: you see each capacity move up, and the same task cost you less effort."
   ],
-  "does_it_work": "Aude promises the measure. It makes no promise of more intelligence.",
-  "class_rules": "45 minutes, up to 16 people, one coach, no agents in the room. No league, no ranking.",
+  "promise": "The mind improves at what it trains. Aude promises that, and no gain in intelligence.",
+  "plan": {
+    "name": "Aude",
+    "price": "US$ 29 a month",
+    "includes": "The piece, the six readings, daily recommendations, the training and the app. The piece is included.",
+    "terms": [
+      "The first 30 days are free, and you pay if you keep it. In those 30 days Aude learns your patterns.",
+      "Prices are in 2035 dollars: about US$ 23 in 2026 money (assumption: 2.5% inflation a year).",
+      "With your permission, Aude sends its recommendations to the agent you already have."
+    ]
+  },
   "member": {
     "name": "the member",
     "role": "Sample member, a lawyer in São Paulo",
-    "status": "Founding member",
-    "plan": "Aude + Class"
+    "since": "Member since April 2035"
   },
   "today": {
     "date": "Tuesday, May 15, 2035",
-    "numbers": {
-      "Form": "74 (90-day average 68)",
-      "Rest": "84%, 7 h 20 min of sleep",
-      "Load": "186 minutes of mental effort yesterday (your daily average 160)"
-    },
-    "morning_check": {
-      "time": "07:01",
-      "length": "3 minutes",
-      "score": "Form 74",
-      "parts": [
-        "Attention: right. Found the one date Aude changed in a lease from your own day yesterday.",
-        "Memory: 2 of 3 right. Missed the deadline in the settlement offer you decided on yesterday.",
-        "Reasoning: right on 3 of 4 points, solved before seeing any answer."
-      ]
-    },
-    "training": [
+    "yesterday": "Monday, May 14",
+    "readings": [
       {
-        "what": "Exercise: run, 35 minutes",
-        "time": "07:15",
-        "place": "Anywhere",
-        "load": "Logged by the piece"
+        "name": "Reasoning",
+        "value": "38 minutes solving something hard",
+        "average": "your average 71 minutes",
+        "note": "It stays low on days you mostly read and approve what the agent did."
       },
       {
-        "what": "Skill practice: drafting contracts by hand, week 6 of 12, 20 minutes",
-        "time": "12:30",
-        "place": "In the app, without the agent",
-        "load": "Counts toward Load"
+        "name": "Attention",
+        "value": "longest stretch 12 minutes on one thing",
+        "average": "your average 19 minutes",
+        "note": "Your attention broke about every 7 minutes."
+      },
+      {
+        "name": "Fatigue",
+        "value": "fresh from 9:00 to 11:20, spent from 15:40",
+        "average": "you are usually spent from 16:30",
+        "note": ""
+      },
+      {
+        "name": "Sleep",
+        "value": "5 h 40 min, 52 minutes of deep sleep",
+        "average": "your average 7 h 10 min, 78 minutes deep",
+        "note": ""
+      },
+      {
+        "name": "Stress",
+        "value": "above your usual from 14:00 to 17:00",
+        "average": "your heart usually settles by 15:00",
+        "note": ""
+      },
+      {
+        "name": "Recovery",
+        "value": "35 minutes to recover after the hardest stretch",
+        "average": "your average 20 minutes",
+        "note": ""
       }
     ],
-    "class": {
-      "time": "18:30",
-      "room": "Aude Pinheiros",
-      "coach": "Teresa",
-      "people": 16,
-      "load": "Counts toward Load"
-    },
-    "week_so_far": {
-      "exercise": 1,
-      "practice": 1,
-      "classes": 0,
-      "minutes": 52
-    },
-    "next_quarterly_test": "Friday, June 15, 2035, 09:00, at Aude Vila Madalena",
-    "asks_of_agent": [
-      "Stay quiet during the skill practice, 12:30 to 12:50.",
-      "No drafts and no hints during practice or the morning check.",
-      "Stay quiet during the class, 18:30 to 19:15."
-    ]
-  },
-  "week_classes": [
-    {
-      "room": "Aude Pinheiros",
-      "day": "Tue",
-      "time": "18:30",
-      "coach": "Teresa",
-      "max_people": 16
-    },
-    {
-      "room": "Aude Vila Madalena",
-      "day": "Wed",
-      "time": "07:00",
-      "coach": "Caio",
-      "max_people": 16
-    },
-    {
-      "room": "Aude Centro",
-      "day": "Wed",
-      "time": "12:15",
-      "max_people": 16
-    },
-    {
-      "room": "Aude Butantã",
-      "day": "Thu",
-      "time": "19:00",
-      "max_people": 16
-    },
-    {
-      "room": "Aude Tatuapé",
-      "day": "Sat",
-      "time": "10:00",
-      "max_people": 16
+    "recommendations": [
+      {
+        "say": "Be asleep by 22:30 tonight.",
+        "why": "On nights under 6 hours of sleep, your attention drops by half the next day. You slept 5 h 40 min last night, and the same pattern held on 9 of your last 10 short nights.",
+        "agent_may": [
+          "Bedtime reminder at 22:00: \"Aude says sleep by 22:30.\"",
+          "Move any call after 21:30 to another day, if the person agrees."
+        ]
+      },
+      {
+        "say": "Put the hard thing between 9:00 and 11:00.",
+        "why": "Your mind is fresh from 9:00 to 11:20 on most days, and yesterday your reasoning in those hours was low.",
+        "agent_may": [
+          "Move the meeting that falls in that window to the afternoon, if the person agrees.",
+          "Protect 9:00 to 11:00 as one block with no meetings."
+        ]
+      },
+      {
+        "say": "You barely reasoned on your own this week. Today: 30 minutes of reading.",
+        "why": "Reasoning was under your average on four of the last five days: 38 minutes yesterday against your 71.",
+        "agent_may": [
+          "Protect 18:30 to 19:00 as the reading hour, with no calls and no messages until it ends."
+        ]
+      }
+    ],
+    "agent_rules": [
+      "Act only with the person's permission. This sample member allowed Aude to send recommendations to their agent.",
+      "Arrange the day: the calendar, protected blocks and reminders. Leave the work itself as it is.",
+      "Moving a meeting with other people needs the person's yes each time."
+    ],
+    "capacities": [
+      {
+        "name": "Longest attention",
+        "value": "14 minutes",
+        "start": "9 minutes in April",
+        "weakest": true
+      },
+      {
+        "name": "Memory",
+        "value": "6 of 10 points kept after a day",
+        "start": "5 of 10 in April",
+        "weakest": false
+      },
+      {
+        "name": "Problem level",
+        "value": "level 7 of 12",
+        "start": "level 6 in April",
+        "weakest": false
+      },
+      {
+        "name": "Response speed",
+        "value": "410 ms",
+        "start": "430 ms in April",
+        "weakest": false
+      },
+      {
+        "name": "Effort for the same task",
+        "value": "18% less than in April",
+        "start": "",
+        "weakest": false
+      }
+    ],
+    "session": {
+      "capacity": "Longest attention",
+      "what": "Long reading on paper, without the agent: a book you chose, 30 minutes",
+      "time": "18:30 to 19:00",
+      "target": "Today's target: 16 minutes without drifting. Last week you held 14.",
+      "difficulty": "The piece reads your effort while you read. When 16 minutes gets easy, the target goes up."
     }
-  ],
-  "asks_before_acting": "Ask before you act. Signing up, booking, sharing data and letting Aude read the person's work of the day before for the check all need the person's yes.",
+  },
   "trial": {
-    "what": "30 days with the piece. The person gets the piece and uses it for 30 days, and pays if they keep it. From the first day the piece reads Load and Rest with nothing for them to do.",
-    "sample": "A sample of the morning check, with canned material, is at aude/check.html for anyone to try."
+    "what": "The first 30 days are free. The person gets the piece, wears it, and pays if they keep it. From the first night it reads sleep, and from the first day fatigue and attention. In those 30 days Aude learns the person's patterns, and in the first week it measures each capacity and shows which is weakest."
   }
 }

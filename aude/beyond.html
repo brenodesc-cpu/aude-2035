@@ -3,76 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aude, where to train</title>
-<meta name="description" content="Aude rooms sit inside gyms, universities and professional associations, under licence. The test every three months and the optional class happen there.">
+<title>Aude, where it goes</title>
+<meta name="description" content="After 2037 each reading opens a path: risk jobs, schools, gyms, health, other devices and agents. Your data leaves only when you authorise it.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
 <style>
-  /* rooms: 15 lit out of 600 */
-  .rooms { margin: clamp(40px, 6vw, 72px) auto 0; max-width: 620px; text-align: center; }
-  .rooms svg { display: block; width: 100%; height: auto; }
-  .rooms .cap { display: flex; justify-content: center; gap: 12px 36px; flex-wrap: wrap; margin-top: 20px; font-size: 16px; color: var(--aude-ink-soft); }
-  .rooms .cap b { color: var(--aude-ink); font-weight: 500; }
-  .rooms .cap i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
-  .rooms .cap .k1 { background: var(--aude-accent); }
-  .rooms .cap .k2 { background: var(--soft-fill); }
-  html.js .rooms .lit { opacity: 0; transition: opacity 1s .3s; }
-  html.js .rooms.in .lit { opacity: 1; }
-
-  /* hosts */
-  .hosts { list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); }
-  .hosts svg { display: block; width: 72px; height: 72px; margin-bottom: 18px; overflow: visible; }
-  .hosts b { display: block; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-  .hosts span { display: block; color: var(--aude-ink-soft); margin-top: 8px; max-width: 30ch; }
-  .ln { fill: none; stroke: var(--aude-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .fa { fill: var(--aude-accent); }
-  @media (max-width: 760px) { .hosts { grid-template-columns: minmax(0, 1fr); } }
-  .owned { margin-top: clamp(40px, 5vw, 56px); padding: 22px 26px; border-radius: 8px; background: var(--aude-surface); max-width: 62ch; }
-  .sec.white .owned { background: var(--aude-bg); }
-  .owned b { font-weight: 500; }
-
-  /* what a host gets */
-  .gets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 72px); margin-top: clamp(40px, 5vw, 64px); align-items: start; }
-  .gets .big-num { font-size: clamp(48px, 6vw, 80px); white-space: nowrap; }
-  .gets .big-num small { font-size: .4em; }
-  .gets p { color: var(--aude-ink-soft); margin-top: 10px; max-width: 34ch; }
-  .gets ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .gets li { position: relative; padding-left: 30px; }
-  .gets li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 6px; border-left: 2px solid var(--aude-accent); border-bottom: 2px solid var(--aude-accent); transform: rotate(-45deg); }
-  .tag { display: inline-block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--aude-highlight) 70%, var(--aude-ink)); margin-top: 10px; }
-  .assume { margin-top: 20px; font-size: 15px; color: var(--aude-ink-soft); max-width: 64ch; }
-  .assume .src { font-size: 13px; margin-left: 6px; }
-  @media (max-width: 760px) { .gets { grid-template-columns: minmax(0, 1fr); } }
-
-  /* the class, 45 minutes */
-  .class45 { margin-top: clamp(40px, 5vw, 64px); }
-  .class45 .bar { display: flex; height: 18px; border-radius: 6px; overflow: hidden; gap: 3px; }
-  .class45 .bar i { flex: var(--m) 1 0; background: var(--aude-accent); }
-  .class45 .bar i:nth-child(2) { background: var(--aude-highlight); }
-  .class45 .bar i:nth-child(3) { background: color-mix(in srgb, var(--aude-accent) 55%, var(--aude-bg)); }
-  .class45 .bar i:nth-child(4) { background: var(--aude-ink-soft); }
-  .class45 ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 40px); }
-  .class45 time { display: block; font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums; }
-  .class45 p { color: var(--aude-ink-soft); font-size: 16px; margin-top: 6px; }
-  .class45 .src { display: inline-block; margin-top: 6px; font-size: 13px; }
-  @media (max-width: 820px) { .class45 ol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  @media (max-width: 480px) { .class45 ol { grid-template-columns: minmax(0, 1fr); } }
-
-  /* the study */
-  .study .split { align-items: center; }
-  .study .limit { margin-top: 24px; padding-left: 18px; border-left: 3px solid var(--aude-highlight); max-width: 46ch; }
-  .study .src { display: inline-block; margin: 10px 12px 0 0; font-size: 13px; }
-  .test svg { display: block; width: min(300px, 100%); height: auto; margin: 0 auto; overflow: visible; }
-  .s-back { fill: var(--aude-bg); stroke: var(--aude-ink-soft); stroke-width: 1.4; }
-  .s-front { fill: var(--aude-surface); stroke: var(--aude-ink); stroke-width: 2.2; }
-  .s-line { stroke: var(--aude-line); stroke-width: 3; stroke-linecap: round; }
-  .test .cap { text-align: center; margin-top: 20px; color: var(--aude-ink-soft); }
-
-  /* the rule */
-  .rule-sec { background: var(--aude-bg); }
-  .rule-sec .msg.you { background: var(--aude-surface); }
-  .rule-sec .chat { margin-top: clamp(40px, 5vw, 56px); }
+  .map { margin: clamp(40px, 6vw, 72px) auto 0; max-width: 1080px; }
+  .map svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .map .mob { display: none; }
+  @media (max-width: 700px) { .map .wide { display: none; } .map .mob { display: block; } }
+  .map .ray { fill: none; stroke: var(--aude-accent); stroke-width: 2; stroke-linecap: round; }
+  .map .hub { fill: var(--aude-surface); stroke: var(--aude-accent); stroke-width: 3; }
+  .map .box { fill: var(--aude-surface); stroke: var(--aude-line); stroke-width: 1.5; }
+  .map .rd { font: 500 15px var(--aude-font-body); letter-spacing: .06em; text-transform: uppercase; fill: var(--aude-accent); }
+  .map .to { font: 500 22px var(--aude-font-body); fill: var(--aude-ink); }
+  .map .hl { font: 500 20px var(--aude-font-body); fill: var(--aude-ink); }
+  .map .mob .rd { font-size: 12px; }
+  .map .mob .to { font-size: 16px; }
+  .when { margin-top: 24px; color: var(--aude-ink-soft); }
+  .pays { list-style: none; padding: 0; margin: clamp(36px, 5vw, 56px) 0 0; border-top: 1px solid var(--aude-line); }
+  .pays li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px clamp(20px, 4vw, 56px); padding: 18px 0; border-bottom: 1px solid var(--aude-line); }
+  .pays b { font-weight: 500; }
+  .pays span { color: var(--aude-ink-soft); }
+  @media (max-width: 640px) { .pays li { grid-template-columns: minmax(0, 1fr); } }
+  .vh { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 72px); margin-top: clamp(36px, 5vw, 56px); }
+  .vh h3 { margin: 0 0 10px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; }
+  .vh p { color: var(--aude-ink-soft); max-width: 40ch; }
+  @media (max-width: 760px) { .vh { grid-template-columns: minmax(0, 1fr); } }
+  .sec.green h2 { max-width: 20ch; }
 </style>
 </head>
 <body>
@@ -100,10 +59,6 @@
       <path d="M112.5 75 A104 104 0 0 1 135.6 115" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" filter="url(#soften)"/>
       <circle cx="139.2" cy="150" r="2.6" style="fill: var(--aude-highlight)"/>
     </symbol>
-    <!-- dot field for the rooms -->
-    <pattern id="dotAcc20" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="7" style="fill: var(--aude-accent)"/></pattern>
-    <pattern id="dotSoft20" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="7" style="fill: var(--soft-fill)"/></pattern>
-    <pattern id="dotAcc10" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" style="fill: var(--aude-accent)"/></pattern>
   </defs>
 </svg>
 
@@ -136,107 +91,73 @@
 
 <main>
 
-  <!-- the network -->
   <section class="page-hero">
     <div class="wrap">
-      <h1>Aude rooms sit inside places that already exist.</h1>
-      <p class="lede">A room is where you take the test every three months and the optional class, with a certified coach. Rooms sit inside gyms, universities and professional associations, under licence.</p>
-      <figure class="rooms" data-reveal>
-        <svg viewBox="0 0 600 400" role="img" aria-label="600 dots for the rooms planned by 2040. 15 are lit for 2035.">
-          <rect x="0" y="0" width="600" height="400" fill="url(#dotSoft20)"/>
-          <g class="lit">
-            <rect x="0" y="0" width="300" height="20" fill="url(#dotAcc20)"/>
-          </g>
-        </svg>
-        <div class="cap">
-          <span><i class="k1"></i><b>15 rooms</b> in São Paulo, 2035</span>
-          <span><i class="k2"></i><b>about 600</b> in the 2040 plan</span>
-        </div>
+      <h1>Each reading opens a path.</h1>
+      <figure class="map" data-reveal>
+          <svg class="wide" viewBox="0 0 1000 560" role="img" aria-label="The reading at the centre with six paths: fatigue to risk jobs, attention to students and schools, reasoning to group training in gyms, sleep and history to doctors, health plans and drug trials, other devices measuring the Aude way, and agents consulting the reading the person allows.">
+          <path class="ray" d="M500 280 L300 110"/>
+          <path class="ray" d="M500 280 L300 300"/>
+          <path class="ray" d="M500 280 L300 490"/>
+          <path class="ray" d="M500 280 L700 110"/>
+          <path class="ray" d="M500 280 L700 300"/>
+          <path class="ray" d="M500 280 L700 490"/>
+          <circle class="hub" cx="500" cy="280" r="96"/><use href="#piece" x="478" y="214" width="44" height="88"/><text class="hl" x="500" y="336" text-anchor="middle">Your reading</text>
+          <rect class="box" x="40" y="60" width="260" height="100" rx="10"/><text class="rd" x="60" y="90">Fatigue</text><text class="to" x="60" y="120">Risk jobs</text>
+          <text class="to" x="60" y="146" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">drivers, pilots, surgeons</text>
+          <rect class="box" x="40" y="250" width="260" height="100" rx="10"/><text class="rd" x="60" y="280">Attention</text><text class="to" x="60" y="310">Students and schools</text>
+          <rect class="box" x="40" y="440" width="260" height="100" rx="10"/><text class="rd" x="60" y="470">Reasoning</text><text class="to" x="60" y="500">Group training</text>
+          <text class="to" x="60" y="526" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">in gyms that exist</text>
+          <rect class="box" x="700" y="60" width="260" height="100" rx="10"/><text class="rd" x="720" y="90">Sleep and history</text><text class="to" x="720" y="120">Doctors, health plans</text>
+          <text class="to" x="720" y="146" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">and drug trials</text>
+          <rect class="box" x="700" y="250" width="260" height="100" rx="10"/><text class="rd" x="720" y="280">Other devices</text><text class="to" x="720" y="310">Earbuds and glasses</text>
+          <text class="to" x="720" y="336" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">measure the Aude way</text>
+          <rect class="box" x="700" y="440" width="260" height="100" rx="10"/><text class="rd" x="720" y="470">Your agent</text><text class="to" x="720" y="500">Agents consult</text>
+          <text class="to" x="720" y="526" style="fill: var(--aude-ink-soft); font-weight: 400; font-size: 18px">the reading you allow</text>
+          </svg>
+          <svg class="mob" viewBox="0 0 400 600" aria-hidden="true">
+          <path class="ray" d="M200 200 V530 M190 275 H210 M190 400 H210 M190 525 H210"/>
+          <circle class="hub" cx="200" cy="110" r="90"/><use href="#piece" x="180" y="50" width="40" height="80"/><text class="hl" x="200" y="164" text-anchor="middle" style="font-size:17px">Your reading</text>
+          <rect class="box" x="10" y="230" width="180" height="90" rx="10"/><text class="rd" x="24" y="264">Fatigue</text><text class="to" x="24" y="294">Risk jobs</text>
+          <rect class="box" x="210" y="230" width="180" height="90" rx="10"/><text class="rd" x="224" y="264">Attention</text><text class="to" x="224" y="294">Schools</text>
+          <rect class="box" x="10" y="355" width="180" height="90" rx="10"/><text class="rd" x="24" y="389">Reasoning</text><text class="to" x="24" y="419">Gyms</text>
+          <rect class="box" x="210" y="355" width="180" height="90" rx="10"/><text class="rd" x="224" y="389">Sleep, history</text><text class="to" x="224" y="419">Health</text>
+          <rect class="box" x="10" y="480" width="180" height="90" rx="10"/><text class="rd" x="24" y="514">Other devices</text><text class="to" x="24" y="544">Earbuds, glasses</text>
+          <rect class="box" x="210" y="480" width="180" height="90" rx="10"/><text class="rd" x="224" y="514">Your agent</text><text class="to" x="224" y="544">Agents</text>
+          </svg>
       </figure>
+      <p class="when">All of these come after 2037. Until then Aude sells to one customer: you.</p>
     </div>
   </section>
 
-  <!-- who hosts -->
+  <section class="sec green">
+    <div class="wrap">
+      <h2>Your data is yours.</h2>
+      <p class="lede">It leaves only when you authorise it, to whom you choose. Aude never sells one person&rsquo;s data.</p>
+    </div>
+  </section>
+
   <section class="sec white">
     <div class="wrap">
-      <h2>Who hosts a room.</h2>
-      <ul class="hosts">
-        <li>
-          <svg viewBox="0 0 72 72" aria-hidden="true"><path class="ln" d="M8 30 H64 M14 30 V62 H58 V30 M6 30 L36 10 L66 30"/><path class="ln" d="M24 46 H48 M20 42 V50 M52 42 V50"/></svg>
-          <b>Gyms</b><span>The class fills hours the floor already has, with members who already come.</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 72 72" aria-hidden="true"><path class="ln" d="M6 26 L36 10 L66 26 Z M12 30 V58 M26 30 V58 M46 30 V58 M60 30 V58 M6 62 H66"/></svg>
-          <b>Universities</b><span>A room on campus for staff, alumni and the city around it.</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 72 72" aria-hidden="true"><path class="ln" d="M36 10 V62 M14 62 H58 M12 22 H60 M12 22 L4 42 H20 Z M60 22 L52 42 H68 Z"/></svg>
-          <b>Professional associations</b><span>For members who want the class next to their own profession: lawyers, doctors, engineers.</span>
-        </li>
+      <h2>Who pays in each path.</h2>
+      <ul class="pays">
+        <li><b>Risk jobs</b><span>The operator pays for fatigue alerts its people authorise. WHOOP already sells to teams.</span></li>
+        <li><b>Students and schools</b><span>The school pays, and the student keeps the reading.</span></li>
+        <li><b>Group training</b><span>A gym pays a licence to run Aude training with a coach. Les Mills licenses its classes to gyms.</span></li>
+        <li><b>Doctors, health plans, drug trials</b><span>They pay for the years of history a person shares. Trials already buy measures of thinking from Cogstate.</span></li>
+        <li><b>Other devices</b><span>Earbud and glasses makers pay to measure in the Aude standard. Neurable puts its sensors in other brands&rsquo; headphones.</span></li>
+        <li><b>Agents</b><span>Agent makers pay for the reading a person allows them to see.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- what a host gets, what a host never sees -->
   <section class="sec">
     <div class="wrap">
-      <h2>What a host gets.</h2>
-      <div class="gets">
-        <div>
-          <div class="big-num">US$ 18,000 <small>a month</small></div>
-          <p>for a room with 400 class members, 25 classes of 16 a week: 400 &times; US$ 45.</p>
-          <span class="tag">Assumption</span>
-        </div>
-        <ul>
-          <li>US$ 45 of each member&rsquo;s US$ 89 a month</li>
-          <li>The class plan and the test, from Aude</li>
-          <li>A coach certified by Aude</li>
-        </ul>
+      <h2>What Aude makes, and how it spreads.</h2>
+      <div class="vh">
+        <div><h3>Makes and buys</h3><p>Aude makes the algorithm, the standard and the studies. It buys the sensor.</p></div>
+        <div><h3>Spreads</h3><p>From adults who work with an agent to students and people over 50. From behind the ear to the earbud and the arm of the glasses.</p></div>
       </div>
-      <p class="assume">Of the US$ 89, US$ 29 is the membership and Aude keeps US$ 15 for the method and the coach certification.</p>
-    </div>
-  </section>
-
-  <section class="agent rule-sec">
-    <div class="wrap">
-      <h2>What a host never sees: your numbers.</h2>
-      <div class="chat" data-reveal>
-        <p class="msg you">Can the host see my Form?</p>
-        <div class="slot">
-          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p class="msg bot">No. The room sees that you booked a class. Your Form, Rest and Load stay with you.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- the class -->
-  <section class="sec white">
-    <div class="wrap">
-      <h2>The class is optional.</h2>
-      <p class="lede">US$ 89 a month adds a 45-minute class each week in an Aude room, with a coach and up to 16 people. It is for people who want to train with others.</p>
-    </div>
-  </section>
-
-  <!-- the test -->
-  <section class="sec study">
-    <div class="wrap split">
-      <div>
-        <h2>Every three months, the test.</h2>
-        <p class="lede">45 minutes on tasks you never trained, in an Aude room with a coach present and the piece on. Where no room is open yet, you take it at home with the piece on.</p>
-        <p class="limit">Aude promises the measure. It makes no promise of more intelligence.</p>
-      </div>
-      <figure class="test" data-reveal>
-        <svg viewBox="20 0 230 240" role="img" aria-label="A stack of test sheets">
-          <rect class="s-back" x="82" y="14" width="150" height="200" rx="6" transform="rotate(7 157 114)"/>
-          <rect class="s-back" x="70" y="18" width="150" height="200" rx="6" transform="rotate(3 145 118)"/>
-          <rect class="s-front" x="56" y="22" width="150" height="200" rx="6"/>
-          <path class="s-line" d="M76 48 H150 M76 80 H186 M76 100 H178 M76 120 H186 M76 152 H170 M76 172 H186 M76 192 H140"/>
-        </svg>
-        <p class="cap">45 minutes, every three months</p>
-      </figure>
-    </div>
-    <div class="wrap">
       <div class="next"><a href="membership.html">&larr; Membership</a><a href="business.html">The business &rarr;</a></div>
     </div>
   </section>
@@ -250,7 +171,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html" aria-current="page">Where to train</a></li>
+      <li><a href="beyond.html" aria-current="page">Where it goes</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>

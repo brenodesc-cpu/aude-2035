@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aude, the app</title>
-<meta name="description" content="A working prototype of the Aude app: Marina's three numbers, her training week, her agent, and her class.">
+<meta name="description" content="A working prototype of the Aude app: how Marina's mind did yesterday, what her agent arranged for today, her training and her progress.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js"); if (/[?&]tall\b/.test(location.search)) document.documentElement.classList.add("tall");</script>
 <style>
   /* opening and phone share one screen: words on the left, the app on the right */
   .proto { padding: clamp(32px, 6vh, 72px) 0 clamp(72px, 10vw, 128px); background: radial-gradient(50% 60% at 66% 40%, var(--aude-surface) 0%, var(--aude-bg) 72%); }
@@ -15,13 +15,13 @@
   .proto h1 { font-size: clamp(42px, 6vw, 84px); max-width: 9ch; }
   .proto .lede { margin-top: 20px; max-width: 26ch; }
   .proto .switch { justify-content: flex-start; margin: 36px 0 0; }
+  .cap { margin-top: 18px; min-height: 2.8em; max-width: 30ch; font-size: 16px; line-height: 1.4; color: var(--aude-ink-soft); }
   @media (max-width: 860px) {
     .proto .stage { grid-template-columns: minmax(0, 1fr); text-align: center; }
-    .proto h1, .proto .lede { margin-left: auto; margin-right: auto; max-width: 14ch; }
-    .proto .lede { max-width: 30ch; }
+    .proto h1, .proto .lede, .cap { margin-left: auto; margin-right: auto; max-width: 14ch; }
+    .proto .lede, .cap { max-width: 30ch; }
     .proto .switch { justify-content: center; margin-bottom: 8px; }
   }
-  /* the three screens */
   .switch { display: flex; }
   .switch [role="tablist"] { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--aude-surface); box-shadow: 0 1px 0 var(--aude-line), 0 18px 40px -30px color-mix(in srgb, var(--aude-ink) 40%, transparent); }
   .switch button { border: 0; background: transparent; color: var(--aude-ink-soft); font: 500 15px/1 var(--aude-font-body); min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; transition: background-color .3s, color .3s; }
@@ -42,7 +42,6 @@
     transition: background-color .5s, color .5s;
   }
   .screen.dark { background: color-mix(in srgb, var(--aude-accent) 52%, var(--aude-ink)); color: var(--aude-accent-ink); }
-  .screen.chalk { background: var(--aude-bg); }
   .island { position: absolute; top: 11px; left: 50%; width: 30%; height: 25px; transform: translateX(-50%); background: var(--aude-ink); border-radius: 99px; z-index: 3; }
   .status { flex: none; display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 4px 26px 0 30px; font: 600 14px/1 var(--aude-font-body); letter-spacing: -0.01em; }
   .status svg { width: 24px; height: 12px; }
@@ -51,175 +50,158 @@
   .view { display: none; flex: 1; min-height: 0; flex-direction: column; }
   .view.on { display: flex; animation: view-in .45s var(--ease) both; }
   @keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; padding: 6px 5.4cqi 7cqi; }
   .scroll::-webkit-scrollbar { display: none; }
   .screen button { font-family: var(--aude-font-body); color: inherit; }
+  /* ?tall shows the whole screen without inner scrolling, for review captures */
+  html.tall .phone { aspect-ratio: auto; }
+  html.tall .screen { height: auto; }
+  html.tall .scroll { overflow: visible; }
 
-  /* morning */
-  #v-today .scroll { padding: 6px 6cqi 7cqi; }
-  .m-top { display: flex; justify-content: space-between; align-items: center; font-size: 3.9cqi; color: var(--aude-ink-soft); }
+  /* shared bits */
+  .m-top { display: flex; justify-content: space-between; align-items: center; font-size: 3.6cqi; color: var(--aude-ink-soft); }
   .sync { display: inline-flex; align-items: center; gap: 1.6cqi; }
   .sync svg { width: 2.6cqi; height: 5.2cqi; overflow: visible; transform: rotate(6deg); }
-  .hi { font-size: 7.6cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 3cqi; }
-  .plan-tag { font-size: 3.9cqi; color: var(--aude-ink-soft); margin-top: 1cqi; }
-  .seg { display: flex; gap: 1.5cqi; margin-top: 5cqi; padding: 1.2cqi; border-radius: 99px; background: var(--aude-bg); }
-  .seg button { flex: 1; border: 0; background: transparent; border-radius: 99px; min-height: 9.6cqi; font-size: 4.1cqi; font-weight: 500; color: var(--aude-ink-soft); cursor: pointer; transition: background-color .3s, color .3s; }
-  .seg button[aria-pressed="true"] { background: var(--aude-surface); color: var(--aude-ink); box-shadow: 0 1px 2px color-mix(in srgb, var(--aude-ink) 14%, transparent); }
-  .readings { display: grid; margin-top: 5cqi; }
-  .rd { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 3cqi; opacity: 0; transform: translateY(10px); transition: opacity .45s, transform .6s var(--ease); pointer-events: none; }
-  .rd.on { opacity: 1; transform: none; pointer-events: auto; }
-  .ring { position: relative; width: 56cqi; aspect-ratio: 1; display: grid; place-items: center; }
-  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .ring .track { fill: none; stroke: var(--aude-line); stroke-width: 5; }
-  .ring .arc { fill: none; stroke: var(--aude-accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.3s var(--ease) .1s; }
-  .rd.on .ring .arc { stroke-dashoffset: var(--off); }
-  .ring-in { text-align: center; }
-  .num { font-size: 19cqi; font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
-  .num small { font-size: .42em; letter-spacing: -0.02em; margin-left: .06em; }
-  .ring-in span { display: block; font-size: 3.6cqi; color: var(--aude-ink-soft); margin-top: 1.4cqi; }
-  .rd .note { font-size: 3.8cqi; color: var(--aude-ink-soft); text-align: center; }
-  .week { width: 50cqi; height: auto; }
-  .week .bar { fill: color-mix(in srgb, var(--aude-accent) 22%, var(--aude-surface)); }
-  .week .bar.last { fill: var(--aude-accent); }
-  .week .avg { stroke: var(--aude-highlight); stroke-width: 1.2; stroke-dasharray: 2 2.5; }
-  .form-box { height: 56cqi; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6cqi; }
-  .form-box .num { font-size: 21cqi; }
-  .yours { margin-top: 5cqi; padding: 3.4cqi 4.6cqi; border-radius: 6cqi; border: 1px solid var(--aude-line); font-size: 3.7cqi; line-height: 1.4; color: var(--aude-ink-soft); }
-  .yours b { color: var(--aude-accent); font-weight: 600; }
-  .box { margin-top: 5cqi; padding: 4.6cqi 4.6cqi 2cqi; border-radius: 6cqi; background: var(--aude-bg); }
-  .box h3 { margin: 0 0 1cqi; font-size: 4.4cqi; font-weight: 500; letter-spacing: -0.01em; }
-  .todo { display: flex; width: 100%; gap: 3cqi; align-items: flex-start; text-align: left; padding: 3.2cqi 0; border: 0; border-top: 1px solid var(--aude-line); background: transparent; cursor: pointer; }
-  .todo:first-of-type { border-top: 0; }
-  .todo[disabled] { cursor: default; }
-  .check { flex: none; width: 6.4cqi; height: 6.4cqi; margin-top: .4cqi; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--aude-ink-soft) 50%, transparent); display: grid; place-items: center; transition: background-color .3s, border-color .3s; }
-  .check svg { width: 3.4cqi; height: 3.4cqi; fill: none; stroke: var(--aude-accent-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .4s var(--ease) .05s; }
-  .todo.done .check { background: var(--aude-accent); border-color: var(--aude-accent); }
-  .todo.done .check svg { stroke-dashoffset: 0; }
-  .tx { flex: 1; min-width: 0; }
-  .tx b { display: block; font-size: 4.1cqi; font-weight: 500; line-height: 1.3; }
-  .tx small { display: block; font-size: 3.5cqi; color: var(--aude-ink-soft); line-height: 1.35; margin-top: .6cqi; }
-  .todo.done .tx b { color: var(--aude-ink-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
-  .todo[disabled] .tx b { color: var(--aude-ink-soft); }
-  .plus { flex: none; font-size: 3.5cqi; font-weight: 500; color: var(--aude-accent); padding: .4cqi 2cqi; border-radius: 99px; background: color-mix(in srgb, var(--aude-accent) 10%, var(--aude-surface)); }
-  .todo[disabled] .plus { visibility: hidden; }
-  .gym-tag { display: inline-block; font-size: 3cqi; font-weight: 500; padding: .3cqi 1.6cqi; margin-left: 1cqi; border-radius: 99px; vertical-align: .3cqi; background: var(--aude-ink); color: var(--aude-bg); text-decoration: none; }
-  .today { padding-bottom: 4.6cqi; }
-  .today .row { display: flex; justify-content: space-between; align-items: baseline; }
-  .today .row b { font-size: 8cqi; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .meter { position: relative; height: 2.4cqi; border-radius: 99px; background: var(--aude-line); margin-top: 3cqi; }
-  .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: var(--aude-accent); transition: width .9s var(--ease); }
-  .meter .avg { position: absolute; top: -1.2cqi; bottom: -1.2cqi; width: 2px; border-radius: 2px; background: var(--aude-highlight); }
-  .today small { display: block; font-size: 3.5cqi; color: var(--aude-ink-soft); margin-top: 2cqi; }
+  .hi { font-size: 7cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 3cqi; }
+  .sub { font-size: 3.6cqi; color: var(--aude-ink-soft); margin-top: 1cqi; }
+  .lbl { font-size: 3.3cqi; color: var(--aude-ink-soft); }
+  .box { margin-top: 3.6cqi; padding: 4cqi; border-radius: 5cqi; background: var(--aude-bg); }
+  .box h3 { margin: 0; font-size: 4cqi; font-weight: 500; letter-spacing: -0.01em; }
+  .bn { font-size: 8.4cqi; font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .bn small { font-size: .5em; letter-spacing: -0.01em; margin: 0 .45em 0 .1em; }
+  .vs { font-size: 3.1cqi; color: var(--aude-ink-soft); line-height: 1.3; }
+  .vs b { color: var(--aude-ink); font-weight: 500; }
+  .down { color: color-mix(in srgb, var(--aude-highlight) 70%, var(--aude-ink)) !important; }
+  .flag { display: inline-block; font-size: 2.8cqi; font-weight: 600; padding: .5cqi 1.6cqi; border-radius: 99px; background: var(--aude-highlight); color: var(--aude-ink); vertical-align: .3cqi; }
 
-  /* her agent */
-  .a-head { flex: none; display: flex; align-items: center; gap: 3cqi; padding: 2cqi 6cqi 4cqi; border-bottom: 1px solid var(--aude-line); }
-  .av { flex: none; width: 10cqi; height: 10cqi; border-radius: 50%; background: var(--aude-ink); display: grid; place-items: center; }
-  .av i { width: 3cqi; height: 3cqi; border-radius: 50%; background: var(--aude-bg); animation: breathe 3.6s ease-in-out infinite; }
+  /* MIND: four tiles */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqi; margin-top: 4cqi; }
+  .tile { padding: 3.4cqi 3.4cqi 3cqi; border-radius: 4.6cqi; background: var(--aude-bg); display: flex; flex-direction: column; gap: 1.6cqi; min-width: 0; }
+  .tile .lbl { font-weight: 500; color: var(--aude-ink); }
+  .tile svg { display: block; width: 100%; height: auto; }
+  .bars rect { fill: color-mix(in srgb, var(--aude-accent) 24%, var(--aude-surface)); }
+  .bars rect.last { fill: var(--aude-accent); }
+  .bars line { stroke: var(--aude-highlight); stroke-width: 1.2; stroke-dasharray: 2 2.5; }
+  .ticks { display: flex; justify-content: space-between; font-size: 2.6cqi; color: var(--aude-ink-soft); margin-top: -.6cqi; }
+  .small2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqi; margin-top: 2.4cqi; }
+  .small2 div { padding: 2.6cqi 3.4cqi; border-radius: 4cqi; border: 1px solid var(--aude-line); }
+  .small2 b { display: block; font-size: 4.4cqi; font-weight: 500; letter-spacing: -0.02em; margin-top: .6cqi; }
+  .found { margin-top: 3.6cqi; padding: 4cqi; border-radius: 5cqi; background: var(--aude-accent); color: var(--aude-accent-ink); }
+  .found .lbl { color: color-mix(in srgb, var(--aude-accent-ink) 72%, transparent); }
+  .found p { margin: 1.2cqi 0 0; font-size: 4.3cqi; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  .pair { display: grid; gap: 1.6cqi; margin-top: 3.4cqi; font-size: 3.1cqi; }
+  .pair div { display: grid; grid-template-columns: 17cqi 1fr 11cqi; align-items: center; gap: 2cqi; }
+  .pair i { display: block; height: 3cqi; border-radius: 99px; background: var(--aude-accent-ink); }
+  .pair .half i { background: var(--aude-highlight); }
+  .pair span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .found .go { display: inline-block; margin-top: 3.4cqi; font-size: 3.4cqi; font-weight: 500; color: var(--aude-accent-ink); background: color-mix(in srgb, var(--aude-accent-ink) 14%, transparent); border: 0; border-radius: 99px; padding: 1.8cqi 3.4cqi; cursor: pointer; }
+
+  /* TODAY: recommendation, then what the agent did */
+  .rec { margin-top: 3.6cqi; border-radius: 5cqi; background: var(--aude-bg); overflow: hidden; }
+  .r-say { position: relative; display: flex; gap: 2.4cqi; padding: 3.6cqi 4cqi 3cqi; margin: 0; }
+  .r-say svg { flex: none; width: 2.6cqi; height: 5.4cqi; margin-top: .2cqi; }
+  .r-say b { font-size: 3.9cqi; font-weight: 500; line-height: 1.32; }
+  .r-act { position: relative; display: flex; align-items: center; gap: 2.4cqi; padding: 3cqi 3.4cqi 3cqi 4cqi; background: color-mix(in srgb, var(--aude-accent) 10%, var(--aude-surface)); transition: background-color .4s; }
+  .r-act::before { content: ""; position: absolute; left: calc(5.6cqi - 1px); top: -2.6cqi; height: 2.6cqi; border-left: 2px solid var(--aude-accent); }
+  .r-act::after { content: ""; position: absolute; left: calc(5.6cqi - 1.4cqi); top: -.2cqi; border: 1.4cqi solid transparent; border-top-color: var(--aude-accent); border-bottom: 0; }
+  .av { flex: none; width: 6.4cqi; height: 6.4cqi; border-radius: 50%; background: var(--aude-ink); display: grid; place-items: center; margin-left: -1.6cqi; }
+  .av i { width: 2cqi; height: 2cqi; border-radius: 50%; background: var(--aude-bg); animation: breathe 3.6s ease-in-out infinite; }
   @keyframes breathe { 0%, 100% { transform: scale(.75); opacity: .7; } 50% { transform: scale(1.1); opacity: 1; } }
-  .a-head b { display: block; font-size: 4.3cqi; font-weight: 500; }
-  .a-head span { display: block; font-size: 3.4cqi; color: var(--aude-ink-soft); }
-  .a-chat { display: flex; flex-direction: column; gap: 2.4cqi; padding: 5cqi 5cqi 3cqi; }
-  .b { max-width: 84%; padding: 3cqi 4.2cqi; font-size: 4cqi; line-height: 1.4; opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .4s, transform .5s var(--ease); }
-  .b.in { opacity: 1; transform: none; }
-  .b.me { align-self: flex-end; background: var(--aude-surface); border-radius: 5cqi 5cqi 1.4cqi 5cqi; transform-origin: right bottom; }
-  .b.bot { align-self: flex-start; background: var(--aude-accent); color: var(--aude-accent-ink); border-radius: 5cqi 5cqi 5cqi 1.4cqi; transform-origin: left bottom; }
-  .b.dots { align-self: flex-start; display: flex; gap: 1.4cqi; padding: 4cqi 4.2cqi; background: color-mix(in srgb, var(--aude-accent) 12%, var(--aude-surface)); border-radius: 5cqi 5cqi 5cqi 1.4cqi; }
-  .b.dots i { width: 1.7cqi; height: 1.7cqi; border-radius: 50%; background: var(--aude-accent); animation: dot 1.2s ease-in-out infinite; }
-  .b.dots i:nth-child(2) { animation-delay: .15s; }
-  .b.dots i:nth-child(3) { animation-delay: .3s; }
-  @keyframes dot { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
-  .b.perm { align-self: stretch; max-width: none; background: var(--aude-surface); border-radius: 5cqi; box-shadow: 0 1px 0 var(--aude-line), 0 14px 30px -22px color-mix(in srgb, var(--aude-ink) 45%, transparent); }
-  .perm .pt { display: flex; align-items: center; gap: 2cqi; font-weight: 500; }
-  .perm .pt svg { width: 2.4cqi; height: 5.6cqi; flex: none; }
-  .perm .pd { color: var(--aude-ink-soft); font-size: 3.7cqi; margin-top: 1cqi; }
-  .perm .row { display: flex; gap: 2cqi; margin-top: 3cqi; }
-  .perm .row button { flex: 1; min-height: 10cqi; border-radius: 99px; font-size: 3.8cqi; font-weight: 500; cursor: pointer; }
-  .perm .yes { border: 0; background: var(--aude-accent); color: var(--aude-accent-ink) !important; }
-  .perm .no { border: 1px solid color-mix(in srgb, var(--aude-ink) 20%, transparent); background: transparent; }
-  .perm .done { font-size: 3.6cqi; font-weight: 500; color: var(--aude-accent); }
-  .perm .done.off { color: var(--aude-ink-soft); }
-  .chips { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1.8cqi; padding: 3cqi 5cqi 6cqi; border-top: 1px solid var(--aude-line); min-height: 18cqi; }
-  .chips button { max-width: 100%; border: 1px solid color-mix(in srgb, var(--aude-accent) 40%, transparent); background: var(--aude-surface); border-radius: 99px; padding: 2.2cqi 4cqi; font-size: 3.7cqi; text-align: right; cursor: pointer; transition: border-color .25s, background-color .25s; }
-  .chips button:hover { border-color: var(--aude-accent); background: color-mix(in srgb, var(--aude-accent) 6%, var(--aude-surface)); }
+  .r-act .tx { flex: 1; min-width: 0; }
+  .r-act small { display: block; font-size: 2.9cqi; color: var(--aude-ink-soft); }
+  .r-act p { margin: .4cqi 0 0; font-size: 3.6cqi; line-height: 1.3; font-weight: 500; }
+  .r-act s { color: var(--aude-ink-soft); font-weight: 400; }
+  .undo { flex: none; border: 1px solid color-mix(in srgb, var(--aude-ink) 18%, transparent); background: var(--aude-surface); border-radius: 99px; min-height: 7.4cqi; padding: 0 2.8cqi; font-size: 3cqi; font-weight: 500; cursor: pointer; }
+  .rec.off .r-act { background: transparent; }
+  .rec.off .r-act p { color: var(--aude-ink-soft); font-weight: 400; }
+  .rec.off .av { background: color-mix(in srgb, var(--aude-ink) 30%, transparent); }
+  .dayline { margin-top: 4.4cqi; }
+  .dayline svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .dayline .base { stroke: var(--aude-line); stroke-width: 6; stroke-linecap: round; }
+  .dayline .blk { transition: x .7s var(--ease), opacity .4s; }
+  .dayline text { font: 500 7px var(--aude-font-body); fill: var(--aude-ink-soft); }
+  .allowed { margin-top: 3.4cqi; font-size: 3cqi; color: var(--aude-ink-soft); line-height: 1.4; }
+  .allowed b { color: var(--aude-ink); font-weight: 500; }
 
-  /* check result */
-  .ck { display: flex; gap: 3cqi; align-items: flex-start; padding: 3.2cqi 0; border-top: 1px solid var(--aude-line); }
-  .ck:first-of-type { border-top: 0; }
-  .ck .tx b { text-decoration: none; }
-  .marks { flex: none; display: flex; gap: 1cqi; margin-top: .4cqi; }
-  .mk { width: 5.6cqi; height: 5.6cqi; border-radius: 50%; display: grid; place-items: center; font-size: 3.4cqi; font-weight: 600; line-height: 1; }
-  .mk.r { background: var(--aude-accent); color: var(--aude-accent-ink); }
-  .mk.w { background: transparent; color: var(--aude-ink); box-shadow: inset 0 0 0 1.5px var(--aude-highlight); }
-  .ck-foot { font-size: 3.3cqi; color: var(--aude-ink-soft); line-height: 1.4; margin: 1cqi 0 2.6cqi; }
-  .split3 { display: flex; gap: 2cqi; width: 60cqi; }
-  .split3 div { flex: 1; text-align: center; font-size: 3.3cqi; color: var(--aude-ink-soft); }
-  .split3 b { display: block; font-size: 6cqi; font-weight: 500; color: var(--aude-ink); letter-spacing: -0.03em; }
+  /* TRAINING */
+  .caps { margin-top: 3.4cqi; display: grid; gap: 0; }
+  .capr { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1cqi 2cqi; padding: 2.4cqi 0; border-top: 1px solid var(--aude-line); }
+  .capr:first-child { border-top: 0; }
+  .capr > span { font-size: 3.6cqi; }
+  .capr > b { font-size: 3.8cqi; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .lv { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(10, 1fr); gap: .8cqi; }
+  .lv i { height: 1.8cqi; border-radius: 99px; background: var(--aude-line); }
+  .lv i.f { background: var(--aude-accent); }
+  .capr.weak .lv i.f { background: var(--aude-highlight); }
+  .sess { margin-top: 3.6cqi; padding: 4cqi; border-radius: 5cqi; background: var(--aude-ink); color: var(--aude-bg); }
+  .sess .lbl { color: color-mix(in srgb, var(--aude-bg) 65%, transparent); }
+  .sess h3 { margin: 1cqi 0 0; font-size: 5.2cqi; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+  .steps { display: flex; gap: 1.4cqi; margin-top: 3cqi; font-size: 3.1cqi; }
+  .steps span { padding: 1.2cqi 2.4cqi; border-radius: 99px; background: color-mix(in srgb, var(--aude-bg) 14%, transparent); }
+  .sess .row { display: flex; justify-content: space-between; align-items: center; margin-top: 3.6cqi; }
+  .sess .row small { font-size: 3.1cqi; color: color-mix(in srgb, var(--aude-bg) 70%, transparent); }
+  .start { border: 0; border-radius: 99px; min-height: 9cqi; padding: 0 4.4cqi; font-size: 3.6cqi; font-weight: 500; cursor: pointer; background: var(--aude-bg); color: var(--aude-ink) !important; }
+  .wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.2cqi; margin-top: 3cqi; text-align: center; font-size: 2.8cqi; color: var(--aude-ink-soft); }
+  .wk i { display: block; height: 9cqi; margin-top: 1cqi; border-radius: 2.4cqi; background: var(--aude-line); font: 500 2.6cqi/9cqi var(--aude-font-body); font-style: normal; color: var(--aude-ink); }
+  .wk i.d { background: color-mix(in srgb, var(--aude-accent) 22%, var(--aude-surface)); }
+  .wk i.t { background: var(--aude-highlight); }
 
-  /* week */
-  #v-week .scroll { padding: 6px 6cqi 7cqi; }
-  .wk-h { font-size: 7cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 2cqi; }
-  .days { margin-top: 4cqi; display: grid; gap: 1.4cqi; }
-  .day { display: grid; grid-template-columns: 9cqi minmax(0, 1fr); align-items: center; gap: 2cqi; }
-  .day > span { font-size: 3.5cqi; color: var(--aude-ink-soft); }
-  .day.now > span { color: var(--aude-ink); font-weight: 600; }
-  .pills { display: flex; flex-wrap: wrap; gap: 1.2cqi; min-height: 6.4cqi; }
-  .pill { font-size: 3.2cqi; font-weight: 500; padding: 1.2cqi 2.4cqi; border-radius: 99px; line-height: 1; white-space: nowrap; }
-  .pill.ex { background: color-mix(in srgb, var(--aude-accent) 14%, var(--aude-surface)); color: var(--aude-accent); }
-  .pill.pr { background: color-mix(in srgb, var(--aude-highlight) 26%, var(--aude-surface)); color: var(--aude-ink); }
-  .pill.cl { background: var(--aude-ink); color: var(--aude-bg); }
-  .pill.done { opacity: .5; text-decoration: line-through; text-decoration-thickness: 1px; }
-  .pill.off { font-weight: 400; color: var(--aude-ink-soft); padding-left: 0; }
-  .blocks { display: flex; gap: 1cqi; margin: 3cqi 0 2cqi; }
-  .blocks span { height: 2.4cqi; border-radius: 99px; }
-  .blocks .b1 { background: var(--aude-accent); }
-  .blocks .b2 { background: color-mix(in srgb, var(--aude-accent) 45%, var(--aude-surface)); }
-  .blocks .b3 { background: var(--aude-highlight); }
-  .blocks .b4 { background: color-mix(in srgb, var(--aude-ink) 55%, var(--aude-surface)); }
-  .bl { list-style: none; padding: 0; margin: 0 0 2.6cqi; display: grid; gap: 1.8cqi; font-size: 3.4cqi; line-height: 1.35; color: var(--aude-ink-soft); }
-  .bl li { display: grid; grid-template-columns: 13cqi minmax(0, 1fr); gap: 1.6cqi; }
-  .bl b { font-weight: 500; color: var(--aude-ink); font-variant-numeric: tabular-nums; }
-  .prog { height: 2.4cqi; border-radius: 99px; background: var(--aude-line); margin: 2.6cqi 0 1.6cqi; overflow: hidden; }
-  .prog i { display: block; height: 100%; width: 50%; background: var(--aude-accent); border-radius: 99px; }
-  .box p.t { margin: 0 0 2.6cqi; font-size: 3.5cqi; line-height: 1.4; color: var(--aude-ink-soft); }
-  .box p.t b { color: var(--aude-ink); font-weight: 500; }
-  .room { display: flex; align-items: center; gap: 2.4cqi; padding: 2.8cqi 0; border-top: 1px solid var(--aude-line); }
-  .room:first-of-type { border-top: 0; }
-  .room .tx b { font-size: 3.9cqi; }
-  .room button { flex: none; border: 1px solid color-mix(in srgb, var(--aude-accent) 45%, transparent); background: var(--aude-surface); color: var(--aude-accent) !important; border-radius: 99px; min-height: 8cqi; padding: 0 3cqi; font-size: 3.4cqi; font-weight: 500; cursor: pointer; }
-  .room button[aria-pressed="true"] { background: var(--aude-accent); color: var(--aude-accent-ink) !important; border-color: var(--aude-accent); }
-  .own { display: inline-block; font-size: 2.8cqi; font-weight: 600; padding: .3cqi 1.4cqi; margin-left: 1cqi; border-radius: 99px; background: var(--aude-highlight); color: var(--aude-ink); vertical-align: .3cqi; }
-
-  /* class */
-  .w-head { flex: none; padding: 2cqi 6cqi 0; }
+  /* SESSION (live) */
+  .w-head { padding: 2cqi 0 0; }
   .live { display: inline-flex; align-items: center; gap: 1.6cqi; font-size: 3.4cqi; font-weight: 500; color: var(--aude-highlight); }
   .live::before { content: ""; width: 1.8cqi; height: 1.8cqi; border-radius: 50%; background: var(--aude-highlight); animation: breathe 1.8s ease-in-out infinite; }
   .w-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqi; margin-top: 1.4cqi; }
-  .w-title b { display: block; font-size: 7cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
-  .w-title span { display: block; font-size: 3.4cqi; opacity: .72; margin-top: .8cqi; }
-  .clock { font-size: 8.4cqi; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
-  .tl { display: flex; gap: 1cqi; margin: 5cqi 6cqi 0; position: relative; }
-  .tl span { height: 2.2cqi; border-radius: 99px; background: color-mix(in srgb, var(--aude-accent-ink) 16%, transparent); transition: background-color .4s; }
-  .tl span.on { background: var(--aude-highlight); }
-  .tl b { position: absolute; top: -1.4cqi; width: 2px; height: 5cqi; border-radius: 2px; background: var(--aude-accent-ink); left: 0; transition: left 1s linear; }
-  .tl-l { display: flex; justify-content: space-between; margin: 2cqi 6cqi 0; font-size: 3cqi; opacity: .65; }
-  .cb { list-style: none; padding: 0; margin: 4cqi 6cqi 0; display: grid; gap: 1.6cqi; }
-  .cb li { display: grid; grid-template-columns: 15cqi minmax(0, 1fr); gap: 2cqi; padding: 2.4cqi 3cqi; border-radius: 3cqi; font-size: 3.4cqi; line-height: 1.35; opacity: .55; transition: opacity .4s, background-color .4s; }
-  .cb li b { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .cb li.on { opacity: 1; background: color-mix(in srgb, var(--aude-accent-ink) 10%, transparent); }
-  .mine { margin: 3.6cqi 6cqi 0; padding: 3.4cqi 3.6cqi; border-radius: 3.6cqi; background: var(--aude-accent-ink); color: var(--aude-ink); }
-  .mine small { display: block; font-size: 3.1cqi; color: var(--aude-ink-soft); }
-  .mine p { margin: .8cqi 0 0; font-size: 4.2cqi; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
-  .w-foot { flex: none; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 2cqi; padding: 4cqi 6cqi 6cqi; }
-  .w-foot .priv { font-size: 3.1cqi; opacity: .75; max-width: 40cqi; line-height: 1.3; }
+  .w-title b { display: block; font-size: 6.6cqi; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
+  .w-title span { display: block; font-size: 3.3cqi; opacity: .72; margin-top: .8cqi; }
+  .clock { font-size: 8cqi; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .chart { margin-top: 5cqi; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font: 500 6px var(--aude-font-body); fill: currentColor; opacity: .7; }
+  .chart .band { fill: color-mix(in srgb, var(--aude-accent-ink) 10%, transparent); }
+  .chart .eff { fill: none; stroke: var(--aude-accent-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .dif { fill: none; stroke: var(--aude-highlight); stroke-width: 2; stroke-linejoin: round; }
+  .chart .grid { stroke: color-mix(in srgb, var(--aude-accent-ink) 16%, transparent); stroke-width: .6; }
+  .chart .now { stroke: var(--aude-accent-ink); stroke-width: .8; stroke-dasharray: 1.5 1.5; }
+  .lvl { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4cqi; }
+  .lvl span { font-size: 3.3cqi; opacity: .75; }
+  .lvl b { font-size: 8cqi; font-weight: 500; letter-spacing: -0.03em; color: var(--aude-highlight); line-height: 1; }
+  .mine { margin-top: 3.6cqi; padding: 3.4cqi 3.6cqi; border-radius: 3.6cqi; background: var(--aude-accent-ink); color: var(--aude-ink); min-height: 17cqi; }
+  .mine small { display: block; font-size: 3cqi; color: var(--aude-ink-soft); }
+  .mine p { margin: .8cqi 0 0; font-size: 4cqi; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  #v-session .scroll { display: flex; flex-direction: column; }
+  .prev { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqi; margin-top: 3cqi; }
+  .prev div { padding: 2.6cqi 3cqi; border-radius: 3cqi; background: color-mix(in srgb, var(--aude-accent-ink) 10%, transparent); font-size: 3cqi; opacity: .9; }
+  .prev b { display: block; font-size: 5cqi; font-weight: 500; letter-spacing: -0.02em; margin-top: .6cqi; }
+  .w-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 2cqi; padding-top: 4cqi; }
+  .w-foot .priv { font-size: 3.1cqi; opacity: .75; }
   .w-btns { display: flex; gap: 1.6cqi; }
   .w-btns button { border: 0; border-radius: 99px; min-height: 9cqi; padding: 0 3.4cqi; font-size: 3.5cqi; font-weight: 500; cursor: pointer; background: var(--aude-accent-ink); color: var(--aude-ink) !important; }
   .w-btns button + button { background: color-mix(in srgb, var(--aude-accent-ink) 14%, transparent); color: var(--aude-accent-ink) !important; }
   .screen.dark :focus-visible { outline-color: var(--aude-highlight); }
-  #v-wall .scroll { display: flex; flex-direction: column; }
+
+  /* PROGRESS */
+  .pchart svg { display: block; width: 100%; height: auto; overflow: visible; margin-top: 2cqi; }
+  .pchart text { font: 500 6.4px var(--aude-font-body); fill: var(--aude-ink-soft); }
+  .pchart .ln { fill: none; stroke: var(--aude-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pchart .ar { fill: color-mix(in srgb, var(--aude-accent) 12%, transparent); }
+  .pchart circle { fill: var(--aude-accent); }
+  .pchart .g { stroke: var(--aude-line); stroke-width: .6; }
+  .pchart .v { fill: var(--aude-ink); font-size: 8px; }
+  .mini { display: grid; gap: 0; margin-top: 1cqi; }
+  .mini div { display: grid; grid-template-columns: 1fr 22cqi 15cqi; align-items: center; gap: 2cqi; padding: 2.4cqi 0; border-top: 1px solid var(--aude-line); font-size: 3.4cqi; }
+  .mini div:first-child { border-top: 0; }
+  .mini svg { width: 100%; height: 6cqi; overflow: visible; }
+  .mini polyline { fill: none; stroke: var(--aude-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .mini b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; font-size: 3.3cqi; }
+  .mini b small { display: block; font-weight: 400; font-size: 2.7cqi; color: var(--aude-ink-soft); }
+  .hb { display: grid; gap: 2cqi; margin-top: 3cqi; }
+  .hb div { display: grid; grid-template-columns: 10cqi 1fr; align-items: center; gap: 2cqi; font-size: 3.1cqi; color: var(--aude-ink-soft); }
+  .hb i { display: block; height: 6cqi; border-radius: 1.6cqi; background: color-mix(in srgb, var(--aude-accent) 26%, var(--aude-surface)); transition: width 1s var(--ease); }
+  .hb .now i { background: var(--aude-accent); }
+  .promise { margin-top: 4cqi; font-size: 3.1cqi; line-height: 1.4; color: var(--aude-ink-soft); text-align: center; }
 
   @media (prefers-reduced-motion: reduce) {
     .view.on { animation: none; }
-    .b { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -248,6 +230,7 @@
       <path d="M112.5 75 A104 104 0 0 1 135.6 115" fill="none" style="stroke: var(--aude-bg)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" filter="url(#soften)"/>
       <circle cx="139.2" cy="150" r="2.6" style="fill: var(--aude-highlight)"/>
     </symbol>
+    <symbol id="mark" viewBox="2 16 18 42"><path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -288,13 +271,13 @@
         <p class="lede">A lawyer in S&atilde;o Paulo whose agent does most of her drafting. Her phone on September 18, 2035. Tap around, it works.</p>
         <div class="switch">
           <div role="tablist" aria-label="Prototype screens">
-            <button role="tab" id="t-today" data-v="today" aria-controls="v-today" aria-selected="true">Morning</button>
-            <button role="tab" id="t-week" data-v="week" aria-controls="v-week" aria-selected="false" tabindex="-1">Week</button>
-            <button role="tab" id="t-agent" data-v="agent" aria-controls="v-agent" aria-selected="false" tabindex="-1">Agent</button>
-            <button role="tab" id="t-wall" data-v="wall" aria-controls="v-wall" aria-selected="false" tabindex="-1">Class</button>
+            <button role="tab" id="t-mind" data-v="mind" aria-controls="v-mind" aria-selected="true">Mind</button>
+            <button role="tab" id="t-today" data-v="today" aria-controls="v-today" aria-selected="false" tabindex="-1">Today</button>
+            <button role="tab" id="t-training" data-v="training" aria-controls="v-training" aria-selected="false" tabindex="-1">Training</button>
+            <button role="tab" id="t-progress" data-v="progress" aria-controls="v-progress" aria-selected="false" tabindex="-1">Progress</button>
           </div>
         </div>
-        <p class="small" style="margin-top: 22px"><a class="text-link" href="check.html">Try a sample of the check yourself</a></p>
+        <p class="cap" id="cap" aria-live="polite"></p>
       </div>
 
       <div class="phone">
@@ -305,206 +288,239 @@
             <svg viewBox="0 0 24 12"><rect class="cell" x=".6" y=".6" width="20" height="10.8" rx="3"/><rect class="juice" x="2.4" y="2.4" width="13" height="7.2" rx="1.6"/><rect class="juice" x="21.8" y="4" width="1.6" height="4" rx=".8"/></svg>
           </div>
 
-          <!-- MORNING: the Aude app -->
-          <div class="view on" id="v-today" role="tabpanel" aria-labelledby="t-today">
+          <!-- MIND: how her mind did yesterday -->
+          <div class="view on" id="v-mind" role="tabpanel" aria-labelledby="t-mind">
             <div class="scroll">
               <div class="m-top">
                 <span class="sync"><svg viewBox="0 0 120 240" aria-hidden="true"><use href="#piece" width="120" height="240"/></svg>Piece synced 6:58</span>
                 <span>Tue, Sep 18</span>
               </div>
               <p class="hi">Good morning, Marina.</p>
-              <p class="plan-tag">Founding member, Aude + Class</p>
+              <p class="sub">Your mind yesterday, against your own usual.</p>
 
-              <div class="seg" role="group" aria-label="Your three numbers">
-                <button type="button" data-n="0" aria-pressed="true">Form</button>
-                <button type="button" data-n="1" aria-pressed="false">Rest</button>
-                <button type="button" data-n="2" aria-pressed="false">Load</button>
-              </div>
-
-              <div class="readings">
-                <div class="rd on" data-n="0">
-                  <div class="ring" style="--off: 26">
-                    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44" pathLength="100"/></svg>
-                    <div class="ring-in"><div class="num">74</div><span>today, out of 100</span></div>
-                  </div>
-                  <svg class="week" viewBox="0 0 140 44" role="img" aria-label="Form over the last seven mornings, 90-day average 68">
-                    <line class="avg" x1="0" y1="19.6" x2="140" y2="19.6"/>
-                    <rect class="bar" x="4" y="20.8" width="12" height="23.2" rx="3"/>
-                    <rect class="bar" x="24" y="18.4" width="12" height="25.6" rx="3"/>
-                    <rect class="bar" x="44" y="22" width="12" height="22" rx="3"/>
-                    <rect class="bar" x="64" y="24.4" width="12" height="19.6" rx="3"/>
-                    <rect class="bar" x="84" y="17.6" width="12" height="26.4" rx="3"/>
-                    <rect class="bar" x="104" y="17.2" width="12" height="26.8" rx="3"/>
-                    <rect class="bar last" x="124" y="16.8" width="12" height="27.2" rx="3"/>
+              <div class="tiles">
+                <div class="tile">
+                  <span class="lbl">Reasoning</span>
+                  <span class="bn">41<small>min</small></span>
+                  <svg class="bars" viewBox="0 0 70 26" role="img" aria-label="Minutes of reasoning, last 7 days, falling from 66 to 41. Your usual is 58.">
+                    <line x1="0" y1="7.5" x2="70" y2="7.5"/>
+                    <rect x="1" y="4" width="7" height="22" rx="2"/><rect x="11" y="8" width="7" height="18" rx="2"/><rect x="21" y="6" width="7" height="20" rx="2"/>
+                    <rect x="31" y="11" width="7" height="15" rx="2"/><rect x="41" y="10" width="7" height="16" rx="2"/><rect x="51" y="12" width="7" height="14" rx="2"/>
+                    <rect class="last" x="61" y="12.3" width="7" height="13.7" rx="2"/>
                   </svg>
-                  <p class="note">Above your 90-day average of 68.</p>
+                  <span class="vs down">usual <b>58</b><br>lowest in 3 weeks</span>
                 </div>
-                <div class="rd" data-n="1">
-                  <div class="ring" style="--off: 16">
-                    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44" pathLength="100"/></svg>
-                    <div class="ring-in"><div class="num">84<small>%</small></div><span>last night</span></div>
-                  </div>
-                  <p class="note">Slept 7 h 20, read by the piece.</p>
+                <div class="tile">
+                  <span class="lbl">Attention</span>
+                  <span class="bn">19<small>min</small></span>
+                  <svg viewBox="0 0 70 26" role="img" aria-label="Stretches of attention through the day; the longest was 19 minutes, at 9:40.">
+                    <g style="fill: color-mix(in srgb, var(--aude-accent) 24%, var(--aude-surface))">
+                      <rect x="1" y="12" width="4" height="8" rx="2"/><rect x="21" y="12" width="6" height="8" rx="2"/><rect x="29" y="12" width="3" height="8" rx="2"/>
+                      <rect x="35" y="12" width="7" height="8" rx="2"/><rect x="45" y="12" width="3" height="8" rx="2"/><rect x="51" y="12" width="5" height="8" rx="2"/><rect x="60" y="12" width="3" height="8" rx="2"/><rect x="65" y="12" width="4" height="8" rx="2"/>
+                    </g>
+                    <rect x="7" y="9" width="12" height="14" rx="3" style="fill: var(--aude-accent)"/>
+                  </svg>
+                  <span class="vs">longest stretch, 9:40<br>usual <b>17</b></span>
                 </div>
-                <div class="rd" data-n="2">
-                  <div class="form-box">
-                    <div class="num" id="loadNum">186<small>min</small></div>
-                    <div class="split3">
-                      <div><b>166</b>work</div>
-                      <div><b>20</b>practice</div>
-                      <div><b>0</b>class</div>
-                    </div>
-                  </div>
-                  <p class="note">Minutes of hard mental effort yesterday, read by the piece. Your daily average: 160.</p>
+                <div class="tile">
+                  <span class="lbl">Fresh mind</span>
+                  <span class="bn">3<small>h&nbsp;</small>30</span>
+                  <svg viewBox="0 0 70 26" role="img" aria-label="Fresh from 8:40 to 12:10, spent after 16:00.">
+                    <rect x="0" y="9" width="70" height="8" rx="4" style="fill: var(--aude-line)"/>
+                    <rect x="7" y="9" width="15.2" height="8" rx="4" style="fill: var(--aude-accent)"/>
+                    <rect x="40" y="9" width="30" height="8" rx="4" style="fill: color-mix(in srgb, var(--aude-highlight) 60%, var(--aude-surface))"/>
+                  </svg>
+                  <div class="ticks" aria-hidden="true"><span>7</span><span>12</span><span>18</span><span>23</span></div>
+                  <span class="vs">fresh 8:40 to 12:10<br>spent after 16:00</span>
+                </div>
+                <div class="tile">
+                  <span class="lbl">Sleep</span>
+                  <span class="bn down">5<small>h&nbsp;</small>40</span>
+                  <svg viewBox="0 0 70 26" role="img" aria-label="Deep sleep 48 minutes, against your usual 1 hour 20.">
+                    <rect x="0" y="4" width="70" height="7" rx="3.5" style="fill: var(--aude-line)"/>
+                    <rect x="0" y="4" width="42" height="7" rx="3.5" style="fill: var(--aude-accent)"/>
+                    <line x1="70" y1="1" x2="70" y2="14" style="stroke: var(--aude-highlight); stroke-width: 1.4"/>
+                    <text x="0" y="23" style="font: 500 6.4px var(--aude-font-body); fill: var(--aude-ink-soft)">deep 48 min</text>
+                  </svg>
+                  <span class="vs">last night<br>usual deep <b>1 h 20</b></span>
                 </div>
               </div>
 
-              <div class="box">
-                <h3>This morning&rsquo;s check, 3 min</h3>
-                <div class="ck">
-                  <span class="marks" aria-label="Right"><span class="mk r">&#10003;</span></span>
-                  <span class="tx"><b>Attention</b><small>Aude changed one fact in the lease you worked on yesterday: the rent due date, moved from the 10th to the 15th. You found it.</small></span>
-                </div>
-                <div class="ck">
-                  <span class="marks" aria-label="2 right, 1 wrong"><span class="mk r">&#10003;</span><span class="mk r">&#10003;</span><span class="mk w">&times;</span></span>
-                  <span class="tx"><b>Memory</b><small>Explain from memory the settlement offer you decided yesterday. You missed one point: the reply deadline is Thursday.</small></span>
-                </div>
-                <div class="ck">
-                  <span class="marks" aria-label="3 right, 1 wrong"><span class="mk r">&#10003;</span><span class="mk r">&#10003;</span><span class="mk r">&#10003;</span><span class="mk w">&times;</span></span>
-                  <span class="tx"><b>Reasoning</b><small>Which notice reaches its deadline first, solved before any answer appears. 3 of 4 points right.</small></span>
-                </div>
-                <p class="ck-foot">Built from your own work of yesterday, read with your permission. Aude kept the scores and deleted the documents.</p>
+              <div class="small2">
+                <div><span class="lbl">Stress, from the heart</span><b>Calm</b><span class="vs">one peak, 15:10</span></div>
+                <div><span class="lbl">Recovery after effort</span><b>22 min</b><span class="vs">usual 20</span></div>
               </div>
 
-              <div class="box">
-                <h3>Today&rsquo;s training</h3>
-                <button type="button" class="todo" data-i="0" aria-pressed="false">
-                  <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Run, 35 minutes</b><small>07:15, anywhere. The piece logs it.</small></span>
-                  <span class="plus">+35</span>
-                </button>
-                <button type="button" class="todo" data-i="1" aria-pressed="false">
-                  <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Drafting by hand, 20 minutes</b><small id="todo1s">12:30, without the agent. Skill week 6 of 12.</small></span>
-                  <span class="plus">+20</span>
-                </button>
-                <button type="button" class="todo" data-i="2" aria-pressed="false">
-                  <span class="check"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 L5 8.8 L9.6 3.4"/></svg></span>
-                  <span class="tx"><b>Weekly class <span class="gym-tag">Room</span></b><small id="todo2">18:30 at Aude Pinheiros with Coach Teresa</small></span>
-                  <span class="plus">+45</span>
-                </button>
-              </div>
-
-              <div class="box today">
-                <div class="row"><h3>Training this week</h3><b id="todayNum">52</b></div>
-                <div class="meter" aria-hidden="true"><i id="todayBar"></i><span class="avg" style="left: 93%"></span></div>
-                <small>Minutes of training. Tick each one as you do it. The gold line is last week.</small>
+              <div class="found">
+                <span class="lbl">Aude learned this about you</span>
+                <p>On nights under 6 hours of sleep, your attention drops by half the next day.</p>
+                <div class="pair" aria-label="Longest stretch of attention the next day: 17 minutes after 6 hours or more of sleep, 8 minutes after less.">
+                  <div><span>6 h or more</span><i style="width: 100%"></i><span>17 min</span></div>
+                  <div class="half"><span>under 6 h</span><i style="width: 47%"></i><span>8 min</span></div>
+                </div>
+                <button type="button" class="go" data-go="today">Last night was 5 h 40. See today &rarr;</button>
               </div>
             </div>
           </div>
 
-          <!-- WEEK -->
-          <div class="view" id="v-week" role="tabpanel" aria-labelledby="t-week">
+          <!-- TODAY: what Aude recommends, and what her agent did -->
+          <div class="view" id="v-today" role="tabpanel" aria-labelledby="t-today">
             <div class="scroll">
-              <div class="m-top"><span>Training week</span><span>Sep 17 to 23</span></div>
-              <p class="wk-h">Four workouts, four practices, one class.</p>
-              <div class="days" aria-label="This week">
-                <div class="day"><span>Mon</span><div class="pills"><span class="pill ex done">Run 32</span><span class="pill pr done">Practice 20</span></div></div>
-                <div class="day now"><span>Tue</span><div class="pills"><span class="pill ex">Run 35</span><span class="pill pr">Practice 20</span><span class="pill cl" id="dayTueClass">Class 18:30</span></div></div>
-                <div class="day"><span>Wed</span><div class="pills"><span class="pill pr">Practice 20</span></div></div>
-                <div class="day"><span>Thu</span><div class="pills" id="dayThu"><span class="pill ex">Bike 30</span></div></div>
-                <div class="day"><span>Fri</span><div class="pills"><span class="pill pr">Practice 20</span></div></div>
-                <div class="day"><span>Sat</span><div class="pills"><span class="pill ex">Run 35</span></div></div>
-                <div class="day"><span>Sun</span><div class="pills"><span class="pill off">Rest</span></div></div>
-              </div>
+              <div class="m-top"><span>Today</span><span>Tue, Sep 18</span></div>
+              <p class="hi">Your day, arranged.</p>
 
-              <div class="box">
-                <h3>The class, 45 minutes</h3>
-                <div class="blocks" aria-hidden="true"><span class="b1" style="flex: 12"></span><span class="b2" style="flex: 8"></span><span class="b3" style="flex: 18"></span><span class="b4" style="flex: 7"></span></div>
-                <ol class="bl">
-                  <li><b>0 to 12</b><span>Hard effort on a bike or rower, with a spoken task on top.</span></li>
-                  <li><b>12 to 20</b><span>No notes, no phone: write what you decided at work since the last class. A partner checks.</span></li>
-                  <li><b>20 to 38</b><span>One real problem without the agent, against the clock. Then its answer appears and you mark where yours was better or worse.</span></li>
-                  <li><b>38 to 45</b><span>Debate in pairs. The coach logs one goal for your week.</span></li>
-                </ol>
-              </div>
-
-              <div class="box">
-                <h3>Your skill for three months</h3>
-                <p class="t"><b>Drafting contracts by hand.</b> Week 6 of 12, without the agent, 20 minutes a session.</p>
-                <div class="prog" aria-hidden="true"><i></i></div>
-                <p class="t">Practice sessions count toward Load.</p>
-              </div>
-
-              <div class="box">
-                <div class="row"><h3>Does your training work?</h3></div>
-                <p class="t">In the <b>21 weeks you trained</b>, Form averaged <b>70</b>. In the other 7, it averaged <b>64</b>.</p>
-              </div>
-
-              <div class="box">
-                <h3>Quarterly test</h3>
-                <p class="t"><b>Friday, December 14, 09:00, Aude Vila Madalena.</b> 45 minutes of tasks you never trained on, with a coach in the room and the piece on. It reads how sharp you are on things you never practised.</p>
-                <p class="t">Last test: September 14. Your baseline was March 12.</p>
-              </div>
-
-              <div class="box">
-                <h3>Book a class</h3>
-                <div class="room">
-                  <span class="tx"><b>Aude Pinheiros</b><small>Tue 18:30, Coach Teresa. A room inside Ladeira Gym.</small></span>
-                  <button type="button" data-room="Aude Pinheiros, Tue 18:30" aria-pressed="true">Booked</button>
+              <div class="rec" data-r="0">
+                <p class="r-say"><svg aria-hidden="true"><use href="#mark"/></svg><b>Your mind is at its best from 9 to 11. Put the hard thing there.</b></p>
+                <div class="r-act">
+                  <span class="av" aria-hidden="true"><i></i></span>
+                  <div class="tx"><small>Your agent</small><p data-on="Moved the contract review to 9:00. &lt;s&gt;15:00&lt;/s&gt;" data-off="Contract review stays at 15:00.">Moved the contract review to 9:00. <s>15:00</s></p></div>
+                  <button type="button" class="undo" aria-pressed="false">Undo</button>
                 </div>
-                <div class="room">
-                  <span class="tx"><b>Aude Vila Madalena</b><small>Wed 07:00, Coach Caio. Inside Ladeira Gym.</small></span>
-                  <button type="button" data-room="Aude Vila Madalena, Wed 07:00" aria-pressed="false">Book</button>
+              </div>
+
+              <div class="rec" data-r="1">
+                <p class="r-say"><svg aria-hidden="true"><use href="#mark"/></svg><b>You barely reasoned on your own this week. Today, 30 minutes of reading.</b></p>
+                <div class="r-act">
+                  <span class="av" aria-hidden="true"><i></i></span>
+                  <div class="tx"><small>Your agent</small><p data-on="Reading hour protected, 18:00 to 18:30." data-off="18:00 left open.">Reading hour protected, 18:00 to 18:30.</p></div>
+                  <button type="button" class="undo" aria-pressed="false">Undo</button>
                 </div>
-                <div class="room">
-                  <span class="tx"><b>Aude Centro</b><small>Wed 12:15. A room inside Casa Larga, a professional association.</small></span>
-                  <button type="button" data-room="Aude Centro, Wed 12:15" aria-pressed="false">Book</button>
+              </div>
+
+              <div class="rec" data-r="2">
+                <p class="r-say"><svg aria-hidden="true"><use href="#mark"/></svg><b>You slept 5 h 40. Tonight, be asleep by 22:30.</b></p>
+                <div class="r-act">
+                  <span class="av" aria-hidden="true"><i></i></span>
+                  <div class="tx"><small>Your agent</small><p data-on="Wind-down reminder at 22:00. Last call moved to 21:00." data-off="No reminder tonight.">Wind-down reminder at 22:00. Last call moved to 21:00.</p></div>
+                  <button type="button" class="undo" aria-pressed="false">Undo</button>
                 </div>
-                <div class="room">
-                  <span class="tx"><b>Aude Butant&atilde;</b><small>Thu 19:00. A room inside Universidade Serra Alta.</small></span>
-                  <button type="button" data-room="Aude Butantã, Thu 19:00" aria-pressed="false">Book</button>
+              </div>
+
+              <div class="dayline" aria-label="Your day from 8:00 to 23:00">
+                <svg viewBox="0 0 220 40" role="img" aria-label="Contract review at 9:00, reading at 18:00, wind-down at 22:00.">
+                  <line class="base" x1="3" y1="16" x2="217" y2="16"/>
+                  <rect class="blk" id="dl-ghost" x="102.9" y="12" width="21.4" height="8" rx="3" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: .8; stroke-dasharray: 2 1.5"/>
+                  <rect class="blk" id="dl-rev" x="17.3" y="12" width="21.4" height="8" rx="3" style="fill: var(--aude-accent)"/>
+                  <rect class="blk" id="dl-read" x="145.7" y="12" width="7.1" height="8" rx="2.5" style="fill: var(--aude-highlight)"/>
+                  <rect class="blk" id="dl-call" x="188.5" y="12" width="7.1" height="8" rx="2.5" style="fill: color-mix(in srgb, var(--aude-ink) 40%, var(--aude-surface))"/>
+                  <rect class="blk" id="dl-wind" x="202.2" y="10" width="1.6" height="12" rx=".8" style="fill: var(--aude-ink)"/>
+                  <g text-anchor="middle"><text x="45.8" y="32">11</text><text x="102.9" y="32">15</text><text x="145.7" y="32">18</text><text x="203" y="32">22</text></g>
+                  <text x="3" y="32" text-anchor="middle">8</text>
+                  <text x="28" y="7" text-anchor="middle" style="fill: var(--aude-accent)">review</text>
+                  <text id="dl-was" x="113.6" y="7" text-anchor="middle">was 15:00</text>
+                  <text x="149" y="7" text-anchor="middle" style="fill: var(--aude-ink)">reading</text>
+                  <text x="217" y="7" text-anchor="end" style="fill: var(--aude-ink)">wind down</text>
+                </svg>
+              </div>
+
+              <p class="allowed">Your agent may <b>move meetings</b>, <b>hold time</b> and <b>remind you</b>. You set this, and you can take it back.</p>
+            </div>
+          </div>
+
+          <!-- TRAINING -->
+          <div class="view" id="v-training" role="tabpanel" aria-labelledby="t-training">
+            <div class="scroll">
+              <div class="m-top"><span>Training</span><span>Week 14</span></div>
+              <p class="hi">Your five capacities.</p>
+
+              <div class="box">
+                <div class="caps">
+                  <div class="capr"><span>Attention held</span><b>22 min</b><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+                  <div class="capr weak"><span>Memory <span class="flag">Weakest</span></span><b>7 of 12</b><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                  <div class="capr"><span>Problem level</span><b>6</b><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div></div>
+                  <div class="capr"><span>Response</span><b>0.46 s</b><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div></div>
+                  <div class="capr"><span>Effort, same task</span><b>&minus;28%</b><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
                 </div>
-                <p class="ck-foot">15 Aude rooms in S&atilde;o Paulo. The host never sees your numbers.</p>
+              </div>
+
+              <div class="sess">
+                <span class="lbl">Today, for memory &middot; 18:00, without the agent</span>
+                <h3>Read a chapter, then tell it back from memory.</h3>
+                <div class="steps"><span>Read 20 min</span><span>Retell 10 min</span></div>
+                <div class="row"><small>The text gets harder as it gets easy for you.</small><button type="button" class="start" data-go="session">Start</button></div>
+              </div>
+
+              <div class="box">
+                <h3>This week</h3>
+                <div class="wk" aria-label="This week's sessions">
+                  <span>Mon<i class="d">Run</i></span><span>Tue<i class="t">Retell</i></span><span>Wed<i>Problem</i></span><span>Thu<i>Piano</i></span><span>Fri<i>Retell</i></span><span>Sat<i>Run</i></span><span>Sun<i style="background: transparent"></i></span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- HER AGENT -->
-          <div class="view" id="v-agent" role="tabpanel" aria-labelledby="t-agent">
-            <div class="a-head">
-              <span class="av" aria-hidden="true"><i></i></span>
-              <div><b>Marina&rsquo;s agent</b><span>Connected to Aude, asks before it acts</span></div>
-            </div>
-            <div class="scroll" id="chatScroll">
-              <div class="a-chat" id="chat" aria-live="polite"></div>
-            </div>
-            <div class="chips" id="chips"></div>
-          </div>
-
-          <!-- CLASS -->
-          <div class="view" id="v-wall" role="tabpanel" aria-labelledby="t-wall">
+          <!-- SESSION: live, dark -->
+          <div class="view" id="v-session" role="tabpanel" aria-labelledby="t-training">
             <div class="scroll">
               <div class="w-head">
-                <span class="live">In class now</span>
+                <span class="live">Session now</span>
                 <div class="w-title">
-                  <div><b>Tuesday class</b><span>Coach Teresa, Aude Pinheiros, 16 people</span></div>
+                  <div><b>Read, then retell</b><span id="phase">Reading, chapter 4</span></div>
                   <div class="clock" id="clock">00:00</div>
                 </div>
               </div>
-              <div class="tl" aria-hidden="true"><span style="flex: 12"></span><span style="flex: 8"></span><span style="flex: 18"></span><span style="flex: 7"></span><b id="tlNow"></b></div>
-              <div class="tl-l" aria-hidden="true"><span>18:30</span><span>19:15</span></div>
-              <ol class="cb" id="cb">
-                <li><b>0 to 12</b><span>Rower, hard, while Teresa reads a case aloud. Answer her questions as you row.</span></li>
-                <li><b>12 to 20</b><span>Write what you decided at work since last Tuesday. Your partner checks it.</span></li>
-                <li><b>20 to 38</b><span>One real problem, no agent, against the clock. Then the agent&rsquo;s answer appears.</span></li>
-                <li><b>38 to 45</b><span>Debate in pairs. Teresa logs one goal for your week.</span></li>
-              </ol>
-              <div class="mine" aria-live="polite"><small id="mineH">Only you see this</small><p id="mineP"></p></div>
-              <div class="w-foot">
-                <span class="priv">No ranking. The room never sees your numbers.</span>
-                <span class="w-btns"><button type="button" id="play">Pause</button><button type="button" id="speed">&times;20</button></span>
+              <div class="chart">
+                <svg viewBox="0 0 200 134" role="img" aria-label="Your effort, read by the piece, and the difficulty of the text, which goes up when your effort falls below your working zone.">
+                  <text x="0" y="6">Effort, read by the piece</text>
+                  <rect class="band" x="146" y="1.5" width="8" height="5" rx="1"/>
+                  <text x="200" y="6" text-anchor="end">your zone</text>
+                  <rect class="band" x="0" y="24" width="200" height="18" rx="2"/>
+                  <line class="grid" x1="0" y1="62" x2="200" y2="62"/>
+                  <polyline class="eff" id="effLine" points=""/>
+                  <text x="0" y="76">Difficulty</text>
+                  <line class="grid" x1="0" y1="124" x2="200" y2="124"/>
+                  <polyline class="dif" id="difLine" points=""/>
+                  <line class="now" id="nowLine" x1="0" y1="12" x2="0" y2="124"/>
+                  <text x="136" y="133">retell</text>
+                  <line class="grid" x1="133.3" y1="12" x2="133.3" y2="124" style="stroke-dasharray: 1.5 1.5"/>
+                </svg>
               </div>
+              <div class="lvl"><span>Text level</span><b id="lvlNum">4</b></div>
+              <div class="mine" aria-live="polite"><small>Only you see this</small><p id="mineP"></p></div>
+              <div class="prev"><div>Last week, end level<b>5</b></div><div>Last week, points retold<b>7 of 12</b></div></div>
+              <div class="w-foot">
+                <button type="button" class="priv" data-go="training" style="border: 0; background: transparent; cursor: pointer; padding: 0">&larr; Training</button>
+                <span class="w-btns"><button type="button" id="play">Pause</button><button type="button" id="speed">&times;30</button></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROGRESS -->
+          <div class="view" id="v-progress" role="tabpanel" aria-labelledby="t-progress">
+            <div class="scroll">
+              <div class="m-top"><span>Progress</span><span>Since June 18</span></div>
+              <p class="hi">Three months of training.</p>
+
+              <div class="box pchart">
+                <h3>Attention held, unbroken</h3>
+                <svg viewBox="0 0 200 92" role="img" aria-label="Longest unbroken attention in training: 9 minutes in June, 13 in July, 18 in August, 22 in September.">
+                  <line class="g" x1="10" y1="80" x2="194" y2="80"/>
+                  <path class="ar" id="pArea" d="M14 80 L14 63 L72 49 L130 32 L188 18 L188 80 Z"/>
+                  <polyline class="ln" id="pLine" points="14,63 72,49 130,32 188,18" pathLength="100" style="stroke-dasharray: 100; stroke-dashoffset: 0"/>
+                  <circle cx="14" cy="63" r="2.6"/><circle cx="72" cy="49" r="2.6"/><circle cx="130" cy="32" r="2.6"/><circle cx="188" cy="18" r="3.4"/>
+                  <text class="v" x="14" y="56" text-anchor="middle">9</text><text class="v" x="72" y="42" text-anchor="middle">13</text><text class="v" x="130" y="25" text-anchor="middle">18</text><text class="v" x="188" y="10" text-anchor="middle" style="font-size: 10px">22 min</text>
+                  <text x="14" y="90" text-anchor="middle">Jun</text><text x="72" y="90" text-anchor="middle">Jul</text><text x="130" y="90" text-anchor="middle">Aug</text><text x="188" y="90" text-anchor="middle">Sep</text>
+                </svg>
+              </div>
+
+              <div class="box">
+                <div class="mini">
+                  <div><span>Memory</span><svg viewBox="0 0 60 16" aria-hidden="true"><polyline points="2,13 21,11 40,9 58,6"/></svg><b>7 of 12<small>from 5</small></b></div>
+                  <div><span>Problem level</span><svg viewBox="0 0 60 16" aria-hidden="true"><polyline points="2,13 21,10 40,8 58,5"/></svg><b>6<small>from 4</small></b></div>
+                  <div><span>Response</span><svg viewBox="0 0 60 16" aria-hidden="true"><polyline points="2,13 21,10 40,8 58,6"/></svg><b>0.46 s<small>from 0.61</small></b></div>
+                </div>
+              </div>
+
+              <div class="box">
+                <h3>Same text, same score, less effort</h3>
+                <div class="hb" aria-label="Effort for the same reading task: 100 in June, 72 in September.">
+                  <div><span>June</span><i style="width: 100%"></i></div>
+                  <div class="now"><span>Sep</span><i style="width: 72%"></i></div>
+                </div>
+                <p class="vs" style="margin-top: 2.6cqi"><b>28% less effort</b>, read by the piece. Your mind got stronger at this.</p>
+              </div>
+
+              <p class="promise">The mind improves at what it trains. Aude promises that, and no gain in intelligence.</p>
             </div>
           </div>
         </div>
@@ -526,7 +542,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html">Where to train</a></li>
+      <li><a href="beyond.html">Where it goes</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>
@@ -557,29 +573,38 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var screen = document.querySelector(".screen");
   var timeEl = document.getElementById("time");
+  var capEl = document.getElementById("cap");
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var views = ["today", "week", "agent", "wall"];
-  var times = { today: "7:02", week: "7:03", agent: "7:05" };
+  var views = ["mind", "today", "training", "progress", "session"];
+  var times = { mind: "7:02", today: "7:04", training: "7:06", progress: "7:07" };
+  var caps = {
+    mind: "How her mind did yesterday, against her own usual.",
+    today: "What Aude recommends, and what her agent did about it.",
+    training: "Her weakest capacity, trained with a real activity.",
+    session: "The piece reads her effort. The text gets harder when it gets easy.",
+    progress: "What three months of training changed."
+  };
   var currentView = null;
 
-  /* ---------- the four screens ---------- */
+  /* ---------- screens ---------- */
   function show(v, focus) {
-    if (views.indexOf(v) < 0) v = "today";
+    if (views.indexOf(v) < 0) v = "mind";
     currentView = v;
+    var tabV = v === "session" ? "training" : v;
     views.forEach(function (k) { document.getElementById("v-" + k).classList.toggle("on", k === v); });
     tabs.forEach(function (b) {
-      var on = b.dataset.v === v;
+      var on = b.dataset.v === tabV;
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.tabIndex = on ? 0 : -1;
       if (on && focus) b.focus();
     });
-    screen.classList.toggle("dark", v === "wall");
-    screen.classList.toggle("chalk", v === "agent");
-    if (v === "wall") { startWall(); wallTime(); } else { stopWall(); timeEl.textContent = times[v]; }
-    if (v === "agent" && !chatStarted) startChat();
+    capEl.textContent = caps[v];
+    screen.classList.toggle("dark", v === "session");
+    if (v === "session") { startSess(); } else { stopSess(); timeEl.textContent = times[v]; }
   }
+  function go(v) { history.replaceState(null, "", "#" + v); show(v); }
   tabs.forEach(function (b, i) {
-    b.addEventListener("click", function () { history.replaceState(null, "", "#" + b.dataset.v); show(b.dataset.v); });
+    b.addEventListener("click", function () { go(b.dataset.v); });
     b.addEventListener("keydown", function (e) {
       var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!d) return;
@@ -589,193 +614,92 @@
       show(next.dataset.v, true);
     });
   });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { if (b.dataset.go === "session") { secs = 0; running = true; document.getElementById("play").textContent = "Pause"; } go(b.dataset.go); });
+  });
   window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
 
-  /* ---------- morning ---------- */
-  var seg = document.querySelectorAll(".seg button");
-  var readings = document.querySelectorAll(".rd");
-  seg.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var n = +b.dataset.n;
-      seg.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      readings.forEach(function (r) { r.classList.toggle("on", +r.dataset.n === n); });
+  /* ---------- today: undo what the agent did ---------- */
+  var X = function (h) { return 3 + (h - 8) * 214 / 15; };
+  var moves = [
+    function (on) { document.getElementById("dl-rev").setAttribute("x", on ? X(9) : X(15)); document.getElementById("dl-ghost").style.opacity = on ? 1 : 0; document.getElementById("dl-was").style.opacity = on ? 1 : 0; },
+    function (on) { document.getElementById("dl-read").style.opacity = on ? 1 : 0; },
+    function (on) { document.getElementById("dl-call").setAttribute("x", on ? X(21) : X(21.75)); document.getElementById("dl-wind").style.opacity = on ? 1 : 0; }
+  ];
+  document.querySelectorAll(".rec").forEach(function (rec) {
+    var i = +rec.dataset.r, btn = rec.querySelector(".undo"), p = rec.querySelector(".r-act p");
+    btn.addEventListener("click", function () {
+      var off = !rec.classList.contains("off");
+      rec.classList.toggle("off", off);
+      p.innerHTML = off ? p.dataset.off : p.dataset.on.replace("&lt;s&gt;", "<s>").replace("&lt;/s&gt;", "</s>");
+      btn.textContent = off ? "Let it" : "Undo";
+      btn.setAttribute("aria-pressed", off ? "true" : "false");
+      moves[i](!off);
     });
   });
 
-  var LAST_WEEK = 233;
-  var todos = [{ add: 35, done: false, off: false }, { add: 20, done: false, off: false }, { add: 45, done: false, off: false }];
-  var todoEls = document.querySelectorAll(".todo");
-  function renderToday() {
-    var sum = 52;
-    todos.forEach(function (t, i) {
-      var el = todoEls[i];
-      el.classList.toggle("done", t.done);
-      el.setAttribute("aria-pressed", t.done ? "true" : "false");
-      el.disabled = t.off;
-      if (t.done && !t.off) sum += t.add;
-    });
-    document.getElementById("todayNum").textContent = sum;
-    document.getElementById("todayBar").style.width = Math.min(100, sum / 250 * 100) + "%";
+  /* ---------- session: effort read by the piece, difficulty follows ---------- */
+  // effort 0 to 100; the working zone is 58 to 76. Below it for a while, the text level goes up.
+  function effortAt(m) {
+    var n = 2.2 * Math.sin(m * 2.1) + 1.4 * Math.sin(m * 5.3);
+    if (m < 6) return 68 - (m / 6) * 16 + n;
+    if (m < 13) return 72 - ((m - 6) / 7) * 18 + n;
+    if (m < 20) return 74 - ((m - 13) / 7) * 8 + n;
+    return 84 - ((m - 20) / 10) * 6 + n;
   }
-  todoEls.forEach(function (el, i) {
-    el.addEventListener("click", function () { if (todos[i].off) return; todos[i].done = !todos[i].done; renderToday(); });
-  });
-  function moveClass() {
-    todos[2].done = false; todos[2].off = true;
-    document.getElementById("todo2").textContent = "Moved to Thursday 19:00, Aude Butantã, by your agent";
-    var tue = document.getElementById("dayTueClass"); if (tue) tue.remove();
-    var thu = document.getElementById("dayThu");
-    if (thu && !document.getElementById("dayThuClass")) { var p = document.createElement("span"); p.className = "pill cl"; p.id = "dayThuClass"; p.textContent = "Class 19:00"; thu.appendChild(p); }
-    setRoom("Aude Butantã, Thu 19:00");
-    renderToday();
+  function levelAt(m) { return m < 6 ? 4 : m < 13 ? 5 : 6; }
+  var eY = function (e) { return 60 - (e - 40); };
+  var dY = function (l) { return 118 - (l - 3) * 13; };
+  var xM = function (m) { return m * 200 / 30; };
+  var secs = 0, timer = null, running = true, speed = 30;
+  var clockEl = document.getElementById("clock"), mineP = document.getElementById("mineP"), phaseEl = document.getElementById("phase"), lvlEl = document.getElementById("lvlNum");
+  function msg(m) {
+    if (m < 4.5) return "Reading at level 4. Your effort is in your zone.";
+    if (m < 6) return "Your effort is falling. This text is getting easy for you.";
+    if (m < 7.5) return "Level 5 from the next page.";
+    if (m < 11.5) return "Level 5. Working hard again.";
+    if (m < 13) return "Getting easy again.";
+    if (m < 14.5) return "Level 6 from the next page.";
+    if (m < 20) return "Level 6. You are holding it.";
+    if (m < 30) return "Book closed. Tell it back from memory: " + Math.min(8, Math.floor((m - 20) / 1.2)) + " of 12 points so far.";
+    return "Done. 8 of 12 points, one more than last week.";
   }
-  renderToday();
-
-  /* ---------- week: book a room ---------- */
-  var roomBtns = Array.prototype.slice.call(document.querySelectorAll(".room button"));
-  function setRoom(key) {
-    roomBtns.forEach(function (b) {
-      var on = b.dataset.room === key;
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = on ? "Booked" : "Book";
-    });
-  }
-  roomBtns.forEach(function (b) { b.addEventListener("click", function () { setRoom(b.dataset.room); }); });
-
-  /* ---------- her agent ---------- */
-  var chatStarted = false, busy = false, used = {};
-  var chat = document.getElementById("chat"), chatScroll = document.getElementById("chatScroll"), chips = document.getElementById("chips");
-  var mark = '<svg viewBox="2 16 18 42" aria-hidden="true"><path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/></svg>';
-
-  function add(cls, html) {
-    var d = document.createElement("div");
-    d.className = "b " + cls;
-    d.innerHTML = html;
-    chat.appendChild(d);
-    d.offsetWidth; d.classList.add("in");
-    chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: reduce ? "auto" : "smooth" });
-    return d;
-  }
-  function agentSays(html, then) {
-    busy = true; renderChips();
-    var t = add("dots", "<i></i><i></i><i></i>");
-    t.setAttribute("aria-hidden", "true");
-    setTimeout(function () {
-      t.remove(); add("bot", html); busy = false;
-      if (then) then();
-      renderChips();
-    }, reduce ? 250 : 1000);
-  }
-  function ask(title, detail, onYes, onNo) {
-    busy = true; renderChips();
-    setTimeout(function () {
-      var p = add("perm", '<p class="pt">' + mark + title + '</p><p class="pd">' + detail + '</p><div class="row"><button type="button" class="yes">Allow once</button><button type="button" class="no">Not now</button></div>');
-      var row = p.querySelector(".row");
-      p.querySelector(".yes").onclick = function () { row.innerHTML = '<span class="done">Allowed once</span>'; busy = false; onYes(); };
-      p.querySelector(".no").onclick = function () { row.innerHTML = '<span class="done off">Not allowed</span>'; busy = false; onNo(); };
-    }, reduce ? 150 : 500);
-  }
-
-  var prompts = [
-    { id: "check", q: "How did my check go?", run: function () {
-      agentSays("You found the fact Aude changed in the lease. On the settlement you got 2 of 3: the reply deadline is Thursday. On the problem you got 3 of 4 points before seeing any answer.");
-    } },
-    { id: "train", q: "What’s my training today?", run: function () {
-      agentSays("A 35-minute run at 07:15, 20 minutes of drafting by hand at 12:30, and your class at 18:30.", function () {
-        ask("Hold 12:30 for your practice?", "Drafting by hand, 12:30 to 12:50. I stay quiet until you finish: no drafts and no hints.",
-          function () { agentSays("Done. It’s in your calendar and in Aude."); },
-          function () { agentSays("Okay. Tell me a better time and I’ll ask again."); });
-      });
-    } },
-    { id: "do", q: "Can you draft it for me?", run: function () {
-      agentSays("Not this one. I can hold the time and keep your phone quiet. The practice only counts if the draft is yours.");
-    } },
-    { id: "move", q: "Move tonight’s class, I have a dinner.", run: function () {
-      ask("Move your Aude class?", "From tonight at Aude Pinheiros to Thursday at 19:00, Aude Butantã, inside Universidade Serra Alta.",
-        function () { agentSays("Moved. Thursday at 19:00, Aude Butantã.", moveClass); },
-        function () { agentSays("Okay. It stays tonight at 18:30."); });
-    } }
-  ];
-
-  function renderChips() {
-    chips.innerHTML = "";
-    if (busy) return;
-    var left = prompts.filter(function (p) { return !used[p.id]; });
-    left.forEach(function (p) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = p.q;
-      b.onclick = function () { used[p.id] = true; busy = true; add("me", p.q); p.run(); };
-      chips.appendChild(b);
-    });
-    if (!left.length) {
-      var r = document.createElement("button");
-      r.type = "button"; r.textContent = "Start over";
-      r.onclick = function () {
-        used = {}; chat.innerHTML = "";
-        todos[2].off = false;
-        document.getElementById("todo2").textContent = "18:30 at Aude Pinheiros with Coach Teresa";
-        var thu = document.getElementById("dayThuClass"); if (thu) thu.remove();
-        if (!document.getElementById("dayTueClass")) {
-          var p = document.createElement("span"); p.className = "pill cl"; p.id = "dayTueClass"; p.textContent = "Class 18:30";
-          document.querySelector(".day.now .pills").appendChild(p);
-        }
-        setRoom("Aude Pinheiros, Tue 18:30");
-        renderToday(); startChat();
-      };
-      chips.appendChild(r);
-    }
-  }
-  function startChat() {
-    chatStarted = true;
-    agentSays("Morning, Marina. Aude has your check and last night’s sleep.", function () {
-      ask("Read your Aude numbers?", "Form, Rest and Load for today. Your agent reads them once and keeps nothing else.",
-        function () { agentSays("Form 74, above your 90-day 68. Rest 84%. Load 186 minutes of mental effort yesterday, above your daily average of 160."); },
-        function () { agentSays("Okay, I won’t read them. They’re in the Aude app."); });
-    });
-  }
-
-  /* ---------- the class ---------- */
-  var blocks = [
-    { until: 12, mine: function (m) { var hr = 148 + Math.round(10 * Math.sin(m * 1.3)); return "Heart rate " + hr + ", read by the piece. 3 of 4 spoken answers right so far."; } },
-    { until: 20, mine: function () { return "Partner check: 5 of the 6 decisions you wrote match your week."; } },
-    { until: 38, mine: function (m) { return m < 33 ? "Your answer, no agent. " + Math.max(0, Math.ceil(33 - m)) + " minutes left on the timer." : "Agent's answer shown. Yours was better on 2 points, worse on 1."; } },
-    { until: 45, mine: function () { return "Goal from Teresa: draft one clause a day by hand before you open the agent."; } }
-  ];
-  var cbEls = document.querySelectorAll("#cb li");
-  var tlEls = document.querySelectorAll(".tl span");
-  var secs = 0, timer = null, running = true, speed = 20;
-  var clockEl = document.getElementById("clock"), mineP = document.getElementById("mineP");
-
-  function blockNow() { var m = secs / 60; for (var i = 0; i < blocks.length; i++) if (m < blocks[i].until) return i; return -1; }
-  function wallTime() { var m = 30 + Math.floor(secs / 60), h = 18 + Math.floor(m / 60); m = m % 60; timeEl.textContent = h + ":" + (m < 10 ? "0" : "") + m; }
   function draw() {
-    var i = blockNow();
-    if (i < 0) { secs = 0; i = 0; }
-    cbEls.forEach(function (el, k) { el.classList.toggle("on", k === i); });
-    tlEls.forEach(function (el, k) { el.classList.toggle("on", k <= i); });
-    mineP.textContent = blocks[i].mine(secs / 60);
-    var mm = Math.floor(secs / 60), ss = Math.floor(secs % 60);
+    var m = Math.min(30, secs / 60);
+    var e = [], d = [];
+    for (var t = 0; t <= m + 0.001; t += 0.25) { e.push(xM(t).toFixed(1) + "," + eY(effortAt(t)).toFixed(1)); }
+    var lv = levelAt(0); d.push(xM(0) + "," + dY(lv));
+    [6, 13].forEach(function (s) { if (m >= s) { d.push(xM(s) + "," + dY(lv)); lv = levelAt(s); d.push(xM(s) + "," + dY(lv)); } });
+    d.push(xM(Math.min(m, 20)).toFixed(1) + "," + dY(lv));
+    document.getElementById("effLine").setAttribute("points", e.join(" "));
+    document.getElementById("difLine").setAttribute("points", d.join(" "));
+    var nl = document.getElementById("nowLine"); nl.setAttribute("x1", xM(m)); nl.setAttribute("x2", xM(m));
+    lvlEl.textContent = m >= 20 ? "6" : levelAt(m);
+    phaseEl.textContent = m < 20 ? "Reading, chapter 4" : "Retelling, book closed";
+    mineP.textContent = msg(m);
+    var mm = Math.floor(m), ss = Math.floor((secs % 60));
+    if (m >= 30) { mm = 30; ss = 0; }
     clockEl.textContent = (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
-    document.getElementById("tlNow").style.left = Math.min(100, secs / 2700 * 100).toFixed(1) + "%";
-    if (currentView === "wall") wallTime();
+    var tm = Math.floor(m); timeEl.textContent = "18:" + (tm < 10 ? "0" : "") + tm;
   }
-  function tick() { secs += speed; draw(); }
-  function startWall() { if (!timer && running && !document.hidden) { draw(); timer = setInterval(tick, 1000); } }
-  function stopWall() { if (timer) { clearInterval(timer); timer = null; } }
+  function tick() { secs += speed; if (secs > 31 * 60) secs = 0; draw(); }
+  function startSess() { draw(); if (!timer && running && !reduce && !document.hidden) timer = setInterval(tick, 1000); }
+  function stopSess() { if (timer) { clearInterval(timer); timer = null; } }
   document.getElementById("play").onclick = function () {
     running = !running; this.textContent = running ? "Pause" : "Play";
-    if (running) startWall(); else stopWall();
+    if (running) startSess(); else stopSess();
   };
   document.getElementById("speed").onclick = function () {
-    speed = speed === 20 ? 60 : speed === 60 ? 5 : 20;
+    speed = speed === 30 ? 90 : speed === 90 ? 10 : 30;
     this.innerHTML = "&times;" + speed;
   };
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stopWall(); else if (currentView === "wall") startWall();
+    if (document.hidden) stopSess(); else if (currentView === "session") startSess();
   });
-  draw();
+  if (reduce) secs = 16 * 60;
+  if (/[?&]at=(\d+)/.test(location.search)) secs = +RegExp.$1 * 60;
 
-  show(location.hash.slice(1) || "today");
+  show(location.hash.slice(1) || "mind");
 })();
 </script>
 <script src="base.js"></script>

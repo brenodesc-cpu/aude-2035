@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Aude check, a 90-second sample</title>
-<meta name="description" content="Try a 90-second sample of the Aude morning check: find the one fact Aude changed in a text, answer from memory what it said, and solve a small problem before you see any answer.">
+<title>The first-week assessment, a 90-second sample</title>
+<meta name="description" content="A 90-second sample of the Aude first-week assessment: attention, memory and reasoning.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -136,20 +136,20 @@
   <div class="wrap">
     <div class="stage" id="stage">
       <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-      <div class="top"><span id="where">Sample check</span><span id="count"></span></div>
+      <div class="top"><span id="where">Sample assessment</span><span id="count"></span></div>
       <p class="sr" aria-live="polite" id="live"></p>
 
       <!-- start -->
       <section class="step on" data-s="start">
-        <h1>The Aude check, a 90&#8209;second sample</h1>
-        <p class="lede">It tests your attention, memory and reasoning. Members get it every morning, built from their own work of the day before. Here the material is made up.</p>
+        <h1>The first-week assessment, a 90&#8209;second sample</h1>
+        <p class="lede">In your first week, Aude measures each capacity with the piece on and shows which is weakest. Here the material is made up.</p>
         <ol class="plan3">
           <li><b>1. Attention</b>Aude changed one fact in a text. Find it.</li>
           <li><b>2. Memory</b>The text goes. Answer from memory.</li>
           <li><b>3. Reasoning</b>Solve one problem before you see any answer.</li>
         </ol>
         <button class="btn btn-solid go" type="button" id="start">Start</button>
-        <p class="fine">A sample with canned material, from Aude, a fictional company in 2035. No 90-day baseline and no clinical meaning.</p>
+        <p class="fine">A sample from Aude, a fictional company in 2035. No clinical meaning.</p>
       </section>
 
       <!-- 1 find the error -->
@@ -186,7 +186,7 @@
             <tbody id="cmp-body"></tbody>
           </table>
           <p class="agent-note" id="agent-note"></p>
-          <button class="btn btn-solid go" type="button" id="to-result">See your sample Form</button>
+          <button class="btn btn-solid go" type="button" id="to-result">See your sample result</button>
         </div>
       </section>
 
@@ -194,17 +194,17 @@
       <section class="step result" data-s="result">
         <div class="form">
           <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="arc" id="arc" cx="50" cy="50" r="44" pathLength="100"/></svg>
-          <div><div class="num" id="f-num">0</div><span>sample Form</span></div>
+          <div><div class="num" id="f-num">0</div><span>sample score</span></div>
         </div>
         <div class="parts">
           <div class="part"><p class="k">Attention</p><p class="v" id="r1"></p><p class="sub" id="r1s"></p></div>
           <div class="part"><p class="k">Memory</p><p class="v" id="r2"></p><p class="sub">From memory, checked against your notes</p></div>
           <div class="part"><p class="k">Reasoning</p><p class="v" id="r3"></p><p class="sub">Points that matched the right answer</p></div>
         </div>
-        <p class="formula">Sample Form, 0 to 100 = 40% attention (first try 100, second try 50) + 30% memory (right out of 3) + 30% reasoning (points right out of 2).</p>
-        <p class="own">This is a sample with canned material, no 90-day baseline and no clinical meaning. A member&rsquo;s check uses their own work of the day before, new every day, read against their own last 90 days.</p>
+        <p class="formula">Sample score, 0 to 100 = 40% attention (first try 100, second try 50) + 30% memory (right out of 3) + 30% reasoning (points right out of 2).</p>
+        <p class="own">A sample with made-up material and no clinical meaning. The real assessment runs in your first week, with the piece on.</p>
         <div class="actions">
-          <a class="btn btn-solid" href="how-it-works.html#check">How the real check works</a>
+          <a class="btn btn-solid" href="how-it-works.html#training">How the training works</a>
           <a class="btn btn-line" href="membership.html">Try the piece for 30 days</a>
         </div>
         <button class="again" type="button" id="again">Try another set</button>
@@ -219,7 +219,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html">Where to train</a></li>
+      <li><a href="beyond.html">Where it goes</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>
@@ -229,7 +229,7 @@
       <li><a href="../index.html">Back to the case</a></li>
     </ul>
     <div class="base">
-      <p>Aude is a fictional company set in 2035. This check is a sample.</p>
+      <p>Aude is a fictional company set in 2035. This assessment is a sample.</p>
       <svg viewBox="0 0 182 64" role="img" aria-label="Aude">
         <path d="M7 21 A19 19 0 0 1 7 53" fill="none" style="stroke: var(--aude-accent)" stroke-width="7.5" stroke-linecap="round"/>
         <g fill="none" style="stroke: var(--aude-ink)" stroke-width="7.5" transform="translate(10 0)">
@@ -430,7 +430,7 @@
     requestAnimationFrame(function () { arc.style.strokeDashoffset = 100 - form; });
     if (reduce) n.textContent = form;
     else { var t0 = performance.now(); (function tick(t) { var p = clamp((t - t0) / 1200); n.textContent = Math.round(form * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0); }
-    say("Sample Form " + form + " out of 100. Sample only, no clinical meaning.");
+    say("Sample score " + form + " out of 100. Sample only, no clinical meaning.");
     focus($("again"));
     window.__audeCheck = { form: form, set: set.name, find: st.find, right: st.right, pts: st.pts };
   }

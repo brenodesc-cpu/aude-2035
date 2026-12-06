@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aude, a company for 2035</title>
-<meta name="description" content="Breno Cavalcanti's Norte Compass case: Aude, the wearable for your mind: a number for your mind, read on your body, and a way to look after it outside work. The company, the video and how the work was done.">
+<meta name="description" content="Breno Cavalcanti's Norte Compass case: Aude, the wearable for your mind. The piece reads how your mind is doing, Aude tells you what to do today, and your agent arranges your day around it.">
 <link rel="stylesheet" href="process/hub.css">
 <style>
   .p-hero { padding: clamp(40px, 7vh, 88px) 0 clamp(40px, 6vh, 72px); }
@@ -14,7 +14,7 @@
   .p-q span { display: block; }
   .p-q span + span { margin-top: .32em; }
   .p-q .q-last { color: var(--aude-accent); }
-  .p-a { font-size: clamp(19px, 1.8vw, 23px); margin: 28px 0 0; max-width: 30ch; text-wrap: pretty; }
+  .p-a { font-size: clamp(19px, 1.8vw, 23px); margin: 28px 0 0; max-width: 38ch; text-wrap: pretty; }
   .p-a b { font-weight: 600; }
   .p-nox { margin: 0; }
   .p-nox img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
@@ -48,7 +48,7 @@
   .stages a { display: block; text-decoration: none; color: inherit; }
   .stages a b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
   .stages a:hover b { color: var(--aude-accent); text-decoration-color: currentColor; }
-  .week { margin: 44px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .week { margin: 44px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
   .week > div { border-top: 1px solid var(--aude-ink); padding-top: 14px; }
   .week h3 { font-family: var(--aude-font-display); font-weight: 500; font-size: 1.125rem; letter-spacing: -0.01em; margin: 0 0 12px; }
   .week ul { list-style: none; margin: 0 0 14px; padding: 0; }
@@ -84,6 +84,27 @@
   .work .gh a:hover { color: var(--aude-bg); background: color-mix(in srgb, var(--aude-ink) 85%, var(--aude-bg)); }
   .work-note { margin: 16px 0 0; font-size: .875rem; color: var(--aude-ink-soft); }
 
+  .loop-sec { padding: 0 0 clamp(40px, 6vh, 72px); }
+  .loop { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+  .loop .box { fill: var(--aude-surface); stroke: color-mix(in srgb, var(--aude-ink) 18%, transparent); stroke-width: 1.2; }
+  .loop .t { font-family: var(--aude-font-display); font-weight: 500; font-size: 22px; fill: var(--aude-ink); }
+  .loop .s { font-size: 16px; fill: var(--aude-ink-soft); }
+  .loop .n { font-family: var(--aude-font-display); font-size: 15px; fill: var(--aude-accent); font-weight: 600; }
+  .loop .arr { fill: none; stroke: var(--aude-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .loop .ink { fill: none; stroke: var(--aude-ink); stroke-width: 2; stroke-linecap: round; }
+  .loop .acc { fill: none; stroke: var(--aude-accent); stroke-width: 7; stroke-linecap: round; }
+  .loop .bar { fill: var(--aude-accent); }
+  .loop-m { display: none; max-width: 420px; }
+  @media (max-width: 600px) { .loop-d { display: none; } .loop-m { display: block; } }
+  .grp { font-family: var(--aude-font-display); font-weight: 500; font-size: 1.125rem; margin: 40px 0 0; padding-top: 12px; border-top: 1.5px solid var(--aude-ink); }
+  .grp:first-of-type { margin-top: 0; }
+  .ledger ol { margin: 6px 0 0; padding-left: 1.2em; }
+  .world { list-style: none; margin: 0; padding: 0; }
+  .world li { display: grid; grid-template-columns: 18rem 1fr; gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--aude-line); }
+  .world li:first-child { border-top: 0; }
+  .world b { font-weight: 600; }
+  .world .src { font-size: .8125rem; color: var(--aude-ink-soft); }
+
   @media (max-width: 860px) {
     .p-hero .wrap { grid-template-columns: 1fr; }
     .p-nox img { max-width: 340px; }
@@ -97,6 +118,7 @@
     .stages a { display: grid; grid-template-columns: 8.75rem 1fr; gap: 12px; align-items: baseline; }
     .stages span { margin-top: 0; }
     .ledger > div { grid-template-columns: 1fr; gap: 4px; }
+    .world li { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { .vsl-play, .go-main { transition: none; } }
 </style>
@@ -127,12 +149,43 @@
           <span>Agents are taking it out of the mind.</span>
           <span class="q-last">What is born next?</span>
         </h1>
-        <p class="p-a"><b>Aude</b>, the wearable for your mind. It shows how much your mind worked today and how sharp it is, with a way to train it outside work.</p>
+        <p class="p-a"><b>Aude</b>, the wearable for your mind. The piece reads how your mind is doing, Aude tells you what to do about it today, your agent arranges your day around it, and you watch your capacities go up over the months.</p>
       </div>
       <figure class="p-nox">
         <img src="img/nox-aude.svg" alt="Nox, Norte's star character, wearing the Aude piece behind the ear" width="380" height="447" fetchpriority="high">
         <figcaption>Nox, from Norte, wearing an Aude.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="loop-sec" aria-label="How Aude helps a person">
+    <div class="wrap">
+      <svg class="loop loop-d" viewBox="0 0 760 400" role="img" aria-label="The loop: the piece reads your mind, Aude tells you what to do today, your agent arranges the day, your capacities go up, and the piece reads again">
+        <rect class="box" x="10" y="10" width="320" height="150" rx="18"/>
+        <text class="n" x="34" y="44">1</text><text class="t" x="34" y="80">The piece reads</text><text class="s" x="34" y="108">reasoning, attention,</text><text class="s" x="34" y="130">fatigue and sleep</text>
+        <path class="ink" d="M262 52 c 34 6 40 56 4 70"/><path class="acc" d="M282 66 a 22 22 0 0 1 0 40"/>
+        <rect class="box" x="430" y="10" width="320" height="150" rx="18"/>
+        <text class="n" x="454" y="44">2</text><text class="t" x="454" y="80">Aude tells you</text><text class="s" x="454" y="108">&ldquo;Your mind is at its best</text><text class="s" x="454" y="130">from 9 to 11. Put the hard thing there.&rdquo;</text>
+        <rect class="box" x="430" y="240" width="320" height="150" rx="18"/>
+        <text class="n" x="454" y="274">3</text><text class="t" x="454" y="310">Your agent arranges the day</text><text class="s" x="454" y="338">moves the meeting, protects</text><text class="s" x="454" y="360">the reading hour</text>
+        <rect class="box" x="10" y="240" width="320" height="150" rx="18"/>
+        <text class="n" x="34" y="274">4</text><text class="t" x="34" y="310">Your capacities go up</text><text class="s" x="34" y="338">attention: 9 to 22 minutes</text><text class="s" x="34" y="360">in three months</text>
+        <rect class="bar" x="262" y="342" width="14" height="22" rx="3" opacity=".45"/><rect class="bar" x="282" y="326" width="14" height="38" rx="3" opacity=".7"/><rect class="bar" x="302" y="304" width="14" height="60" rx="3"/>
+        <path class="arr" d="M342 85 H 418 M408 75 l10 10 -10 10"/>
+        <path class="arr" d="M590 172 V 228 M580 218 l10 10 10 -10"/>
+        <path class="arr" d="M418 315 H 342 M352 305 l-10 10 10 10"/>
+        <path class="arr" d="M170 228 V 172 M160 182 l10 -10 10 10"/>
+      </svg>
+      <svg class="loop loop-m" viewBox="0 0 400 680" aria-hidden="true">
+        <rect class="box" x="10" y="10" width="340" height="130" rx="18"/><text class="n" x="30" y="42">1</text><text class="t" x="30" y="76">The piece reads</text><text class="s" x="30" y="102">reasoning, attention,</text><text class="s" x="30" y="124">fatigue and sleep</text>
+        <path class="arr" d="M180 146 V 174 M170 164 l10 10 10 -10"/>
+        <rect class="box" x="10" y="180" width="340" height="130" rx="18"/><text class="n" x="30" y="212">2</text><text class="t" x="30" y="246">Aude tells you</text><text class="s" x="30" y="272">&ldquo;Your mind is at its best</text><text class="s" x="30" y="294">from 9 to 11. Put the hard thing there.&rdquo;</text>
+        <path class="arr" d="M180 316 V 344 M170 334 l10 10 10 -10"/>
+        <rect class="box" x="10" y="350" width="340" height="130" rx="18"/><text class="n" x="30" y="382">3</text><text class="t" x="30" y="416">Your agent arranges the day</text><text class="s" x="30" y="442">moves the meeting, protects</text><text class="s" x="30" y="464">the reading hour</text>
+        <path class="arr" d="M180 486 V 514 M170 504 l10 10 10 -10"/>
+        <rect class="box" x="10" y="520" width="340" height="130" rx="18"/><text class="n" x="30" y="552">4</text><text class="t" x="30" y="586">Your capacities go up</text><text class="s" x="30" y="612">attention: 9 to 22 minutes</text><text class="s" x="30" y="634">in three months</text>
+        <path class="arr" d="M352 585 H 380 V 75 H 360 M370 65 l-10 10 10 10"/>
+      </svg>
     </div>
   </section>
 
@@ -153,42 +206,28 @@
       <h2 class="p-h2" id="how">How I got to Aude, in eleven days</h2>
       <svg class="funnel" viewBox="0 0 1000 200" role="img" aria-label="From every trend AI could find, to about ten people, to nineteen ideas dropped, to Aude"><polygon class="f-body" points="0,2.0 20,4.2 40,6.3 60,8.3 80,10.3 100,12.3 120,14.2 140,16.2 160,18.1 180,20.0 200,21.9 220,23.8 240,25.6 260,27.5 280,29.4 300,31.2 320,33.1 340,34.9 360,36.8 380,38.6 400,40.4 420,42.2 440,44.1 460,45.9 480,47.7 500,49.5 520,51.3 540,53.1 560,54.9 580,56.7 600,58.5 620,60.3 640,62.0 660,63.8 680,65.6 700,67.4 720,69.1 740,70.9 760,72.7 780,74.4 800,76.2 820,78.0 840,79.7 860,81.5 880,83.2 900,85.0 920,86.8 940,88.5 940,111.5 920,113.2 900,115.0 880,116.8 860,118.5 840,120.3 820,122.0 800,123.8 780,125.6 760,127.3 740,129.1 720,130.9 700,132.6 680,134.4 660,136.2 640,138.0 620,139.7 600,141.5 580,143.3 560,145.1 540,146.9 520,148.7 500,150.5 480,152.3 460,154.1 440,155.9 420,157.8 400,159.6 380,161.4 360,163.2 340,165.1 320,166.9 300,168.8 280,170.6 260,172.5 240,174.4 220,176.2 200,178.1 180,180.0 160,181.9 140,183.8 120,185.8 100,187.7 80,189.7 60,191.7 40,193.7 20,195.8 0,198.0"/><line x1="44" y1="48" x2="128" y2="48" class="f-x"/><line x1="44" y1="65.5" x2="112" y2="65.5" class="f-x"/><line x1="44" y1="83" x2="128" y2="83" class="f-x"/><line x1="44" y1="100.5" x2="112" y2="100.5" class="f-x"/><line x1="44" y1="118" x2="128" y2="118" class="f-x"/><line x1="44" y1="135.5" x2="112" y2="135.5" class="f-x"/><line x1="44" y1="153" x2="128" y2="153" class="f-x"/><circle cx="242" cy="57" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="303" cy="52" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="282" cy="84" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="193" cy="101" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="195" cy="45" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="261" cy="139" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="205" cy="64" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="299" cy="151" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="364" cy="54" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="342" cy="78" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="209" cy="50" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="239" cy="139" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="216" cy="111" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="301" cy="86" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="284" cy="49" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="240" cy="111" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="266" cy="76" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="330" cy="122" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="280" cy="144" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="318" cy="77" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="210" cy="99" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="189" cy="123" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="324" cy="108" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="311" cy="111" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="290" cy="95" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="338" cy="147" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="270" cy="120" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="254" cy="121" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="193" cy="136" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="234" cy="89" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="292" cy="73" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="183" cy="89" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="359" cy="120" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="349" cy="129" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="255" cy="88" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="221" cy="57" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="182" cy="53" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="201" cy="82" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="187" cy="150" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="269" cy="98" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="246" cy="71" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="336" cy="64" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="213" cy="135" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="248" cy="42" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="187" cy="70" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="230" cy="124" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="360" cy="95" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="356" cy="150" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="338" cy="98" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="303" cy="134" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="257" cy="154" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="317" cy="64" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="206" cy="36" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="229" cy="74" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="206" cy="154" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="264" cy="62" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="286" cy="130" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="357" cy="75" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="223" cy="158" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="366" cy="134" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="316" cy="47" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="194" cy="165" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="229" cy="39" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="255" cy="101" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="315" cy="142" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="332" cy="135" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="286" cy="115" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="298" cy="121" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="273" cy="41" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="368" cy="109" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="277" cy="63" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="318" cy="95" r="4.2" class="f-dot" style="opacity:.3"/><circle cx="532" cy="110" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="445" cy="61" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="564" cy="76" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="480" cy="87" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="447" cy="121" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="514" cy="85" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="496" cy="92" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="423" cy="69" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="431" cy="136" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="561" cy="133" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="476" cy="71" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="436" cy="79" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="498" cy="130" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="531" cy="94" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="469" cy="102" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="462" cy="86" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="404" cy="79" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="486" cy="110" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="398" cy="120" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="559" cy="98" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="501" cy="62" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="465" cy="136" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="546" cy="124" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="567" cy="114" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="512" cy="120" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="448" cy="97" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="545" cy="81" r="4.2" class="f-dot" style="opacity:.42"/><circle cx="447" cy="139" r="4.2" class="f-dot" style="opacity:.42"/><path d="M685 84l8 8M693 84l-8 8" class="f-x"/><path d="M638 92l8 8M646 92l-8 8" class="f-x"/><path d="M714 111l8 8M722 111l-8 8" class="f-x"/><path d="M637 119l8 8M645 119l-8 8" class="f-x"/><path d="M624 74l8 8M632 74l-8 8" class="f-x"/><path d="M610 90l8 8M618 90l-8 8" class="f-x"/><path d="M754 106l8 8M762 106l-8 8" class="f-x"/><path d="M728 81l8 8M736 81l-8 8" class="f-x"/><path d="M714 92l8 8M722 92l-8 8" class="f-x"/><path d="M664 89l8 8M672 89l-8 8" class="f-x"/><path d="M764 87l8 8M772 87l-8 8" class="f-x"/><path d="M661 110l8 8M669 110l-8 8" class="f-x"/><path d="M741 94l8 8M749 94l-8 8" class="f-x"/><path d="M606 73l8 8M614 73l-8 8" class="f-x"/><path d="M601 110l8 8M609 110l-8 8" class="f-x"/><path d="M682 109l8 8M690 109l-8 8" class="f-x"/><path d="M618 121l8 8M626 121l-8 8" class="f-x"/><path d="M654 74l8 8M662 74l-8 8" class="f-x"/><path d="M772 106l8 8M780 106l-8 8" class="f-x"/><line x1="170" y1="23" x2="170" y2="177" class="f-sep"/><line x1="380" y1="43" x2="380" y2="157" class="f-sep"/><line x1="590" y1="62" x2="590" y2="138" class="f-sep"/><line x1="790" y1="79" x2="790" y2="121" class="f-sep"/><circle cx="905" cy="100" r="6" class="f-dot" style="opacity:.9"/><path d="M948 78 A26 26 0 0 1 948 122" class="f-piece"/></svg>
       <ol class="stages">
-        <li><a href="process/research.html#premises"><b>My premises</b><span>why people use their own minds less by 2035, in seven steps</span></a></li>
-        <li><a href="process/research.html#trends"><b>26 trends</b><span>mapped with AI in six themes, 22 with a linked source</span></a></li>
-        <li><a href="process/ideas.html#conversations"><b>10 people</b><span>the premises taken into talks, and into Claude, Grok and ChatGPT</span></a></li>
-        <li><a href="process/ideas.html#dropped"><b>19 ideas</b><span>crossed with the premises and dropped one by one</span></a></li>
-        <li><a href="aude/index.html"><b>Aude</b><span>what was left, built on 5 Dec, the building day</span></a></li>
+        <li><a href="process/research.html#premises"><b>My premises</b><span>seven steps, each with a source</span></a></li>
+        <li><a href="process/research.html#trends"><b>26 trends</b><span>mapped with AI in six themes</span></a></li>
+        <li><a href="process/ideas.html#conversations"><b>10 people</b><span>talks, and Claude, Grok and ChatGPT</span></a></li>
+        <li><a href="process/ideas.html#dropped"><b>19 ideas</b><span>dropped one by one</span></a></li>
+        <li><a href="aude/index.html"><b>Aude</b><span>what was left, built on 5 Dec</span></a></li>
       </ol>
       <!-- SLOT:process -->
       <div class="week">
         <div>
-          <h3>Ideas that fell</h3>
-          <ul>
-            <li><s>A marketplace of agents</s><span>already a 2026 idea</span></li>
-            <li><s>Agent risk insurance</s><span>obvious, already appearing</span></li>
-            <li><s>A certificate for thinking without AI</s><span>not new enough, far from the pain</span></li>
-            <li><s>A league of thinking games</s><span>a logic test again</span></li>
-            <li><s>A firm run like a teaching hospital</s><span>copied in a year</span></li>
-          </ul>
-          <a href="process/ideas.html#dropped">All 19, and ten more from conversations</a>
-        </div>
-        <div>
           <h3>Then I attacked Aude</h3>
           <p><b>27</b> of my <b>1,739</b> notes on Y Combinator and Paul Graham, turned against the thesis.</p>
-          <p>Then an AI agent read the case as a skeptical investor. Its verdict was &ldquo;pass&rdquo;, and I rebuilt the check, the training and the gyms.</p>
-          <p>Late on 5 Dec I went back to first principles: the case had drifted to a problem about the agent, and mine is about the person.</p>
+          <p>Then an AI agent read the case as a skeptical investor. Its verdict was &ldquo;pass&rdquo;, and I rebuilt the training and the business.</p>
           <a href="process/decisions.html">What changed, day by day</a>
         </div>
         <div>
-          <h3>Where AI failed, 33 times</h3>
+          <h3>Where AI failed, 35 times</h3>
           <ul>
             <li><s>Many of the company ideas it listed</s><span>shallow and generic, a weak point of my own process</span></li>
             <li><s>US$ 9 a month</s><span>too cheap to carry a device and a service</span></li>
-            <li><s>Sleep figures credited to a paper</s><span>the paper does not contain them</span></li>
-            <li><s>A US$ 120 billion market</s><span>no count behind it, rebuilt as people times price</span></li>
             <li><s>&ldquo;The work is finished&rdquo;</s><span>said several times when it was not</span></li>
           </ul>
-          <a href="process/ai.html#wrong">All 33, in five groups</a>
+          <a href="process/ai.html#wrong">All 35, in five groups</a>
         </div>
       </div>
       <!-- /SLOT:process -->
@@ -198,71 +237,100 @@
   <section class="p-sec" aria-labelledby="brief">
     <div class="wrap">
       <h2 class="p-h2" id="brief">The case on one page</h2>
+      <h3 class="grp">The problem</h3>
       <dl class="ledger">
         <div>
           <dt>The problem</dt>
           <dd class="big">The mind weakens from lack of use</dd>
-          <dd>In 2035 the agent does the mental work, and the mind weakens from lack of use. It has started: students who practised maths with ChatGPT scored 17% lower on the exam without it. <span class="src"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">PNAS, 2025</a>, <a href="process/research.html#premises">the premises under it</a></span></dd>
+          <dd>In 2035 the agent does the mental work, the mind weakens from lack of use, and you can neither describe the loss nor look after it. Students who practised maths with ChatGPT scored 17% worse on the exam without it. <span class="src"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a></span></dd>
         </div>
         <div>
           <dt>The pain</dt>
           <dd class="big">Hard to describe</dd>
-          <dd>You feel your mind slower since the agent does everything, and you cannot say how much or in what. There is no number for it.</dd>
+          <dd>You feel slower and cannot say how much or in what. Your hours and your output stay the same, so nothing shows it. <span class="src">My assumption: I found no study</span></dd>
         </div>
         <div>
           <dt>It happened before</dt>
           <dd class="big">The body went first</dd>
-          <dd>When machines took the effort out of the day, people began to pay to make effort on purpose and to measure it. The loss got a number in 1968, with Cooper&rsquo;s 12-minute test, and 81 million Americans paid a gym in 2025. <span class="src"><a href="https://www.cooperinstitute.org/blog/50-years-of-the-cooper-12-minute-run">Cooper Institute</a>, <a href="https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/">HFA, 2026</a></span></dd>
+          <dd>When machines took the effort out of the day, people began paying to make effort on purpose and to measure it. 81 million Americans paid a gym in 2025. <span class="src"><a href="https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/">HFA, 2026</a></span></dd>
         </div>
+      </dl>
+
+      <h3 class="grp">The company</h3>
+      <dl class="ledger">
         <div>
           <dt>Who it is for</dt>
           <dd class="big">People paid to think</dd>
-          <dd>Lawyers, doctors, engineers, analysts. Their agent does most of the work, and their value is still their own judgement. They worked before agents, so they feel what changed.</dd>
+          <dd>Lawyers, doctors, engineers, analysts. Their agent does most of the work, and their judgement is still their value.</dd>
         </div>
         <div>
-          <dt>What it does</dt>
-          <dd class="big">A number for your mind, read on your body</dd>
-          <dd>A piece behind the ear reads the brain&rsquo;s electrical activity: how many minutes your mind worked hard (Load) and how you slept (Rest). It reads effort, never thoughts. A 3-minute check each morning shows how sharp you are (Form). <span class="src"><a href="aude/how-it-works.html">How it works</a></span></dd>
+          <dt>What it is</dt>
+          <dd class="big">A piece behind the ear that reads six things</dd>
+          <dd>Reasoning, attention, fatigue and sleep, plus stress and recovery. It reads how your mind is working, never what you think. <span class="src"><a href="aude/how-it-works.html">How it works</a></span></dd>
+        </div>
+        <div>
+          <dt>How it helps</dt>
+          <dd class="big">It tells you what to do today</dd>
+          <dd>A sample line: &ldquo;You barely reasoned on your own this week. Today: 30 minutes of reading.&rdquo; WHOOP does this for the body, and nobody does it for the mind.</dd>
+        </div>
+        <div>
+          <dt>Your agent</dt>
+          <dd class="big">It arranges the day around it</dd>
+          <dd>With your permission, the recommendation goes to the agent you already have, and it moves the meeting and protects the reading hour. This part only exists in 2035. <span class="src"><a href="aude/agents.html">The page for agents</a></span></dd>
+        </div>
+        <div>
+          <dt>The training</dt>
+          <dd class="big">The mind improves at what it trains</dd>
+          <dd>Short sessions without the agent, such as long reading or a hard problem. The difficulty goes up as the task gets easier. <span class="src"><a href="aude/sources.html#training-evidence">The evidence</a></span></dd>
         </div>
         <div>
           <dt>What you get</dt>
           <dd class="big">A mind in shape</dd>
-          <dd>You see each day how much you used your mind and how sharp it is, and you train what slips. People go to the gym so the body does not waste away, and they keep the car.</dd>
-        </div>
-        <div>
-          <dt>The training</dt>
-          <dd class="big">Effort on purpose</dd>
-          <dd>The care is use. You pick something hard to do with your own head, outside work, and the piece counts the minutes of real effort.</dd>
-        </div>
-        <div>
-          <dt>Does it work</dt>
-          <dd class="big">Aude promises the measure</dd>
-          <dd>The brain keeps what it practises, and trials support aerobic exercise and learning a hard skill. Brain games failed, and no program has been shown to raise general thinking at 25 to 50. Aude promises no gain in intelligence. <span class="src"><a href="aude/sources.html#training-evidence">The evidence</a></span></dd>
+          <dd>You see each capacity rise, and the same task cost less effort. Aude promises no gain in intelligence.</dd>
         </div>
         <div>
           <dt>Price</dt>
           <dd class="big">US$ 29 a month, piece included</dd>
-          <dd>About 8 million people already pay Oura or WHOOP for a daily number about their body, and 85% of Oura&rsquo;s members still pay after a year. The first 30 days are free, and you pay if you keep it. In 2026 dollars the price is about US$ 23. <span class="src"><a href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura filing, 2026</a>, <a href="aude/sources.html">WHOOP, 2026</a>, <a href="aude/membership.html">Membership</a></span></dd>
+          <dd>The first 30 days are free, and you pay if you keep it. In 2026 money that is about US$ 23. <span class="src"><a href="aude/membership.html">Membership</a></span></dd>
+        </div>
+        <div>
+          <dt>Who pays</dt>
+          <dd class="big">Three layers</dd>
+          <dd>The person pays for the piece. Agents and device makers pay to consult the algorithm, with the person&rsquo;s permission. From 2037, gyms host group training under licence. <span class="src"><a href="aude/business.html">The business</a></span></dd>
         </div>
         <div>
           <dt>Market</dt>
           <dd class="big">US$ 6.3 billion a year</dd>
-          <dd>900 million AI-exposed workers, 2% of them members, US$ 348 a year each. The 2040 plan is 1.2 million members and US$ 590 million a year. <span class="src"><a href="https://news.un.org/en/story/2025/05/1163486">ILO, 2025</a>, <a href="aude/business.html">the full count</a></span></dd>
+          <dd>900 million workers in jobs exposed to AI, 2% of them paying US$ 348 a year. The 2040 plan: 1.2 million members, US$ 590 million. <span class="src"><a href="https://news.un.org/en/story/2025/05/1163486">ILO, 2025</a>, <a href="aude/business.html">the full count</a></span></dd>
         </div>
-        <div>
-          <dt>Why 2035</dt>
-          <dd class="big">The sensor leaves the lab</dd>
-          <dd>Reading the mind&rsquo;s effort from behind the ear is lab work in 2026: round-the-ear electrodes tracked mental load in 395 drivers in a simulator. The case assumes that by 2035 it works all day, outside the lab. <span class="src"><a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2019.00940/full">Wascher, Frontiers in Neuroscience, 2019</a></span></dd>
-        </div>
+      </dl>
+
+      <h3 class="grp" id="world">Why 2035: the world we assume</h3>
+      <ul class="world">
+        <li><b>Agents do the work.</b><span>The length of task an agent finishes alone doubles every 3.6 months. <span class="src"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, Nov 2026</a></span></span></li>
+        <li><b>Delegating pays, so nobody goes back.</b><span>Writing tasks took 40% less time with ChatGPT, and the quality rose. <span class="src"><a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714">Noy and Zhang, Science, 2023</a></span></span></li>
+        <li><b>The brain keeps what it uses.</b><span>The hippocampus of London taxi trainees grew only in those who learned the city. <span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/">Woollett and Maguire, 2011</a></span></span></li>
+        <li><b>The first evidence of loss is mixed.</b><span>In exams done without AI, endoscopists found lesions in 22.4% after three months of using it, down from 28.4%. <span class="src"><a href="https://www.thelancet.com/journals/langas/article/PIIS2468-12532500133-5/abstract">Lancet Gastroenterology, 2025</a></span> A Norwegian trial that measured after the AI was removed found no drop. <span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13552228/">Endoscopy, 2026</a></span></span></li>
+        <li><b>People already pay for a number about the body.</b><span>About 8 million pay Oura or WHOOP for one every day. <span class="src"><a href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura filing, 2026</a>, <a href="aude/sources.html">WHOOP</a></span></span></li>
+        <li><b>The sensor leaves the lab.</b><span>In 2026, ear sensors tell light from heavy mental work 95% of the time in one session, and are not yet reliable for one person across days. The case assumes they are by 2035, learning each person from the training and the night. <span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10565859/">Cr&eacute;tot-Richert et al., 2023</a>, <a href="https://www.frontiersin.org/journals/neuroergonomics/articles/10.3389/fnrgo.2021.729197/full">Getzmann et al., 2021</a>, <a href="process/research.html#sensor">more</a></span></span></li>
+      </ul>
+
+      <h3 class="grp">Why it lasts, and what could kill it</h3>
+      <dl class="ledger">
         <div>
           <dt>Why it lasts</dt>
-          <dd class="big">Read on the body, tested in a room</dd>
-          <dd>In 2035 any software is copied in minutes, and any test on a screen can be answered by an agent. So the number is read on the body and tested every three months in a room, with a coach present. Pieces and rooms take years to spread, and five years of a person&rsquo;s history take five years to exist. <span class="src"><a href="aude/business.html">The business</a></span></dd>
+          <dd class="big">A copy of the piece does not copy Aude</dd>
+          <dd>The training gives the algorithm the answer key every day, and after years it knows your mind against your own past. It works with every agent, while each agent maker earns when you think less. <span class="src">Weak point: a giant with earbuds on hundreds of millions of ears has more raw signal, without the answer key.</span></dd>
+        </div>
+        <div>
+          <dt>Where it goes</dt>
+          <dd class="big">Each reading opens a path</dd>
+          <dd>After 2037, fatigue goes to risk jobs, attention to schools and sleep to doctors, always with the person&rsquo;s permission. <span class="src"><a href="aude/beyond.html">Where it goes</a></span></dd>
         </div>
         <div>
           <dt>What could kill it</dt>
           <dd class="big">3 risks</dd>
-          <dd>The effort reading may not be reliable outside the lab by 2035. People may not keep paying for a number about the mind as they do for the body. The sensor ends up in every earbud, and Aude is left with the years of history and the rooms. <span class="src"><a href="aude/business.html#risks">The answers</a></span></dd>
+          <dd><ol><li>The readings may not hold for one person, every day, outside the lab by 2035.</li><li>People may read the recommendation and not follow it, or stop paying.</li><li>A giant with earbuds builds the same reading and gives it away.</li></ol><span class="src"><a href="aude/business.html#risks">The answers</a></span></dd>
         </div>
       </dl>
     </div>
@@ -271,10 +339,8 @@
   <section class="p-go" aria-labelledby="go">
     <div class="wrap">
       <h2 id="go">Now see Aude, as it stands in 2035.</h2>
-      <p>The company's site, written from 2035, and a prototype of the app.</p>
       <div class="go-acts">
         <a class="go-main" href="aude/index.html">Visit Aude in 2035 <span aria-hidden="true">→</span></a>
-        <a class="go-alt" href="aude/check.html">Take a sample check</a>
         <a class="go-alt" href="aude/app.html">Try the app</a>
       </div>
     </div>
@@ -291,7 +357,6 @@
         <li><a href="brand/index.html">Brand book</a></li>
         <li class="gh"><a href="https://github.com/brenodesc-cpu/aude-2035" rel="noopener">All the code, open on GitHub ↗</a></li>
       </ul>
-      <p class="work-note">The repository is public under the MIT license.</p>
     </div>
   </section>
 </main>

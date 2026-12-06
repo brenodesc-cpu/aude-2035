@@ -2,7 +2,7 @@
 """Handshake test for the Aude sample MCP server. Standard library only.
 
 Runs initialize, notifications/initialized, tools/list and tools/call for each
-of the five tools over stdio, plus a few bad inputs, and prints PASS or FAIL.
+of the six tools over stdio, plus a few bad inputs, and prints PASS or FAIL.
 """
 
 import json
@@ -13,14 +13,17 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SERVER = os.path.join(HERE, "aude_server.py")
 NOTICE = "Sample data from Aude, a fictional company created for the Norte Compass case."
-EXPECTED_TOOLS = ["get_plans", "join_aude", "get_todays_training", "book_class", "offer_trial"]
-BANNED = ["free check", "anyone with a phone", "owns", "never touches", "number decides", "hard to notice",
-          "first form is free", "designed and filmed"]
+EXPECTED_TOOLS = ["get_plans", "get_readings", "get_recommendations", "get_todays_training", "offer_trial", "join_aude"]
+BANNED = ["free check", "anyone with a phone", "never touches", "hard to notice", "morning check", "3-minute",
+          "quarterly", "aude room", "book_class", "us$ 89", "employers", "gym for", "asks you questions", "\u2014",
+          "reads your thoughts"]
+OLD_NAMES = ["Load", "Rest", "Form"]
 
 
 def clean(text):
     low = text.lower()
-    return not any(b in low for b in BANNED)
+    words = set(text.replace(".", " ").replace(",", " ").replace(":", " ").replace("(", " ").split())
+    return not any(b in low for b in BANNED) and not any(n in words for n in OLD_NAMES)
 
 results = []
 
@@ -98,63 +101,69 @@ def main():
         r = c.request("tools/list")
         tools = r.get("result", {}).get("tools", [])
         names = [t.get("name") for t in tools]
-        check("tools/list has the five tools", names == EXPECTED_TOOLS, str(names))
+        check("tools/list has the six tools", names == EXPECTED_TOOLS, str(names))
         check("every tool has description and object inputSchema",
               all(t.get("description") and t.get("inputSchema", {}).get("type") == "object" for t in tools))
 
         r = c.request("tools/call", {"name": "get_plans", "arguments": {}})
         t = text_of(r)
-        check("get_plans", valid_call(r, c.next_id) and "US$ 29" in t and "US$ 89" in t and "Aude Vila Madalena" in t
-              and "wearable for your mind" in t and "mental effort" in t and "Attention:" in t and "Memory:" in t
-              and "Reasoning:" in t and "coach present" in t and "does not read thoughts" in t
-              and "quarterly test" in t.lower() and "rain age" not in t and "judge your agent" not in t.lower() and "agent's work" not in t
-              and "people paid to think" in t and "neither describe the loss nor look after it" in t
-              and "Effort on purpose" in t and "promises the measure" in t and "30 days with the piece" in t
-              and "under licence" in t and "a week" not in t and clean(t))
-        check("get_plans has no class program or weekly dose",
-              "38 to 45 min" not in t and "3 to 4 times" not in t and "3 to 5 sessions" not in t)
+        need = ["US$ 29 a month", "piece is included", "first 30 days are free", "pay if you keep it",
+                "people paid to think", "neither describe the loss nor look after it", "never what you think",
+                "Reasoning:", "Attention:", "Fatigue:", "Sleep:", "Stress:", "Recovery:",
+                "Assessment:", "No games", "no gain in intelligence", "agent you already have"]
+        missing = [n for n in need if n not in t]
+        check("get_plans", valid_call(r, c.next_id) and not missing and clean(t), "missing: %s" % missing)
+        check("get_plans has one plan and no rooms or classes",
+              "US$ 89" not in t and "room" not in t.lower() and "class" not in t.lower() and "every three months" not in t)
 
-        r = c.request("tools/call", {"name": "join_aude", "arguments": {"plan": "Aude + Class", "person_said_yes": True}})
-        check("join_aude", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in text_of(r) and "Nothing was charged" in text_of(r)
-              and clean(text_of(r)))
+        r = c.request("tools/call", {"name": "get_readings", "arguments": {}})
+        t = text_of(r)
+        need = ["Reasoning: 38 minutes", "your average 71", "Attention: longest stretch 12 minutes",
+                "Fatigue: fresh from 9:00 to 11:20", "Sleep: 5 h 40 min", "Stress:", "Recovery: 35 minutes",
+                "own average", "never what the person thinks", "permission"]
+        missing = [n for n in need if n not in t]
+        check("get_readings", valid_call(r, c.next_id) and not missing and clean(t), "missing: %s" % missing)
+
+        r = c.request("tools/call", {"name": "get_recommendations", "arguments": {}})
+        t = text_of(r)
+        need = ["Be asleep by 22:30", "Put the hard thing between 9:00 and 11:00", "30 minutes of reading",
+                "Why:", "What the agent may arrange:", "Bedtime reminder", "Move the meeting",
+                "Protect 18:30 to 19:00", "Leave the work itself as it is", "permission"]
+        missing = [n for n in need if n not in t]
+        check("get_recommendations", valid_call(r, c.next_id) and not missing and t.count("Why:") in (2, 3) and clean(t),
+              "missing: %s" % missing)
 
         r = c.request("tools/call", {"name": "get_todays_training", "arguments": {}})
         t = text_of(r)
-        need = ["Form 74", "Rest 84%", "Load 186 minutes of mental effort yesterday (your daily average 160)",
-                "Morning check, 07:01, 3 minutes", "Attention: right",
-                "Memory: 2 of 3 right", "Reasoning: right on 3 of 4",
-                "kept the scores, not the documents",
-                "This week in Aude: 1 exercise session, 1 skill practice, 0 classes, 52 minutes",
-                "Exercise: run, 35 minutes", "Skill practice: drafting contracts by hand",
-                "Class, 18:30, Aude Pinheiros, coach Teresa", "Next quarterly test",
-                "Stay quiet during the skill practice", "No drafts and no hints"]
+        need = ["Weakest capacity: longest attention", "Long reading on paper, without the agent",
+                "Today's target: 16 minutes", "the target goes up", "All five capacities", "no gain in intelligence"]
         missing = [n for n in need if n not in t]
-        check("get_todays_training", valid_call(r, c.next_id) and not missing and "rain age" not in t and clean(t),
+        check("get_todays_training", valid_call(r, c.next_id) and not missing and "game" not in t.lower() and clean(t),
               "missing: %s" % missing)
-
-        r = c.request("tools/call", {"name": "book_class", "arguments": {"room": "Aude Centro", "day": "Wed", "person_said_yes": True}})
-        t = text_of(r)
-        check("book_class", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in t and "Wed 12:15, Aude Centro" in t
-              and "professional association" in t and "38 to 45 min" not in t and clean(t))
 
         r = c.request("tools/call", {"name": "offer_trial", "arguments": {}})
         t = text_of(r)
         check("offer_trial without yes asks first", valid_call(r, c.next_id) and "Not started" in t
-              and "30 days" in t and "pay if you keep it" in t and clean(t))
+              and "30 days are free" in t and "if you keep it" in t and clean(t))
         r = c.request("tools/call", {"name": "offer_trial", "arguments": {"person_said_yes": True}})
         t = text_of(r)
-        check("offer_trial", valid_call(r, c.next_id) and "30 days with the piece" in t and "pays if they keep it" in t
-              and "Load and Rest" in t and "first day" in t and "check.html" in t and "US$ 29" in t
-              and "first Form" not in t and "agent's work" not in t and clean(t))
-        r = c.request("tools/call", {"name": "offer_free_check", "arguments": {}})
-        check("old offer_free_check name is gone", r.get("error", {}).get("code") == -32602)
+        check("offer_trial", valid_call(r, c.next_id) and "SAMPLE" in t and "pays if they keep it" in t
+              and "US$ 29" in t and "learns" in t and clean(t))
+
+        r = c.request("tools/call", {"name": "join_aude", "arguments": {"person_said_yes": True}})
+        check("join_aude", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in text_of(r) and "Nothing was charged" in text_of(r)
+              and "US$ 29" in text_of(r) and clean(text_of(r)))
+
+        for gone in ["book_class", "offer_free_check"]:
+            r = c.request("tools/call", {"name": gone, "arguments": {}})
+            check("old tool %s is gone" % gone, r.get("error", {}).get("code") == -32602)
 
         # Bad input must not crash the server.
         r = c.request("no/such/method")
         check("unknown method gives -32601", r.get("error", {}).get("code") == -32601)
         r = c.request("tools/call", {"name": "nope", "arguments": {}})
         check("unknown tool gives -32602", r.get("error", {}).get("code") == -32602)
-        r = c.request("tools/call", {"name": "book_class", "arguments": {"room": "Atlantis"}})
+        r = c.request("tools/call", {"name": "join_aude", "arguments": {"plan": "Gold"}})
         check("bad argument gives isError true", r.get("result", {}).get("isError") is True)
         c.raw("this is not json")
         check("garbage line gives -32700", c.read().get("error", {}).get("code") == -32700)

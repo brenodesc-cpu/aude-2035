@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Aude works</title>
-<meta name="description" content="What Form, Rest and Load mean, what the piece behind your ear reads, how the 3-minute check works, and how to train.">
+<meta name="description" content="What the piece behind your ear reads, the five capacities, the training, and how your agent uses it.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -24,34 +24,6 @@
   .src { display: inline-block; margin-top: 10px; }
   h3 { margin: 0; }
   .sec-h3 { font: 500 clamp(24px, 2.6vw, 32px)/1.15 var(--aude-font-display); letter-spacing: -0.02em; }
-
-  /* the three numbers */
-  .nums { margin-top: clamp(48px, 6vw, 80px); gap: clamp(48px, 5vw, 72px) 40px; }
-  .numc svg { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto 24px 0; overflow: visible; }
-  .numc .big-num { font-size: clamp(56px, 6vw, 84px); }
-  .numc h3 { font: 500 22px/1.2 var(--aude-font-display); letter-spacing: -0.015em; margin: 18px 0 8px; }
-  .numc p { color: var(--aude-ink-soft); max-width: 30ch; }
-  .track { fill: none; stroke: var(--aude-line); stroke-width: 10; stroke-linecap: round; }
-  .val { fill: none; stroke: var(--aude-accent); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 32; }
-  html.js .val { stroke-dashoffset: 100; transition: stroke-dashoffset 1.6s var(--ease) .2s; }
-  html.js .in .val { stroke-dashoffset: 32; }
-  .needle { transform-box: view-box; transform-origin: 120px 120px; transform: rotate(-57.6deg); }
-  html.js .needle { transform: rotate(-180deg); transition: transform 1.6s var(--ease) .2s; }
-  html.js .in .needle { transform: rotate(-57.6deg); }
-  .tank-fill { transform-box: view-box; transform-origin: 120px 140px; }
-  html.js .tank-fill { transform: translateY(116px); transition: transform 1.6s var(--ease) .2s; }
-  html.js .in .tank-fill { transform: none; }
-  .bar { fill: var(--aude-accent); transform-box: fill-box; transform-origin: center bottom; }
-  .bar.gym { fill: var(--aude-highlight); }
-  html.js .bar { transform: scaleY(0); transition: transform 1.2s var(--ease); }
-  html.js .in .bar { transform: none; }
-  .base-line { stroke: var(--aude-line); stroke-width: 2; }
-  .exam { margin-top: clamp(40px, 5vw, 56px); display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--aude-bg); font-size: 16px; }
-  .exam-why { margin-top: 16px; max-width: 60ch; font-size: 15px; color: var(--aude-ink-soft); }
-  .numbers .exam-wrap .exam-why { margin-left: 0; }
-  .exam svg { width: 28px; height: 28px; flex: none; }
-
-  /* inside the piece */
   .inside .split { grid-template-columns: 1.15fr .85fr; margin-top: clamp(40px, 5vw, 64px); }
   .inside figure svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; overflow: visible; }
   .sensor { fill: var(--aude-highlight); }
@@ -66,126 +38,35 @@
   .parts b { display: block; font-weight: 500; }
   .parts span { color: var(--aude-ink-soft); font-size: 16px; }
   .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--aude-line); font-size: 12px; color: var(--aude-ink-soft); vertical-align: 2px; }
-  .ear-why { margin-top: clamp(64px, 8vw, 104px); }
-  .ear-why .grid3 { margin-top: 32px; gap: 40px clamp(24px, 3vw, 40px); }
-  .ear-why svg { display: block; width: 150px; height: 112px; margin-bottom: 16px; overflow: visible; }
-  .ear-why p { max-width: 30ch; }
-
-  /* the 3-minute check */
-  .tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(16px, 3vw, 40px); margin-top: clamp(48px, 6vw, 72px); }
-  .task { text-align: center; }
-  .task svg { display: block; width: 100%; max-width: 168px; height: auto; margin: 0 auto 16px; overflow: visible; }
-  .task h3 { font: 500 20px/1.2 var(--aude-font-display); }
-  .task p { color: var(--aude-ink-soft); font-size: 16px; margin-top: 6px; }
-  .check .actions { margin-top: clamp(40px, 5vw, 56px); }
-  .check .src { display: block; text-align: center; margin: 28px auto 0; max-width: 56ch; }
-
-  /* products (unused) */
-  .products { list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  .products li { background: var(--aude-surface); border-radius: 20px; padding: 20px 18px 18px; display: flex; flex-direction: column; }
-  .products svg { width: 52px; height: 40px; margin-bottom: 14px; overflow: visible; }
-  .products b { font-weight: 500; font-size: 16px; line-height: 1.25; }
-  .products .price { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin: 6px 0 4px; }
-  .products .price.no { font-size: 15px; color: var(--aude-ink-soft); font-weight: 500; letter-spacing: 0; margin-top: 10px; }
-  .products span { font-size: 14px; color: var(--aude-ink-soft); line-height: 1.35; }
-  .products a { margin-top: auto; padding-top: 12px; font-size: 13px; color: var(--aude-ink-soft); text-underline-offset: 3px; }
-  .proofs { margin-top: clamp(56px, 7vw, 88px); gap: clamp(48px, 6vw, 80px) clamp(32px, 5vw, 72px); }
-  .proofs .big { font-size: clamp(48px, 6vw, 76px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
-  .proofs .big small { font-size: .45em; letter-spacing: -0.02em; color: var(--aude-ink-soft); }
-  .proofs p { color: var(--aude-ink-soft); max-width: 36ch; margin-top: 14px; }
-  .proofs svg { display: block; width: 100%; max-width: 360px; height: auto; margin-bottom: 22px; overflow: visible; }
-  .kbar { fill: var(--aude-line); }
-  .kval { fill: var(--aude-accent); }
-
-  /* 2035 ladder */
-  .ladder { margin-top: clamp(40px, 5vw, 64px); display: grid; gap: 0; }
-  .rung { display: grid; grid-template-columns: 150px minmax(0, 1fr) 72px minmax(0, 1fr); gap: 20px; align-items: center; padding: 22px 0; border-top: 1px solid var(--aude-line); }
-  .rung:last-child { border-bottom: 1px solid var(--aude-line); }
-  .rung .k { font-weight: 500; }
-  .rung .yr { display: none; font-size: 13px; color: var(--aude-ink-soft); margin-bottom: 2px; }
-  .rung .to .yr { color: var(--aude-accent); font-weight: 500; }
-  .rung .from { color: var(--aude-ink-soft); font-size: 16px; }
-  .rung .to { font-size: 17px; }
-  .rung svg { width: 72px; height: 16px; overflow: visible; }
-  .ladder-head { display: grid; grid-template-columns: 150px minmax(0, 1fr) 72px minmax(0, 1fr); gap: 20px; font-size: 14px; color: var(--aude-ink-soft); padding-bottom: 10px; }
-  .ladder-head .to { color: var(--aude-accent); font-weight: 500; }
+  .six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px); text-align: left; }
+  .six .r { background: var(--aude-bg); border-radius: 20px; padding: 20px 22px; }
+  .six .r.main { background: color-mix(in srgb, var(--aude-accent) 8%, var(--aude-bg)); }
+  .six b { display: block; font-weight: 500; font-size: 20px; }
+  .six span { display: block; margin-top: 6px; color: var(--aude-ink-soft); font-size: 15px; line-height: 1.4; }
+  .caps { max-width: 680px; margin: clamp(40px, 5vw, 64px) auto 0; display: grid; gap: 18px; text-align: left; }
+  .cap { display: grid; grid-template-columns: 170px minmax(0, 1fr) 110px; gap: 16px; align-items: center; }
+  .cap b { font-weight: 500; font-size: 16px; }
+  .cap .n { font-size: 15px; color: var(--aude-accent); font-weight: 500; text-align: right; }
+  .cap .bar { position: relative; height: 10px; border-radius: 5px; background: var(--aude-line); }
+  .cap .bar i { position: absolute; inset: 0 auto 0 0; width: var(--b); border-radius: 5px; background: var(--aude-accent); }
+  .cap .bar::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: var(--a); width: 3px; border-radius: 2px; background: var(--aude-highlight); }
+  .key { font-size: 14px; color: var(--aude-ink-soft); margin-top: 18px; }
+  .key i { display: inline-block; width: 3px; height: 12px; background: var(--aude-highlight); margin: 0 6px 0 0; vertical-align: -1px; }
+  .key em { display: inline-block; width: 18px; height: 8px; border-radius: 4px; background: var(--aude-accent); margin: 0 6px 0 16px; }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(40px, 5vw, 56px); }
+  .acts div { background: var(--aude-bg); border-radius: 18px; padding: 14px 20px; text-align: left; max-width: 300px; }
+  .acts b { display: block; font-weight: 500; }
+  .acts span { font-size: 14px; color: var(--aude-accent); }
+  .promise { margin: 36px auto 0; max-width: 36ch; font-size: clamp(20px, 2vw, 24px); text-wrap: balance; }
+  .flow { max-width: 680px; margin: clamp(40px, 5vw, 64px) auto 32px; }
+  @media (max-width: 600px) { .flow .lbl { font-size: 22px; } }
+  .flow svg { display: block; width: 100%; height: auto; overflow: visible; }
   @media (max-width: 820px) {
-    .ladder-head { display: none; }
-    .rung { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 8px 12px; }
-    .rung .k { grid-column: 1 / -1; }
-    .rung svg { width: 40px; }
-    .rung .yr { display: block; }
+    .inside .split, .six { grid-template-columns: minmax(0, 1fr); }
+    .cap { grid-template-columns: minmax(0, 1fr) 96px; }
+    .cap .bar { grid-column: 1 / -1; grid-row: 2; }
   }
-
-  /* what it does not do */
-  .nots { list-style: none; padding: 0; margin: clamp(40px, 5vw, 56px) 0 0; display: grid; gap: 22px; max-width: 46ch; }
-  .nots li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; align-items: start; font-size: clamp(18px, 1.7vw, 21px); }
-  .nots svg { width: 28px; height: 28px; margin-top: 2px; }
-  .nots small { display: block; font-size: 15px; color: var(--aude-ink-soft); margin-top: 4px; }
-
-  /* the gym */
-  .wall { margin: clamp(48px, 7vw, 88px) auto 0; max-width: 920px; }
-  .wall svg { display: block; width: 100%; height: auto; }
-  .w-screen { fill: var(--aude-ink); }
-  .w-bar { fill: color-mix(in srgb, var(--aude-bg) 82%, var(--aude-accent)); transform-box: fill-box; transform-origin: center bottom; animation: live 3.4s ease-in-out infinite; }
-  .w-bar.gold { fill: var(--aude-highlight); }
-  @keyframes live { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
-  .gym .actions { margin-top: clamp(40px, 5vw, 56px); }
-
-
-  /* check parts */
-  .task .mark { font-size: 14px; margin-top: 10px; color: var(--aude-ink-soft); }
-  .task .mark b { color: var(--aude-ink); font-weight: 500; }
-  .whys { margin-top: clamp(48px, 6vw, 72px); gap: 32px clamp(24px, 3vw, 40px); text-align: left; }
-  .whys .big { font-size: clamp(30px, 3vw, 40px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
-  .whys p { color: var(--aude-ink-soft); font-size: 16px; margin-top: 10px; max-width: 32ch; }
-  .air .proofs { margin-top: clamp(40px, 5vw, 64px); }
-  .proofs.one { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
-  .rung.main .k { color: var(--aude-accent); }
-  .rung .k .tag { margin: 6px 0 0; display: table; }
-  .notsplit { align-items: start; margin-top: clamp(32px, 4vw, 48px); }
-  .notsplit .nots { margin-top: 0; }
-  .effort .big { font-size: clamp(40px, 5vw, 60px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
-  .effort .big small { font-size: .45em; color: var(--aude-ink-soft); }
-  .effort p { color: var(--aude-ink-soft); max-width: 36ch; margin-top: 14px; }
-  .effort svg { display: block; width: 100%; max-width: 360px; height: auto; margin-bottom: 22px; overflow: visible; }
-  /* training week */
-  .weekrows { margin-top: clamp(48px, 6vw, 72px); text-align: left; display: grid; }
-  .wrow { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px clamp(24px, 4vw, 64px); padding: 32px 0; border-top: 1px solid var(--aude-line); }
-  .wrow .big { font-size: clamp(40px, 4.4vw, 56px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .wrow .big small { font-size: .4em; color: var(--aude-ink-soft); letter-spacing: -0.01em; }
-  .wrow h3 { font: 500 21px/1.2 var(--aude-font-display); margin: 12px 0 4px; }
-  .wrow p, .mins span { color: var(--aude-ink-soft); font-size: 16px; }
-  .mins { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .mins li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
-  .mins b { font-weight: 500; color: var(--aude-accent); font-variant-numeric: tabular-nums; }
-  .mins .src { margin-top: 0; }
-  .limitbox { text-align: left; margin-top: 8px; padding: clamp(24px, 4vw, 40px); border-radius: 24px; background: var(--aude-surface); }
-  .limitbox p { margin-top: 12px; max-width: 64ch; }
-  .limitbox p + h3 { margin-top: 32px; }
-  .limitbox .games { color: var(--aude-ink-soft); font-size: 16px; }
-  .rooms-h { margin-top: clamp(64px, 8vw, 96px); }
-  .rooms { margin-top: 32px; gap: 32px; text-align: left; }
-  .rooms .big { font-size: clamp(44px, 5vw, 64px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .rooms p { color: var(--aude-ink-soft); font-size: 16px; margin-top: 8px; max-width: 30ch; }
-  .fine-c { margin: 28px auto 0; max-width: 60ch; color: var(--aude-ink-soft); font-size: 15px; }
-  @media (max-width: 820px) { .wrow { grid-template-columns: minmax(0, 1fr); } .whys, .rooms, .air .proofs { grid-template-columns: minmax(0, 1fr); } }
-
-  @media (max-width: 1080px) { .products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 820px) {
-    .inside .split { grid-template-columns: minmax(0, 1fr); }
-    .numc { text-align: center; }
-    .numc svg { margin-left: auto; margin-right: auto; }
-    .numc p { margin-left: auto; margin-right: auto; }
-    .numbers .exam-wrap { text-align: center; }
-    .numbers .exam-wrap .exam-why { margin-left: auto; margin-right: auto; }
-  }
-  @media (max-width: 600px) {
-    .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tasks { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-    .task svg { max-width: 150px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .pulse, .w-bar { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 </style>
 </head>
 <body id="top">
@@ -247,78 +128,15 @@
 
   <section class="page-hero">
     <div class="wrap">
-      <h1>A number for your mind, read on your body.</h1>
-      <p class="lede">What the three numbers mean, what the piece reads, and how to train.</p>
+      <h1>How Aude works.</h1>
+      <p class="lede">From the piece behind your ear to the day your agent arranges.</p>
     </div>
   </section>
 
-  <!-- 1 the three numbers -->
-  <section class="sec white numbers">
-    <div class="wrap">
-      <h2>Three numbers every morning.</h2>
-      <div class="grid3 nums">
-
-        <div class="numc" data-reveal>
-          <svg viewBox="0 0 240 140" aria-hidden="true">
-            <path class="track" d="M30 120 A90 90 0 0 1 210 120" pathLength="100"/>
-            <path class="val" d="M30 120 A90 90 0 0 1 210 120" pathLength="100"/>
-            <g class="needle"><line x1="120" y1="120" x2="192" y2="120" style="stroke: var(--aude-ink); stroke-width: 3; stroke-linecap: round"/></g>
-            <circle class="f-ink" cx="120" cy="120" r="7"/>
-          </svg>
-          <div class="big-num">74</div>
-          <h3>Form</h3>
-          <p>How sharp your mind is today, 0 to 100. A 3-minute check each morning, against your own last 90 days.</p>
-        </div>
-
-        <div class="numc" data-reveal>
-          <svg viewBox="0 0 240 140" aria-hidden="true">
-            <defs><mask id="tank"><rect x="70" y="4" width="100" height="132" rx="50" style="fill: var(--aude-surface)"/></mask></defs>
-            <g mask="url(#tank)">
-              <rect class="f-surface" x="70" y="4" width="100" height="132"/>
-              <rect class="f-acc tank-fill" x="70" y="25" width="100" height="111"/>
-            </g>
-            <rect x="70" y="4" width="100" height="132" rx="50" style="fill: none; stroke: var(--aude-line); stroke-width: 2"/>
-            <path d="M132 50 A15 15 0 1 1 112 34 A11 11 0 1 0 132 50 Z" style="fill: var(--aude-accent-ink)"/>
-          </svg>
-          <div class="big-num">84<small>%</small></div>
-          <h3>Rest</h3>
-          <p>Last night&rsquo;s sleep, read by the piece.</p>
-        </div>
-
-        <div class="numc" data-reveal>
-          <svg viewBox="0 0 240 140" aria-hidden="true">
-            <line class="base-line" x1="12" y1="129" x2="228" y2="129"/>
-            <rect class="bar" x="22" y="96" width="20" height="32" rx="4"/>
-            <rect class="bar" x="82" y="80" width="20" height="48" rx="4"/>
-            <rect class="bar" x="142" y="45" width="20" height="83" rx="4"/>
-            <rect class="bar gym" x="202" y="64" width="20" height="64" rx="4"/>
-            <line class="lead" x1="12" y1="74" x2="228" y2="74"/>
-            <circle class="f-soft" cx="62" cy="124" r="3"/><circle class="f-soft" cx="122" cy="124" r="3"/><circle class="f-soft" cx="182" cy="124" r="3"/>
-          </svg>
-          <div class="big-num">186<small>min</small></div>
-          <h3>Load</h3>
-          <p>Minutes of mental effort each day, read by the piece. Gold is yesterday, the dashed line your own average.</p>
-        </div>
-
-      </div>
-      <div class="exam-wrap">
-        <div class="exam">
-          <svg viewBox="0 0 28 28" aria-hidden="true">
-            <rect x="5" y="4" width="18" height="21" rx="3" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/>
-            <path d="M9 11 H19 M9 15 H19 M9 19 H15" style="stroke: var(--aude-accent); stroke-width: 1.8; stroke-linecap: round"/>
-          </svg>
-          <span>Every three months: 45 minutes on tasks you never trained, in an Aude room with a coach present.</span>
-        </div>
-        <p class="exam-why">Any test on a screen can be answered by an agent, so a number for the mind only counts when it is read on the body or taken in a room with someone present. Where no room is open yet, you take it at home with the piece on.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 inside the piece -->
   <section class="sec inside">
     <div class="wrap">
-      <h2>Inside the piece.</h2>
-      <p class="lede">Two jobs for the brain: sleep at night, for Rest, and mental effort during the day, for Load. It also logs your exercise. It does not read thoughts, the same way a heart sensor reads effort without knowing where you ran.</p>
+      <h2>One piece, behind your ear.</h2>
+      <p class="lede">The brain runs on electricity, and each state has its own rhythm. Dry sensors on the skin pick the rhythms up, the way a watch picks up your pulse. It reads how your mind works, never what you think.</p>
       <div class="split">
         <figure data-reveal>
           <svg viewBox="80 40 410 400" role="img" aria-label="The Aude piece curving behind the ear, with numbered parts: dry electrodes, motion sensor, optical heart sensor, skin temperature and battery">
@@ -364,104 +182,92 @@
           </svg>
         </figure>
         <ol class="parts">
-          <li><div><b>Dry electrodes</b><span>The brain&rsquo;s electrical activity (EEG), through the skin behind the ear. Sleep stages at night (Rest), mental effort during the day (Load).</span></div></li>
-          <li><div><b>Motion sensor</b><span>When you lie down and wake, and how hard you move when you exercise.</span></div></li>
-          <li><div><b>Optical heart sensor</b><span>Pulse at night, and heart rate during exercise.</span></div></li>
+          <li><div><b>Dry sensors</b><span>The brain&rsquo;s rhythms, through the skin.</span></div></li>
+          <li><div><b>Motion sensor</b><span>When you sleep, wake and exercise.</span></div></li>
+          <li><div><b>Heart sensor</b><span>Your pulse, for stress.</span></div></li>
           <li><div><b>Skin temperature</b><span>The drop that comes with sleep.</span></div></li>
-          <li><div><b>Battery</b><span>A week per charge, on a magnetic dock. The piece comes with the membership.</span></div></li>
+          <li><div><b>Battery</b><span>A week per charge.</span></div></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 3 the 3-minute check -->
-  <section class="sec white center check" id="check">
+  <section class="sec white center">
     <div class="wrap">
-      <h2>The 3-minute check.</h2>
-      <p class="lede">A test of you, each morning before work: attention, memory and reasoning, each marked right or wrong. The material is new every day, taken from your own day before.</p>
-      <div class="tasks" data-reveal>
-        <div class="task">
-          <svg viewBox="0 0 160 120" aria-hidden="true">
-            <rect class="line" x="34" y="6" width="92" height="108" rx="10"/>
-            <path class="line-soft" d="M48 26 H112 M48 42 H112 M48 74 H112 M48 90 H96"/>
-            <rect x="44" y="50" width="72" height="16" rx="4" style="fill: color-mix(in srgb, var(--aude-highlight) 40%, transparent)"/>
-            <path d="M48 58 H86" style="stroke: var(--aude-ink); stroke-width: 2.2; stroke-linecap: round"/>
-            <circle cx="104" cy="58" r="11" style="fill: none; stroke: var(--aude-accent); stroke-width: 2.6"/>
-          </svg>
-          <h3>Attention</h3>
-          <p>Aude takes a text from your own day and changes one fact in it. You find it.</p>
-          <p class="mark"><b>Right</b> if you mark the changed fact. <b>Wrong</b> if you mark anything else or pass.</p>
-        </div>
-        <div class="task">
-          <svg viewBox="0 0 160 120" aria-hidden="true">
-            <rect class="line" x="20" y="14" width="120" height="24" rx="12"/>
-            <rect class="line" x="20" y="48" width="120" height="24" rx="12"/>
-            <rect class="line" x="20" y="82" width="120" height="24" rx="12"/>
-            <path class="accent" d="M118 22 l5 5 l9 -10"/>
-            <path class="accent" d="M118 56 l5 5 l9 -10"/>
-            <path d="M120 88 l10 12 M130 88 l-10 12" style="stroke: var(--aude-highlight); stroke-width: 2.6; stroke-linecap: round"/>
-            <path class="line-soft" d="M32 26 H96 M32 60 H88 M32 94 H100"/>
-          </svg>
-          <h3>Memory</h3>
-          <p>Explain from memory a decision you made yesterday.</p>
-          <p class="mark">Each answer is checked against the record of that day.</p>
-        </div>
-        <div class="task">
-          <svg viewBox="0 0 160 120" aria-hidden="true">
-            <rect class="line" x="8" y="14" width="66" height="92" rx="10"/>
-            <rect x="86" y="14" width="66" height="92" rx="10" style="fill: var(--aude-accent)"/>
-            <text x="41" y="11" text-anchor="middle" class="lbl">You</text>
-            <text x="119" y="11" text-anchor="middle" class="lbl">Answer</text>
-            <path class="line-soft" d="M20 38 H62 M20 60 H62 M20 82 H50"/>
-            <path d="M98 38 H140 M98 60 H140 M98 82 H128" style="stroke: var(--aude-accent-ink); stroke-width: 1.6; stroke-linecap: round; opacity: .6"/>
-          </svg>
-          <h3>Reasoning</h3>
-          <p>One small problem. You solve it before you see any answer.</p>
-          <p class="mark">The two are compared point by point, and each point is marked.</p>
-        </div>
+      <h2>Six readings, all day and all night.</h2>
+      <div class="six">
+        <div class="r main"><b>Reasoning</b><span>Minutes your mind spent solving something hard. It stays low when you only approve what the agent did.</span></div>
+        <div class="r main"><b>Attention</b><span>How long you stayed on one thing, and your longest stretch.</span></div>
+        <div class="r main"><b>Fatigue</b><span>The hours your mind was fresh, and the hours it was spent.</span></div>
+        <div class="r main"><b>Sleep</b><span>Your deep sleep, when the mind fixes what it practised.</span></div>
+        <div class="r"><b>Stress</b><span>Read from the heart.</span></div>
+        <div class="r"><b>Recovery</b><span>How long your mind takes to recover after effort.</span></div>
       </div>
-      <div class="grid3 whys">
-        <div><div class="big">New</div><p>material every day, from your own day before. You cannot learn the answers, so the score does not rise from repetition.</p></div>
-        <div><div class="big">90 days</div><p>Form is read against your own last 90 days, so a drop means something changed for you.</p></div>
-        <div><div class="big">Scores only</div><p>Aude reads your material with your permission and keeps the scores, never the documents.</p></div>
-      </div>
-      <div class="actions"><a class="btn btn-solid" href="check.html">Try a 90-second sample</a></div>
     </div>
   </section>
 
-  <!-- 7 effort on purpose -->
-  <section class="sec center gym" id="training">
+  <section class="sec center">
     <div class="wrap">
-      <h2>Effort on purpose.</h2>
-      <p class="lede">The care is use. You pick something hard to do with your own head, outside work, and the piece counts the minutes of real effort.</p>
-      <div class="weekrows">
-        <div class="wrow" data-reveal>
-          <div class="wk-k"><h3>Aerobic exercise</h3><p>The piece logs it.</p></div>
-          <div class="wk-e"><p>It lifts the part of thinking that plans and holds a task in mind.</p></div>
-        </div>
-        <div class="wrow" data-reveal>
-          <div class="wk-k"><h3>A hard skill, without the agent</h3><p>Anything that is hard for you.</p></div>
-          <div class="wk-e"><p>A skill you practise without help is a skill you keep. How much you need is read from your own Load, against your own average.</p></div>
-        </div>
-        <div class="wrow" data-reveal>
-          <div class="wk-k"><h3>The class, if you want it</h3><p>US$ 89 a month.</p></div>
-          <div class="wk-e"><p>For people who want to train with others: one 45-minute class a week in an Aude room, with a coach and up to 16 people.</p></div>
-        </div>
+      <h2>Five capacities you train.</h2>
+      <p class="lede">They show only when the mind is put to work. A sample member, first week against month three:</p>
+      <div class="caps" data-reveal>
+        <div class="cap"><b>Longest attention</b><span class="bar" style="--a:27%;--b:65%"><i></i></span><span class="n">9 &rarr; 22 min</span></div>
+        <div class="cap"><b>Kept in memory</b><span class="bar" style="--a:40%;--b:62%"><i></i></span><span class="n">4 &rarr; 6 points</span></div>
+        <div class="cap"><b>Problem level</b><span class="bar" style="--a:30%;--b:50%"><i></i></span><span class="n">level 3 &rarr; 5</span></div>
+        <div class="cap"><b>Response speed</b><span class="bar" style="--a:52%;--b:64%"><i></i></span><span class="n">+12%</span></div>
+        <div class="cap"><b>Effort, same task</b><span class="bar" style="--a:80%;--b:55%"><i></i></span><span class="n">lower</span></div>
       </div>
-      <div class="limitbox">
-        <h3 class="sec-h3">Aude promises the measure.</h3>
-        <p>You see your weeks of effort next to your Form, in your own numbers. Aude makes no promise of more intelligence.</p>
-        <p><a class="text-link" href="sources.html#training-evidence">The evidence</a></p>
-      </div>
+      <p class="key"><i></i>first week<em></em>month three</p>
+    </div>
+  </section>
 
-      <h3 class="sec-h3 rooms-h">The rooms.</h3>
-      <p class="fine-c">The test every three months and the class happen in an Aude room, with a certified coach. There are 15 in São Paulo, inside gyms, universities and professional associations, and the host never sees a member&rsquo;s numbers.</p>
-      <div class="actions"><a class="btn btn-line" href="membership.html">Compare the plans</a></div>
+  <section class="sec white center" id="training">
+    <div class="wrap">
+      <h2>Training, at home, from day one.</h2>
+      <p class="lede">Short sessions without the agent. The piece reads your effort, and the task gets harder when it gets easy for you, like the weight on a bar.</p>
+      <div class="acts">
+        <div><b>Long reading</b><span>attention</span></div>
+        <div><b>Retelling it from memory</b><span>memory</span></div>
+        <div><b>A hard problem, or your own part before the agent&rsquo;s</b><span>reasoning</span></div>
+        <div><b>An instrument or a language</b><span>attention and memory</span></div>
+        <div><b>Aerobic exercise</b><span>the whole mind</span></div>
+      </div>
+      <p class="promise">The mind improves at what it trains. Aude promises that, and no gain in intelligence.</p>
+      <p class="small muted" style="margin-top:12px">Later: train in a group, in a space near you.</p>
+    </div>
+  </section>
+
+  <section class="sec center">
+    <div class="wrap">
+      <h2>Your agent uses it, with your permission.</h2>
+      <p class="lede">Aude sends its advice to the agent you already use. The agent arranges your day around it.</p>
+      <figure class="flow" data-reveal>
+        <svg viewBox="0 0 640 190" role="img" aria-label="The piece sends its reading to Aude, Aude sends advice to your agent through a lock you open, and your agent arranges your calendar">
+          <use href="#piece" x="34" y="40" width="50" height="100"/>
+          <text class="lbl" x="60" y="172" text-anchor="middle">Piece</text>
+          <path class="accent" d="M100 90 H200"/>
+          <circle cx="250" cy="90" r="44" class="f-acc"/>
+          <text x="250" y="97" text-anchor="middle" style="font: 500 20px var(--aude-font-body); fill: var(--aude-accent-ink)">Aude</text>
+          <path class="accent" d="M300 90 H400"/>
+          <g><path d="M342 76 V70 A8 8 0 0 1 358 70 V76" class="line"/><rect x="336" y="75" width="28" height="22" rx="4" style="fill: var(--aude-bg); stroke: var(--aude-ink); stroke-width: 2"/></g>
+          <text class="lbl" x="350" y="130" text-anchor="middle">Your permission</text>
+          <rect x="410" y="58" width="76" height="64" rx="16" style="fill: var(--aude-surface); stroke: var(--aude-accent); stroke-width: 2.6"/>
+          <text class="lbl" x="448" y="172" text-anchor="middle">Your agent</text>
+          <path class="accent" d="M496 90 H530"/>
+          <rect x="540" y="44" width="80" height="92" rx="10" style="fill: var(--aude-surface); stroke: var(--aude-line); stroke-width: 2"/>
+          <rect x="550" y="58" width="60" height="18" rx="4" class="f-acc"/>
+          <rect x="550" y="84" width="60" height="14" rx="4" class="f-soft"/>
+          <rect x="550" y="106" width="60" height="18" rx="4" class="f-ink"/>
+          <text class="lbl" x="580" y="172" text-anchor="middle">Your day</text>
+        </svg>
+      </figure>
+      <a class="text-link" href="agents.html">For agents</a>
       <div class="next"><a href="index.html">&larr; Home</a><a href="membership.html">Membership &rarr;</a></div>
     </div>
   </section>
 
 </main>
+
 
 <footer>
   <div class="wrap">
@@ -469,7 +275,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html">Where to train</a></li>
+      <li><a href="beyond.html">Where it goes</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>

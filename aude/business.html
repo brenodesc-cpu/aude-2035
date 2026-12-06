@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aude, the business</title>
-<meta name="description" content="The US$ 29 membership is the business. Licensed rooms, and one number set from launch to 2040.">
+<meta name="description" content="Three layers and who pays, why a person buys, the numbers to 2040, why it lasts and what could kill it.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -19,17 +19,6 @@
   .key .k-acc { background: var(--aude-accent); }
   .key .k-gold { background: var(--aude-highlight); }
   .key .k-plan { background: repeating-linear-gradient(135deg, var(--aude-accent) 0 5px, color-mix(in srgb, var(--aude-accent) 72%, var(--aude-bg)) 5px 7px); }
-
-  /* 1 opening: share of revenue */
-  .share { margin: clamp(36px, 5vw, 56px) auto 0; width: min(230px, 62vw); }
-  .share svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .share .track { fill: none; stroke: var(--soft-fill); stroke-width: 22; }
-  .share .arc { fill: none; stroke: var(--aude-accent); stroke-width: 22; stroke-dasharray: 70 100; transform: rotate(-90deg); transform-origin: 100px 100px; }
-  html.js .share .arc { stroke-dashoffset: 70; transition: stroke-dashoffset 1.6s var(--ease) .2s; }
-  html.js .share.in .arc { stroke-dashoffset: 0; }
-  .share-cap { margin-top: 28px; }
-  .share-cap .big-num { font-size: clamp(56px, 7vw, 88px); }
-  .share-cap p { color: var(--aude-ink-soft); max-width: 30ch; margin: 10px auto 0; text-wrap: balance; }
 
   /* 2 gyms teach every piece */
   .fan .ray { fill: none; stroke: color-mix(in srgb, var(--aude-ink-soft) 30%, transparent); stroke-width: 1; }
@@ -51,13 +40,6 @@
   .split89 .s29 b { color: var(--aude-accent-ink); }
   .split89 .s15 { background: var(--aude-highlight); color: var(--aude-ink); }
   @media (max-width: 640px) { .split89 { flex-direction: column; } .split89 span { flex: none; } }
-  .cases { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 56px); }
-  .cases h3 { margin: clamp(40px, 5vw, 56px) 0 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; }
-  .cases h3 span { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--aude-ink-soft); margin-top: 4px; }
-  .cases .ledger { margin-top: 20px; }
-  @media (min-width: 721px) { .cases .ledger li { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); } }
-  .cases .ledger .r { font-size: clamp(20px, 2vw, 26px); }
-  @media (max-width: 900px) { .cases { grid-template-columns: minmax(0, 1fr); } }
   .math { list-style: none; padding: 0; margin: clamp(36px, 5vw, 56px) auto 0; max-width: 760px; display: grid; gap: 10px; text-align: left; font-variant-numeric: tabular-nums; }
   .math li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; font-size: 16px; }
   .math span { color: var(--aude-ink-soft); }
@@ -75,14 +57,6 @@
   .fact-block { margin-top: 40px; }
   .fact-block p { color: var(--aude-ink-soft); margin-top: 8px; max-width: 34ch; }
   .fact-block .src { display: inline-block; margin-top: 14px; }
-
-  /* why people pay */
-  .proof { list-style: none; padding: 0; margin: clamp(48px, 6vw, 72px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(24px, 3vw, 48px); text-align: left; }
-  .proof .n { font-size: clamp(40px, 4.4vw, 56px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .proof p { color: var(--aude-ink-soft); font-size: 16px; margin-top: 10px; max-width: 30ch; }
-  .proof .src { display: inline-block; margin-top: 8px; font-size: 13px; }
-  @media (max-width: 900px) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .proof { grid-template-columns: minmax(0, 1fr); } }
 
   /* how it sells: the funnel */
   .funnel { list-style: none; padding: 0; margin: clamp(48px, 6vw, 72px) 0 0; display: grid; gap: 26px; }
@@ -214,18 +188,28 @@
 
   /* 8 the answer to a copy */
   .sec.green h2 { font-size: clamp(30px, 4.2vw, 52px); max-width: 22ch; }
-  .cross { width: 100%; max-width: 520px; margin-left: auto; }
-  .cross .axis { fill: none; stroke: color-mix(in srgb, var(--aude-accent-ink) 45%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .cross .aude { fill: none; stroke: var(--aude-highlight); stroke-width: 5; stroke-linecap: round; }
-  .cross .seller { fill: none; stroke: color-mix(in srgb, var(--aude-accent-ink) 55%, transparent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9; }
-  .cross text { font: 500 15px var(--aude-font-body); fill: var(--aude-accent-ink); }
-  .cross text.dim { fill: color-mix(in srgb, var(--aude-accent-ink) 65%, transparent); font-weight: 400; }
-  html.js .cross .aude { stroke-dasharray: 500; stroke-dashoffset: 500; transition: stroke-dashoffset 1.6s var(--ease) .2s; }
-  html.js .cross.in .aude { stroke-dashoffset: 0; }
   .sec.green .next a { color: var(--aude-accent-ink); }
   .sec.green .lede { margin-top: 18px; max-width: 60ch; }
   .sec.green .weak { margin-top: clamp(28px, 4vw, 44px); max-width: 60ch; color: color-mix(in srgb, var(--aude-accent-ink) 74%, transparent); }
-  @media (max-width: 820px) { .cross { margin: 0 auto; } }
+
+  @media (max-width: 560px) { .rev { gap: 16px; } .rev figure:nth-child(1) .disc { --d: 12px !important; } .rev figure:nth-child(2) .disc { --d: 24px !important; } .rev figure:nth-child(3) .disc { --d: 130px !important; } .rev .n { font-size: 18px; } }
+  /* three layers */
+  .layers { list-style: none; padding: 0; margin: clamp(40px, 6vw, 64px) auto 0; max-width: 860px; display: grid; gap: 10px; text-align: left; }
+  .layers li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 20px 24px; border-radius: 10px; background: var(--aude-surface); border: 1px solid var(--aude-line); }
+  .layers li.now { background: var(--aude-accent); color: var(--aude-accent-ink); border-color: transparent; }
+  .layers svg { width: 48px; height: 48px; }
+  .layers .ic { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .layers b { display: block; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; letter-spacing: -0.02em; }
+  .layers span { display: block; font-size: 16px; opacity: .8; margin-top: 2px; }
+  .layers em { font-style: normal; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  @media (max-width: 560px) { .layers li { grid-template-columns: 48px minmax(0, 1fr); } .layers svg { width: 40px; height: 40px; } .layers em { grid-column: 2; } }
+  /* why a person buys */
+  .buy { list-style: none; padding: 0; margin: clamp(40px, 6vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
+  .buy svg { display: block; width: 100%; max-width: 280px; height: auto; margin-bottom: 20px; }
+  .buy h3 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; }
+  .buy p { color: var(--aude-ink-soft); margin-top: 8px; max-width: 32ch; }
+  .buy .t { font: 13px var(--aude-font-body); fill: var(--aude-ink-soft); }
+  @media (max-width: 820px) { .buy { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -285,86 +269,70 @@
 
 <main>
 
-  <!-- 1 the thesis -->
+  <!-- 1 three layers -->
   <section class="page-hero">
     <div class="wrap">
-      <h1>The US$ 29 membership is the business.</h1>
-      <figure class="share" data-reveal>
-        <svg viewBox="0 0 200 200" role="img" aria-label="About 70% of planned 2040 revenue is the US$ 29 membership">
-          <circle class="track" cx="100" cy="100" r="80"/>
-          <circle class="arc" cx="100" cy="100" r="80" pathLength="100"/>
-          <use href="#piece" x="82" y="64" width="36" height="72"/>
-        </svg>
-      </figure>
-      <div class="share-cap">
-        <div class="big-num"><small>about </small>70%</div>
-        <p>of planned 2040 revenue is the US$ 29 membership: 1.2 million &times; US$ 348 = US$ 418M of US$ 590M.</p>
-      </div>
+      <h1>Three layers, and who pays.</h1>
+      <ol class="layers" data-reveal>
+        <li class="now"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ic" d="M18 8 A16 16 0 0 1 18 40" stroke-width="7"/></svg><div><b>The piece</b><span>The person pays US$ 29 a month, piece included. The first 30 days are free.</span></div><em>From 2035</em></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ic" d="M24 24 L8 10 M24 24 L40 10 M24 24 L8 38 M24 24 L40 38"/><circle class="ic" cx="24" cy="24" r="7"/><circle class="ic" cx="8" cy="10" r="3"/><circle class="ic" cx="40" cy="10" r="3"/><circle class="ic" cx="8" cy="38" r="3"/><circle class="ic" cx="40" cy="38" r="3"/></svg><div><b>The algorithm</b><span>Agents and device makers pay to consult it, with the person&rsquo;s permission. Outside the plan numbers.</span></div><em>Later</em></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ic" d="M6 20 L24 8 L42 20 M10 20 V42 H38 V20 M18 42 V30 H30 V42"/></svg><div><b>Physical spaces</b><span>Group training with a coach, inside gyms and universities, under licence. US$ 89 a month.</span></div><em>From 2037</em></li>
+      </ol>
     </div>
   </section>
 
-  <!-- 2 why people pay -->
+  <!-- 2 why a person buys -->
   <section class="sec white">
     <div class="wrap">
-      <h2>People already pay for a number.</h2>
-      <p class="lede">You feel your mind slower since the agent does everything, and you cannot say how much or in what. There is no number for it.</p>
-      <ul class="proof">
-        <li><div class="n">5M</div><p>pay Oura for a body number. About 85% still pay a year on.</p><a class="src" href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura IPO filing, Sep 2026</a></li>
-        <li><div class="n">3M+</div><p>WHOOP members, with US$&nbsp;1.1B in yearly bookings at a US$&nbsp;10.1B valuation.</p><a class="src" href="https://www.businesswire.com/news/home/20260708877245/en">WHOOP, Jul 2026</a> <a class="src" href="https://thenextweb.com/news/whoop-series-g-575m-valuation-ipo-health-platform">Series G, Mar 2026</a></li>
-        <li><div class="n">13.1M</div><p>pay Duolingo to train a few minutes a day.</p><a class="src" href="https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26share.htm">Duolingo, Q3 2026</a></li>
+      <h2>Why a person buys.</h2>
+      <ul class="buy">
+        <li>
+          <svg viewBox="0 0 280 90" aria-hidden="true"><rect x="0" y="30" width="280" height="22" rx="5" style="fill: var(--soft-fill)"/><rect x="70" y="30" width="46" height="22" rx="5" style="fill: var(--aude-accent)"/><text class="t" x="70" y="76">9</text><text class="t" x="108" y="76">11</text><text class="t" x="0" y="20">morning</text><text class="t" x="230" y="20">night</text></svg>
+          <h3>In the day</h3><p>You learn at what hours your mind is at its best and put the hard decisions there.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 280 90" aria-hidden="true"><g style="fill: var(--aude-accent)"><rect x="6" y="20" width="26" height="50" rx="4"/><rect x="46" y="60" width="26" height="10" rx="4" style="fill: var(--aude-highlight)"/><rect x="86" y="30" width="26" height="40" rx="4"/><rect x="126" y="64" width="26" height="6" rx="3" style="fill: var(--aude-highlight)"/><rect x="166" y="34" width="26" height="36" rx="4"/><rect x="206" y="14" width="26" height="56" rx="4"/><rect x="246" y="24" width="26" height="46" rx="4"/></g><text class="t" x="0" y="88">minutes you reasoned on your own, by day</text></svg>
+          <h3>In weeks</h3><p>You see the days you barely reasoned and start doing a part yourself.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 280 90" aria-hidden="true"><path d="M4 50 C60 44 110 40 150 38 S 210 44 230 58" fill="none" style="stroke: var(--aude-accent)" stroke-width="3" stroke-linecap="round"/><circle cx="230" cy="58" r="6" style="fill: var(--aude-highlight)"/><text class="t" x="0" y="86">2035</text><text class="t" x="230" y="86">2041</text></svg>
+          <h3>In years</h3><p>You have the history of your own mind and notice a drop when it starts.</p>
+        </li>
       </ul>
     </div>
   </section>
 
-  <!-- 3 how it sells -->
+  <!-- 3 launch -->
   <section class="sec">
     <div class="wrap">
-      <h2>It sells with 30 days on the piece.</h2>
-      <p class="lede">You get the piece and use it for 30 days. You pay if you keep it. From the first day the piece reads Load and Rest with nothing for you to do.</p>
-      <ol class="funnel" data-reveal aria-label="Launch: 30,000 people from the 2034 waiting list start the 30 days, 18,000 stay as members, 6,000 of them take the class">
-        <li class="free"><div class="n">30,000<small>start the 30 days, from the 2034 waiting list</small></div><div><div class="bar" style="--w: 100%"></div><p class="t">Piece included, you pay if you keep it</p></div></li>
-        <li><div class="n">18,000<small>stay as members, US$ 29</small></div><div><div class="bar" style="--w: 60%"></div><p class="t"><b>60% stay</b>, assumption</p></div></li>
-        <li class="gold"><div class="n">6,000<small>with the class, US$ 89</small></div><div><div class="bar" style="--w: 20%"></div><p class="t"><b>1 member in 3</b>, assumption, São Paulo</p></div></li>
+      <h2>Launch: 30 days on the piece.</h2>
+      <p class="lede">You pay if you keep it. In those 30 days Aude learns your patterns.</p>
+      <ol class="funnel" data-reveal aria-label="Launch: 30,000 people from the 2034 waiting list start the 30 days, 18,000 stay as members">
+        <li class="free"><div class="n">30,000<small>start the 30 days, from the waiting list</small></div><div><div class="bar" style="--w: 100%"></div></div></li>
+        <li><div class="n">18,000<small>stay as members, US$ 29</small></div><div><div class="bar" style="--w: 60%"></div><p class="t"><b>60% stay</b>, assumption: there is no public figure for wearable trials</p></div></li>
       </ol>
-      <p class="assume">60% is an assumption: there is no public figure for trials of a wearable.</p>
     </div>
   </section>
 
-  <!-- 4 one member, in money -->
+  <!-- 4 one member -->
   <section class="sec white">
     <div class="wrap">
       <h2>One member, in money.</h2>
-      <p class="lede">The US$ 29 plan. The plan uses the lower case.</p>
-      <div class="cases">
-        <div>
-          <h3>Plan case <span>gym retention</span></h3>
-          <ol class="ledger">
+      <ol class="ledger">
             <li><div class="k">Stay<em class="a">Assumption</em></div><div class="m">Gyms keep 66.4% of members a year: 3.4% leave a month<a class="src" href="https://www.healthandfitness.org/hfa-releases-2025-fitness-industry-benchmarking-report/">HFA, 2025</a></div><div class="r">30 months</div></li>
             <li><div class="k">Paid</div><div class="m">30 &times; US$ 29</div><div class="r">US$ 870</div></li>
-            <li><div class="k">The piece<em class="a">Assumption</em></div><div class="m">One piece, parts priced like an Oura ring<a class="src" href="https://techinsights.com/ko/node/59803">TechInsights</a></div><div class="r">&minus; US$ 136</div></li>
+            <li><div class="k">The piece<em class="a">Assumption</em></div><div class="m">Parts priced like an Oura ring<a class="src" href="https://techinsights.com/ko/node/59803">TechInsights</a></div><div class="r">&minus; US$ 136</div></li>
             <li><div class="k">To serve<em class="a">Assumption</em></div><div class="m">20% of what is paid: support, servers, shipping</div><div class="r">&minus; US$ 174</div></li>
             <li class="total"><div class="k">Left per member</div><div class="m">870 &minus; 136 &minus; 174</div><div class="r"><small>about </small>US$ 560</div></li>
           </ol>
-        </div>
-        <div>
-          <h3>High case <span>Oura retention</span></h3>
-          <ol class="ledger">
-            <li><div class="k">Stay<em class="a">Assumption</em></div><div class="m">Oura keeps about 85% a year: 1.35% leave a month<a class="src" href="https://techcrunch.com/2026/09/03/oura-files-to-go-public/">Oura filing</a></div><div class="r">74 months</div></li>
-            <li><div class="k">Paid</div><div class="m">74 &times; US$ 29</div><div class="r">US$ 2,150</div></li>
-            <li><div class="k">The piece<em class="a">Assumption</em></div><div class="m">Three pieces, a new one every three years</div><div class="r">&minus; US$ 408</div></li>
-            <li><div class="k">To serve<em class="a">Assumption</em></div><div class="m">20% of what is paid</div><div class="r">&minus; US$ 430</div></li>
-            <li class="total"><div class="k">Left per member</div><div class="m">2,150 &minus; 408 &minus; 430</div><div class="r"><small>about </small>US$ 1,310</div></li>
-          </ol>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 5 the licensed network -->
+  <!-- 5 spaces from 2037 -->
   <section class="sec">
     <div class="wrap split">
       <figure class="draw fan" data-reveal>
-        <svg viewBox="20 20 440 320" role="img" aria-label="An Aude room with a coach and up to 16 people, repeated in licensed rooms">
+        <svg viewBox="20 20 440 320" role="img" aria-label="A group with a coach, repeated in licensed spaces">
           <path class="ray" d="M134 180 L219 34 M134 180 L217 89 M134 180 L222 133 M134 180 L218 175 M134 180 L217 222 M134 180 L222 278 M134 180 L220 330 M134 180 L272 30 M134 180 L263 86 M134 180 L268 131 M134 180 L264 186 M134 180 L262 223 M134 180 L264 273 M134 180 L260 328 M134 180 L316 34 M134 180 L316 82 M134 180 L307 128 M134 180 L308 178 M134 180 L314 233 M134 180 L309 271 M134 180 L313 323 M134 180 L358 36 M134 180 L356 81 M134 180 L350 129 M134 180 L355 178 M134 180 L349 230 M134 180 L352 270 M134 180 L352 327 M134 180 L403 34 M134 180 L404 86 M134 180 L395 132 M134 180 L398 183 M134 180 L396 228 M134 180 L399 272 M134 180 L395 322 M134 180 L440 42 M134 180 L436 79 M134 180 L436 133 M134 180 L446 178 M134 180 L444 230 M134 180 L446 277 M134 180 L447 323"/>
           <g class="room"><rect x="211" y="26" width="16" height="16" rx="2"/><rect x="209" y="81" width="16" height="16" rx="2"/><rect x="214" y="125" width="16" height="16" rx="2"/><rect x="210" y="167" width="16" height="16" rx="2"/><rect x="209" y="214" width="16" height="16" rx="2"/><rect x="214" y="270" width="16" height="16" rx="2"/><rect x="212" y="322" width="16" height="16" rx="2"/><rect x="264" y="22" width="16" height="16" rx="2"/><rect x="255" y="78" width="16" height="16" rx="2"/><rect x="260" y="123" width="16" height="16" rx="2"/><rect x="256" y="178" width="16" height="16" rx="2"/><rect x="254" y="215" width="16" height="16" rx="2"/><rect x="256" y="265" width="16" height="16" rx="2"/><rect x="252" y="320" width="16" height="16" rx="2"/><rect x="308" y="26" width="16" height="16" rx="2"/><rect x="308" y="74" width="16" height="16" rx="2"/><rect x="299" y="120" width="16" height="16" rx="2"/><rect x="300" y="170" width="16" height="16" rx="2"/><rect x="306" y="225" width="16" height="16" rx="2"/><rect x="301" y="263" width="16" height="16" rx="2"/><rect x="305" y="315" width="16" height="16" rx="2"/><rect x="350" y="28" width="16" height="16" rx="2"/><rect x="348" y="73" width="16" height="16" rx="2"/><rect x="342" y="121" width="16" height="16" rx="2"/><rect x="347" y="170" width="16" height="16" rx="2"/><rect x="341" y="222" width="16" height="16" rx="2"/><rect x="344" y="262" width="16" height="16" rx="2"/><rect x="344" y="319" width="16" height="16" rx="2"/><rect x="395" y="26" width="16" height="16" rx="2"/><rect x="396" y="78" width="16" height="16" rx="2"/><rect x="387" y="124" width="16" height="16" rx="2"/><rect x="390" y="175" width="16" height="16" rx="2"/><rect x="388" y="220" width="16" height="16" rx="2"/><rect x="391" y="264" width="16" height="16" rx="2"/><rect x="387" y="314" width="16" height="16" rx="2"/><rect x="432" y="34" width="16" height="16" rx="2"/><rect x="428" y="71" width="16" height="16" rx="2"/><rect x="428" y="125" width="16" height="16" rx="2"/><rect x="438" y="170" width="16" height="16" rx="2"/><rect x="436" y="222" width="16" height="16" rx="2"/><rect x="438" y="269" width="16" height="16" rx="2"/><rect x="439" y="315" width="16" height="16" rx="2"/></g>
           <rect class="wall" x="36" y="128" width="98" height="104" rx="3"/>
@@ -378,24 +346,17 @@
         </svg>
       </figure>
       <div>
-        <h2>Rooms are licensed.</h2>
-        <p class="lede">A room is where the test every three months and the optional class happen, with a certified coach. Rooms sit inside gyms, universities and professional associations, under licence. The host never sees a member&rsquo;s numbers.</p>
-        <div class="fact-block">
-          <div class="big-num">15 <small>rooms in 2035</small></div>
-          <p>in São Paulo. About 600 in the 2040 plan.</p>
-        </div>
-        <p class="more"><a href="beyond.html">Where to train &rarr;</a></p>
+        <h2>From 2037, the physical spaces.</h2>
+        <p class="lede">The same training in a group, with a coach, inside gyms and universities that already exist. About 600 by 2040.</p>
       </div>
     </div>
     <div class="wrap">
       <h3 class="split-h">Where the US$ 89 goes <em>assumption</em></h3>
-      <div class="split89" role="img" aria-label="Of US$ 89: US$ 29 is the membership, US$ 45 goes to the room, US$ 15 stays with Aude for the method, coach certification and the quarterly test">
+      <div class="split89" role="img" aria-label="Of US$ 89: US$ 29 is the membership, US$ 45 goes to the host, US$ 15 stays with Aude">
         <span class="s29" style="--w: 29"><b>US$ 29</b>the membership</span>
-        <span class="s45" style="--w: 45"><b>US$ 45</b>to the room</span>
-        <span class="s15" style="--w: 15"><b>US$ 15</b>Aude: method and coach certification</span>
+        <span class="s45" style="--w: 45"><b>US$ 45</b>to the host</span>
+        <span class="s15" style="--w: 15"><b>US$ 15</b>to Aude</span>
       </div>
-      <p class="assume">A room with 400 class members, 25 classes of 16 a week, earns 400 &times; US$ 45 = US$ 18,000 a month from them.</p>
-      <p class="assume">The precedent for a method that grows in rooms it does not own: Kumon runs about 23,200 centres in 61 countries and regions (March 2026). <a class="src" href="https://kumongroup.com/eng/about/">Kumon Group</a></p>
     </div>
   </section>
 
@@ -405,11 +366,11 @@
       <h2>The plan to 2040.</h2>
       <p class="lede">Members at year end. 2035 is the launch year; the rest is plan.</p>
       <ol class="growth" data-reveal aria-label="Members at year end: 18,000 in 2035, 60,000 in 2036, 180,000 in 2037, 450,000 in 2038, 1.2 million in 2040">
-        <li><div class="col"><div class="val">18,000</div><div class="bar" style="--h: 1.5%"></div></div><div class="yr">2035</div><div class="gyms">15 rooms</div><div class="who">6,000 <span>with the class</span></div></li>
-        <li class="plan"><div class="col"><div class="val">60,000</div><div class="bar" style="--h: 5%"></div></div><div class="yr">2036</div><div class="gyms">&nbsp;</div><div class="who">18,000 <span>with the class</span></div></li>
-        <li class="plan"><div class="col"><div class="val">180,000</div><div class="bar" style="--h: 15%"></div></div><div class="yr">2037</div><div class="gyms">&nbsp;</div><div class="who">&nbsp;</div></li>
+        <li><div class="col"><div class="val">18,000</div><div class="bar" style="--h: 1.5%"></div></div><div class="yr">2035</div><div class="gyms">&nbsp;</div><div class="who">&nbsp;</div></li>
+        <li class="plan"><div class="col"><div class="val">60,000</div><div class="bar" style="--h: 5%"></div></div><div class="yr">2036</div><div class="gyms">&nbsp;</div><div class="who">&nbsp;</div></li>
+        <li class="plan"><div class="col"><div class="val">180,000</div><div class="bar" style="--h: 15%"></div></div><div class="yr">2037</div><div class="gyms">first spaces</div><div class="who">&nbsp;</div></li>
         <li class="plan"><div class="col"><div class="val">450,000</div><div class="bar" style="--h: 37.5%"></div></div><div class="yr">2038</div><div class="gyms">&nbsp;</div><div class="who">&nbsp;</div></li>
-        <li class="plan"><div class="col"><div class="val">1.2 million</div><div class="bar" style="--h: 100%"></div></div><div class="yr">2040</div><div class="gyms">about 600 rooms</div><div class="who">240,000 <span>with the class (20%)</span></div></li>
+        <li class="plan"><div class="col"><div class="val">1.2 million</div><div class="bar" style="--h: 100%"></div></div><div class="yr">2040</div><div class="gyms">about 600 spaces</div><div class="who">240,000 <span>also train in a space (20%)</span></div></li>
       </ol>
       <ul class="key">
         <li><i class="k-acc"></i>Launch year</li>
@@ -423,22 +384,22 @@
   <section class="sec center">
     <div class="wrap">
       <h2>US$ 590 million a year by 2040.</h2>
-      <div class="rev" data-reveal role="img" aria-label="Planned revenue: US$ 9 million in 2035, US$ 34 million in 2036, US$ 590 million in 2040. Circle area follows revenue.">
-        <figure><div class="disc" style="--d: clamp(16px, 2.4vw, 30px)"></div><div class="n">US$ 9M</div><div class="y">2035, ten months</div></figure>
-        <figure class="plan"><div class="disc" style="--d: clamp(32px, 4.6vw, 58px)"></div><div class="n">US$ 34M</div><div class="y">2036</div></figure>
+      <div class="rev" data-reveal role="img" aria-label="Planned revenue: US$ 5.2 million in 2035, US$ 20.9 million in 2036, US$ 590 million in 2040. Circle area follows revenue.">
+        <figure><div class="disc" style="--d: clamp(14px, 1.9vw, 23px)"></div><div class="n">US$ 5.2M</div><div class="y">2035, ten months</div></figure>
+        <figure class="plan"><div class="disc" style="--d: clamp(26px, 3.6vw, 45px)"></div><div class="n">US$ 20.9M</div><div class="y">2036</div></figure>
         <figure class="plan"><div class="disc" style="--d: clamp(170px, 24vw, 240px)"></div><div class="n">US$ 590M</div><div class="y">2040</div></figure>
       </div>
       <ul class="math">
-        <li><b>2035</b><span>12,000 &times; 29 &times; 10 + 6,000 &times; 89 &times; 10 = US$ 8.8M (opens March 5)</span></li>
-        <li><b>2036</b><span>42,000 &times; 348 + 18,000 &times; 1,068 = US$ 33.8M (year-end members, full year: assumption)</span></li>
+        <li><b>2035</b><span>18,000 &times; 29 &times; 10 months = US$ 5.2M (opens March 5)</span></li>
+        <li><b>2036</b><span>60,000 &times; 348 = US$ 20.9M (year-end members, full year: assumption)</span></li>
         <li><b>2040</b><span>960,000 &times; 348 + 240,000 &times; 1,068 = US$ 590M</span></li>
       </ul>
       <table class="t2040">
         <caption>2040, by line</caption>
         <tbody>
           <tr><td>US$ 29 membership, all 1.2 million</td><td>1.2M &times; 348</td><td>US$ 418M</td></tr>
-          <tr><td>Class, passed to the rooms</td><td>240,000 &times; 45 &times; 12</td><td>US$ 130M</td></tr>
-          <tr><td>Class, kept by Aude</td><td>240,000 &times; 15 &times; 12</td><td>US$ 43M</td></tr>
+          <tr><td>Spaces, passed to the hosts</td><td>240,000 &times; 45 &times; 12</td><td>US$ 130M</td></tr>
+          <tr><td>Spaces, kept by Aude</td><td>240,000 &times; 15 &times; 12</td><td>US$ 43M</td></tr>
           <tr class="sum"><td>Total</td><td></td><td>US$ 590M</td></tr>
         </tbody>
       </table>
@@ -472,30 +433,30 @@
     </div>
   </section>
 
-  <!-- 9 what could kill it -->
+  <!-- 9 why it lasts -->
+  <section class="sec green">
+    <div class="wrap">
+      <h2>Why a copy of the piece does not copy Aude.</h2>
+      <p class="lede">Anyone can build the piece, and the raw signal says nothing on its own. The algorithm turns it into a reading, and it gets one person right only after learning from many people and from that person.</p>
+      <ul class="why">
+        <li><b>The answer key</b><span>Every training session gives signal, task and result together. A company that only sells a piece has the signal without the answer key.</span></li>
+        <li><b>The years of each person</b><span>After three years Aude knows your mind against your own past. Changing brand starts from zero.</span></li>
+        <li><b>Neutral across agents and devices</b><span>Each agent maker measures only inside its own agent, and earns when you think less. Aude works with all of them, so whoever copies the piece can become a customer of the algorithm.</span></li>
+      </ul>
+      <p class="weak">The weak point: a giant with earbuds on hundreds of millions of ears will have more raw signal. It lacks the answer key, and it has the conflict of interest.</p>
+    </div>
+  </section>
+
+  <!-- 10 what could kill it -->
   <section class="sec" id="risks">
     <div class="wrap">
       <h2>What could kill it.</h2>
       <ul class="risks">
-        <li><b>Reading mental effort behind the ear may not be reliable outside the lab by 2035.</b><span>In 2026 it is lab studies and first products: round-the-ear electrodes tracked mental load in 395 drivers in a simulator. Reading it all day, outside the lab, is the case&rsquo;s main assumption. <a class="src" href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2019.00940/full">Wascher et al., Frontiers in Neuroscience, 2019</a></span></li>
-        <li><b>People may not keep paying for a number about the mind as they do for the body.</b><span>No product does it yet, so the plan uses gym retention, which is lower than Oura&rsquo;s.</span></li>
-        <li><b>The sensor ends up in every earbud.</b><span>Apple, Oura or an agent maker could add it in one release. Aude is left with the years of history and the rooms, below.</span></li>
+        <li><b>The readings may not hold for one person, every day, outside the lab by 2035.</b><span>In one session, sensors around the ear told light from heavy mental work 95% of the time. Across a year, one person&rsquo;s reading was not reliable yet. <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10565859/">Cr&eacute;tot-Richert, 2023</a><a class="src" href="https://www.frontiersin.org/journals/neuroergonomics/articles/10.3389/fnrgo.2021.729197/full">Getzmann, 2021</a></span></li>
+        <li><b>People may read the recommendation and not follow it, or stop paying for a number about the mind.</b><span>The plan uses gym retention, lower than Oura&rsquo;s.</span></li>
+        <li><b>A giant with earbuds on hundreds of millions of ears builds the same reading and gives it away.</b><span>It would still lack the training sessions that teach the algorithm.</span></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- 10 why it lasts -->
-  <section class="sec green">
-    <div class="wrap">
-      <h2>Why it lasts.</h2>
-      <p class="lede">In 2035 any software is copied in minutes, and any test on a screen can be answered by an agent. The app, the check and the algorithm protect nothing. Code cannot make three things.</p>
-      <ul class="why">
-        <li><b>A number read on the body and tested in a room</b><span>Pieces on bodies and rooms in cities take years to spread.</span></li>
-        <li><b>Time</b><span>Five years of one person&rsquo;s history take five years to exist.</span></li>
-        <li><b>Trust</b><span>The more people read their mind with the same number, the more that number means.</span></li>
-      </ul>
-      <p class="weak">The weak point: the sensor itself will be common by 2035, so the advantage rests on the years of history and on the rooms.</p>
-      <div class="next"><a href="beyond.html">&larr; Where to train</a><a href="story.html">Our story &rarr;</a></div>
+      <div class="next"><a href="beyond.html">&larr; Where it goes</a><a href="story.html">Our story &rarr;</a></div>
     </div>
   </section>
 
@@ -508,7 +469,7 @@
     <ul>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="membership.html">Membership</a></li>
-      <li><a href="beyond.html">Where to train</a></li>
+      <li><a href="beyond.html">Where it goes</a></li>
       <li><a href="business.html">Business</a></li>
       <li><a href="story.html">Story</a></li>
       <li><a href="press-2035.html">Press 2035</a></li>
