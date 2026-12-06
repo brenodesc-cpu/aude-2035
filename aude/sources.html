@@ -17,6 +17,15 @@
   .group .links { margin-left: 6px; font-size: 14px; color: var(--aude-ink-soft); }
   .group .links a { text-underline-offset: 4px; overflow-wrap: anywhere; }
   .group .links a:hover { color: var(--aude-ink); }
+  .group .note { margin-top: 16px; font-size: 15px; color: var(--aude-ink-soft); }
+  .group .note .links { margin-left: 0; }
+  .group .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--aude-line); font-size: 12px; font-style: normal; color: var(--aude-ink-soft); vertical-align: 2px; }
+  .group .tag.main { border-color: var(--aude-accent); color: var(--aude-accent); }
+  .rungs { gap: 18px !important; }
+  .rungs b { font-weight: 500; }
+  .rungs .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; margin-top: 6px; font-size: 16px; color: var(--aude-ink-soft); }
+  .rungs .pair span + span { color: var(--aude-ink); }
+  @media (max-width: 600px) { .rungs .pair { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 820px) { .group { grid-template-columns: minmax(0, 1fr); } .group h2 { max-width: none; } }
 </style>
 </head>
@@ -74,9 +83,6 @@
           <li>0.15% of weekly ChatGPT users show signs of suicidal planning <span class="links"><a href="https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/">OpenAI</a></span></li>
           <li>981 people: more chosen chatbot use, more loneliness and dependence <span class="links"><a href="https://www.media.mit.edu/publications/how-ai-and-human-behaviors-shape-psychosocial-effects-of-chatbot-use-a-longitudinal-controlled-study/">MIT Media Lab</a></span></li>
           <li>ChatGPT errors for about 15 hours, June 2025 <span class="links"><a href="https://status.openai.com/incidents/01JXCAW3K3JAE0EP56AEZ7CBG3">OpenAI status page</a></span></li>
-          <li>Keep pilots practicing manual flight, since 2013 <span class="links"><a href="https://www.faasafety.gov/files/events/SO/SO15/2025/SO15138466/ManualFlightOps-FAA.pdf">FAA, SAFO 13002</a></span></li>
-          <li>FAA working group, 2013: over 60% of the 26 accident reports reviewed identified a manual handling error <span class="links"><a href="https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/human_factors/OUFPMS_Report.pdf">FAA, flight path management report</a></span></li>
-          <li>Airline captains pass a proficiency check every 12 months, with a second check or simulator course at 6 <span class="links"><a href="https://www.ecfr.gov/current/title-14/section-121.441">14 CFR 121.441</a></span></li>
           <li>2,390 court decisions on AI-invented content that a person signed and filed, December 2026 <span class="links"><a href="https://www.damiencharlotin.com/hallucinations/">Charlotin database</a></span></li>
           <li>Pope Leo XIV&rsquo;s encyclical on AI, 2026 <span class="links"><a href="https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html">Vatican</a></span></li>
           <li>Japan: a wedding ceremony with a ChatGPT character, 2025 <span class="links"><a href="https://www.euronews.com/2025/12/18/japanese-woman-marries-chatgpt-ai-character-in-symbolic-ceremony">Euronews</a></span></li>
@@ -147,8 +153,8 @@
         </ul>
       </div>
 
-      <div class="group">
-        <h2>Training</h2>
+      <div class="group" id="training-evidence">
+        <h2>The training evidence</h2>
         <ul>
           <li>Aerobic exercise, 132 adults aged 20 to 67, six months, four times a week, against stretching: executive function up 0.228 SD at age 40 and 0.596 SD at 60 <span class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6404470/">Stern et al., Neurology, 2019</a></span></li>
           <li>41 studies: thinking while moving g 0.385, one after the other g 0.11 <span class="links"><a href="https://pubmed.ncbi.nlm.nih.gov/29973193/">Gheysen et al., 2018</a></span></li>
@@ -156,6 +162,8 @@
           <li>221 adults aged 60 to 90, three months learning a demanding skill: episodic memory improved against low-demand activities <span class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4154531">Park et al., Synapse Project, 2014</a></span></li>
           <li>ACTIVE: speed training, 25% fewer dementia diagnoses after 20 years <span class="links"><a href="https://www.hopkinsmedicine.org/news/newsroom/news-releases/2026/02/cognitive-speed-training-linked-to-lower-dementia-incidence-up-to-20-years-later">Johns Hopkins</a></span></li>
           <li>U.S. POINTER, 2,111 adults: the structured, coached program raised cognition 0.243 SD a year, the self-guided one 0.213 <span class="links"><a href="https://media.jamanetwork.com/10.1001/jama.2025.12923">JAMA, 2025</a>, <a href="https://alz.org/us-pointer/study-results">Alzheimer&rsquo;s Association</a></span></li>
+          <li>Generic brain games as the contrast: Lumosity paid US$&nbsp;2 million to the FTC in 2016 <span class="links"><a href="https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program">FTC</a></span></li>
+          <li>128 young adults, 10 weeks of Lumosity: no better than ordinary video games <span class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5546110">Kable et al., 2017</a></span></li>
         </ul>
       </div>
 
@@ -205,21 +213,54 @@
         </ul>
       </div>
 
-      <div class="group">
-        <h2>The piece</h2>
+      <div class="group" id="ear">
+        <h2>Why a piece behind the ear can read the mind&rsquo;s effort</h2>
         <ul>
           <li>Ten electrodes around the ear (cEEGrid), 10 people, at least seven hours, recorded on a phone, 2015 <span class="links"><a href="https://www.nature.com/articles/srep16743">Debener et al., Scientific Reports</a></span></li>
           <li>EEG from inside the ear canal, Aarhus University and Imperial College, 2012 <span class="links"><a href="https://www.commsp.ee.ic.ac.uk/~dlooney/PDFs/The%20In-the-Ear%20Recording%20Concept.pdf">Looney, Kidmose et al., IEEE Pulse</a></span></li>
           <li>Around-the-ear electrodes proposed for hearing aids, 2018 <span class="links"><a href="https://brain.ieee.org/newsletter/2018-issue-4/listening-to-the-brain-with-hearing-devices/">University of Oldenburg, IEEE Brain</a></span></li>
           <li>Dry ear EEG against sleep-lab scoring: kappa 0.73, 20 people, 80 nights; 19 of 20 said it barely affected their sleep <span class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6856384/">Mikkelsen et al., Scientific Reports, 2019</a></span></li>
+          <li>Round-the-ear electrodes tracked mental load in 395 drivers in a simulator: theta activity rose with task load and matched expert ratings of how demanding each road segment was, 2019 <span class="links"><a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2019.00940/full">Wascher et al., Frontiers in Neuroscience</a></span></li>
           <li>Light vs heavy mental work (working-memory task), 14 people in a soundproof room, one model per person: 95% with 12 ear electrodes, 74% with 2 in the ear, chance 57% <span class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10565859/">Crétot-Richert et al., Frontiers in Neuroscience, 2023</a></span></li>
           <li>IDUN Guardian earbud, light vs heavy work: 68.4% <span class="links"><a href="https://eprints.soton.ac.uk/499459/1/Tremmel_2024_J._Neural_Eng._21_066022.pdf">Tremmel et al., Journal of Neural Engineering, 2024</a></span></li>
+        </ul>
+      </div>
+
+      <div class="group" id="on-sale">
+        <h2>On sale in 2026</h2>
+        <div>
+          <ul>
           <li>NextSense Smartbuds: US$&nbsp;399.99, six dry EEG sensors, US$&nbsp;14.99 a month for replacement tips, February 2026 <span class="links"><a href="https://www.businesswire.com/news/home/20260209126231/en">BusinessWire</a></span></li>
           <li>Emotiv MN8: US$&nbsp;399, two EEG channels, up to 6 hours of battery <span class="links"><a href="https://www.emotiv.com/blog/emotiv-mn8-price-guide">Emotiv price</a>, <a href="https://www.emotiv.com/products/mn8">Emotiv product page</a></span></li>
           <li>Neurable One EEG headphones: US$&nbsp;499, October 2026 <span class="links"><a href="https://www.engadget.com/2271652/neurable-one-eeg-headphones/">Engadget</a></span></li>
           <li>Muse S Athena, EEG and fNIRS headband: US$&nbsp;474.99 <span class="links"><a href="https://choosemuse.com/products/muse-s-athena">Muse store</a></span></li>
           <li>Elemind EEG sleep headband: US$&nbsp;399 <span class="links"><a href="https://elemindtech.com/products/elemind">Elemind store</a></span></li>
           <li>Apple patent application for earbuds with EEG electrodes, published 2023, not a product <span class="links"><a href="https://patents.google.com/patent/US20230225659A1/en">Google Patents</a></span></li>
+          </ul>
+          <p class="note">The focus readings sold in 2026 are validated by the companies that sell them.</p>
+        </div>
+      </div>
+
+      <div class="group" id="assumes">
+        <h2>What the case assumes by 2035</h2>
+        <div>
+          <ul class="rungs">
+            <li><b>Reading mental effort reliably all day from behind the ear, outside the lab</b> <em class="tag main">main assumption</em><span class="pair"><span>2026: lab studies and first products. 95% in a soundproof lab, 68% with an earbud on sale.</span><span>2035, assumed: the piece reads mental effort all day, wherever you are.</span></span></li>
+            <li><b>Reading your material for the check</b><span class="pair"><span>2026: 1 in 4 US adults use an AI chatbot every day.</span><span>2035, assumed: agents do the daily work, and an open connector lets you give Aude permission to read your material for the check.</span></span></li>
+            <li><b>Contact</b><span class="pair"><span>2026: dry earbud tips are replaced every month to keep the signal.</span><span>2035, assumed: dry electrodes hold the skin through the night.</span></span></li>
+            <li><b>Battery</b><span class="pair"><span>2026: EEG earbuds last about 6 hours.</span><span>2035, assumed: a week per charge.</span></span></li>
+            <li><b>Sleep</b><span class="pair"><span>2026: 0.73 agreement with the sleep lab.</span><span>2035, assumed: sleep-lab quality every night.</span></span></li>
+          </ul>
+          <p class="note"><span class="links"><a href="https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/">Pew, 2026</a>, <a href="https://www.damiencharlotin.com/hallucinations/">Charlotin database</a>, <a href="https://www.businesswire.com/news/home/20260209126231/en">NextSense tip plan</a>, <a href="https://www.emotiv.com/products/mn8">Emotiv MN8 battery</a>, <a href="../process/research.html#premises">The seven steps to 2035</a></span></p>
+        </div>
+      </div>
+
+      <div class="group" id="aviation">
+        <h2>Aviation</h2>
+        <ul>
+          <li>Keep pilots practicing manual flight, since 2013 <span class="links"><a href="https://www.faasafety.gov/files/events/SO/SO15/2025/SO15138466/ManualFlightOps-FAA.pdf">FAA, SAFO 13002</a></span></li>
+          <li>FAA working group, 2013: over 60% of the 26 accident reports reviewed identified a manual handling error <span class="links"><a href="https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/human_factors/OUFPMS_Report.pdf">FAA, flight path management report</a></span></li>
+          <li>Airline captains pass a proficiency check every 12 months, with a second check or simulator course at 6 <span class="links"><a href="https://www.ecfr.gov/current/title-14/section-121.441">14 CFR 121.441</a></span></li>
         </ul>
       </div>
 

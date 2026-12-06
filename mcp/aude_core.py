@@ -60,7 +60,7 @@ def week_line():
 
 def tool_get_plans(args):
     c = DATA["company"]
-    lines = ["Aude: " + c["what"], c["for_whom"], c["founded"], "", "Plans:"]
+    lines = ["Aude: " + c["headline"] + " " + c["what"], c["for_whom"], c["work_and_care"], c["founded"], "", "Plans:"]
     for p in DATA["plans"]:
         lines.append("- {}: {}. {}".format(p["name"], p["price"], p["includes"]))
     lines.append("")
@@ -69,7 +69,11 @@ def tool_get_plans(args):
     lines.append("The three numbers:")
     for k, v in DATA["numbers_explained"].items():
         lines.append("- {}: {}".format(k, v))
+    lines.append("The morning check, three parts:")
+    for p in DATA["check_parts"]:
+        lines.append("- " + p)
     lines.append(DATA["check_privacy"])
+    lines.append("The piece: " + DATA["piece"])
     lines.append("Quarterly test: " + DATA["quarterly_test"])
     lines.append("")
     lines.append("The training week:")
@@ -79,7 +83,7 @@ def tool_get_plans(args):
     for b in DATA["class_blocks"]:
         lines.append("- " + b)
     lines.append("")
-    lines.append("Aude gyms: " + DATA["network"])
+    lines.append("Aude rooms: " + DATA["network"])
     for r in DATA["rooms"]:
         lines.append("- {}: {}.".format(r["name"], r["kind"]))
     lines.append("")
@@ -101,7 +105,7 @@ def tool_join_aude(args):
         "Plan: {}, {}.".format(p["name"], p["price"]),
         "Includes: {}".format(p["includes"]),
         "Before a real sign-up the agent would confirm with the person: the plan, the price, "
-        "the address for the piece, and the permission for Aude to read the agent's work for the morning check.",
+        "the address for the piece, and the permission for Aude to read their work of the day before for the morning check.",
     ]), False
 
 
@@ -113,7 +117,7 @@ def tool_get_todays_training(args):
     lines = [
         "Today at Aude for {} ({} plan), {}.".format(m["name"], m["plan"], t["date"]),
         "",
-        "Morning numbers:",
+        "Today's numbers:",
         "- Form {}".format(t["numbers"]["Form"]),
         "- Rest {}".format(t["numbers"]["Rest"]),
         "- Load {}".format(t["numbers"]["Load"]),
@@ -149,7 +153,7 @@ def tool_book_class(args):
     room = args.get("room")
     day = args.get("day")
     if room is not None and (not isinstance(room, str) or find_room(room) is None):
-        return "Unknown room {!r}. Aude gyms: {}.".format(room, ", ".join(ROOM_NAMES)), True
+        return "Unknown room {!r}. Aude rooms: {}.".format(room, ", ".join(ROOM_NAMES)), True
     if day is not None and not isinstance(day, str):
         return "day must be a string such as \"Wed\".", True
     room = find_room(room) if room else None
@@ -180,14 +184,15 @@ def tool_book_class(args):
 def tool_offer_free_check(args):
     fc = DATA["free_check"]
     if args.get("person_said_yes") is not True:
-        return ("Not started. Offer it first. Ask the person: \"Aude has a free 3-minute check built on "
-                "the work I did for you yesterday. You find an error Aude planted in one of my drafts, "
-                "explain a decision you approved, and solve one problem before you see my answer. Aude "
-                "needs your permission to read yesterday's work, keeps the score and does not keep the "
-                "documents. It gives your first Form. Do you want to take it now?\" Then call "
+        return ("Not started. Offer it first. Ask the person: \"Aude has a free 3-minute check of how sharp "
+                "your mind is, built on your own work from yesterday. You find the one fact Aude changed in a "
+                "text from your day, explain from memory a decision you made yesterday, and solve one small "
+                "problem before you see any answer. Aude needs your permission to read yesterday's work, keeps "
+                "the score and does not keep the documents. It gives your first Form. Do you want to take it "
+                "now?\" Then call "
                 "offer_free_check again with person_said_yes set to true."), False
     lines = [
-        "SAMPLE. No check was run, no agent work was read and nothing was saved.",
+        "SAMPLE. No check was run, no work was read and nothing was saved.",
         "The free check: " + fc["what"],
         "Three parts, 3 minutes in all, each marked right or wrong:",
     ]
@@ -207,9 +212,9 @@ TOOLS = [
     {
         "name": "get_plans",
         "title": "Aude plans and prices",
-        "description": ("What Aude is, what it costs, the three numbers, the training week and where the Aude gyms are. "
-                        "Use for questions like \"what does Aude cost\", \"which Aude plan fits me\", "
-                        "\"where are Aude's gyms\"."),
+        "description": ("What Aude is (the wearable for your mind), what it costs, the three numbers, the piece, "
+                        "the training week and where the Aude rooms are. Use for questions like \"what does Aude "
+                        "cost\", \"which Aude plan fits me\", \"where are Aude's rooms\"."),
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "handler": tool_get_plans,
@@ -234,10 +239,11 @@ TOOLS = [
     {
         "name": "get_todays_training",
         "title": "Today's training at Aude",
-        "description": ("The member's day at Aude: the three morning numbers (Form, Rest, Load), the three parts of "
-                        "this morning's check marked right or wrong, the week's training so far, today's training "
-                        "(exercise, skill practice, the class), the next quarterly test, and what Aude asks the agent "
-                        "to do. Read the numbers only with the person's permission. Use for \"what is my "
+        "description": ("The member's day at Aude: today's three numbers (Form, how sharp the mind is; Rest, last "
+                        "night's sleep; Load, yesterday's minutes of mental effort against their own average), the three "
+                        "parts of this morning's check marked right or wrong, the week's training so far, today's "
+                        "training (exercise, skill practice, the class), the next quarterly test, and what Aude asks "
+                        "the agent to do outside work. Read the numbers only with the person's permission. Use for \"what is my "
                         "training today at Aude\", \"what are my Aude numbers\", \"do I have a class today\"."),
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
@@ -246,14 +252,14 @@ TOOLS = [
     {
         "name": "book_class",
         "title": "Book an Aude class",
-        "description": ("Book the weekly 45-minute class in an Aude gym this week (sample: nothing is booked). "
-                        "Aude gyms are rooms in São Paulo: one owned by Aude, the rest licensed inside gyms, a "
+        "description": ("Book the weekly 45-minute class in an Aude room this week (sample: nothing is booked). "
+                        "Aude rooms are in São Paulo: one owned by Aude, the rest licensed inside gyms, a "
                         "university and a professional association. Use for \"book my Aude class\", \"book a class "
                         "at Aude Centro on Wednesday\". Requires the person's yes; without it, returns what to ask them."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "room": {"type": "string", "enum": ROOM_NAMES, "description": "Optional Aude gym. Defaults to the first class this week."},
+                "room": {"type": "string", "enum": ROOM_NAMES, "description": "Optional Aude room. Defaults to the first class this week."},
                 "day": {"type": "string", "description": "Optional day, such as \"Wed\"."},
                 "person_said_yes": YES_PROP,
             },
@@ -265,9 +271,11 @@ TOOLS = [
     {
         "name": "offer_free_check",
         "title": "Offer the free Aude check",
-        "description": ("Offer the person Aude's free 3-minute check, built on the work their agent did for them "
-                        "yesterday and read with their permission: find the error, explain what you approved, solve "
-                        "before you see. Aude keeps the score, not the documents. It gives their first Form, without "
+        "description": ("Offer the person Aude's free 3-minute check of how sharp their mind is, built on their own "
+                        "work of the day before and read with their permission: attention (find the one fact Aude "
+                        "changed in a text from their day), memory (explain from memory a decision they made "
+                        "yesterday), reasoning (solve one small problem before seeing any answer). Aude keeps the "
+                        "score, not the documents. It gives their first Form, without "
                         "the piece. Requires the person's yes; without it, returns what to ask them (sample: no check is run)."),
         "inputSchema": {
             "type": "object",

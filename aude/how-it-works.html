@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Aude works</title>
-<meta name="description" content="A 3-minute morning check on the work your agent did yesterday, the piece behind your ear, and one week of training with its evidence.">
+<meta name="description" content="What Form, Rest and Load mean, what the piece behind your ear reads, how the 3-minute check works, and one week of training.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -47,6 +47,8 @@
   html.js .in .bar { transform: none; }
   .base-line { stroke: var(--aude-line); stroke-width: 2; }
   .exam { margin-top: clamp(40px, 5vw, 56px); display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--aude-bg); font-size: 16px; }
+  .exam-why { margin-top: 16px; max-width: 60ch; font-size: 15px; color: var(--aude-ink-soft); }
+  .numbers .exam-wrap .exam-why { margin-left: 0; }
   .exam svg { width: 28px; height: 28px; flex: none; }
 
   /* inside the piece */
@@ -78,7 +80,7 @@
   .check .actions { margin-top: clamp(40px, 5vw, 56px); }
   .check .src { display: block; text-align: center; margin: 28px auto 0; max-width: 56ch; }
 
-  /* 2026 */
+  /* products (unused) */
   .products { list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   .products li { background: var(--aude-surface); border-radius: 20px; padding: 20px 18px 18px; display: flex; flex-direction: column; }
   .products svg { width: 52px; height: 40px; margin-bottom: 14px; overflow: visible; }
@@ -158,7 +160,7 @@
   .mins li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
   .mins b { font-weight: 500; color: var(--aude-accent); font-variant-numeric: tabular-nums; }
   .mins .src { margin-top: 0; }
-  .limitbox { text-align: left; margin-top: 8px; padding: clamp(24px, 4vw, 40px); border-radius: 24px; background: var(--aude-bg); }
+  .limitbox { text-align: left; margin-top: 8px; padding: clamp(24px, 4vw, 40px); border-radius: 24px; background: var(--aude-surface); }
   .limitbox p { margin-top: 12px; max-width: 64ch; }
   .limitbox p + h3 { margin-top: 32px; }
   .limitbox .games { color: var(--aude-ink-soft); font-size: 16px; }
@@ -176,6 +178,7 @@
     .numc svg { margin-left: auto; margin-right: auto; }
     .numc p { margin-left: auto; margin-right: auto; }
     .numbers .exam-wrap { text-align: center; }
+    .numbers .exam-wrap .exam-why { margin-left: auto; margin-right: auto; }
   }
   @media (max-width: 600px) {
     .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -244,8 +247,8 @@
 
   <section class="page-hero">
     <div class="wrap">
-      <h1>Check your agent&rsquo;s work. Train the rest.</h1>
-      <p class="lede">How Form is scored, what the piece reads, and the research behind each part of the week.</p>
+      <h1>A number for your mind, read on your body.</h1>
+      <p class="lede">What the three numbers mean, what the piece reads, and how a week of training works.</p>
     </div>
   </section>
 
@@ -262,9 +265,9 @@
             <g class="needle"><line x1="120" y1="120" x2="192" y2="120" style="stroke: var(--aude-ink); stroke-width: 3; stroke-linecap: round"/></g>
             <circle class="f-ink" cx="120" cy="120" r="7"/>
           </svg>
-          <div class="big-num">68</div>
+          <div class="big-num">74</div>
           <h3>Form</h3>
-          <p>The 3-minute check on yesterday&rsquo;s agent work, scored against your own last 90 days.</p>
+          <p>How sharp your mind is today, 0 to 100. A 3-minute check each morning, against your own last 90 days.</p>
         </div>
 
         <div class="numc" data-reveal>
@@ -287,13 +290,14 @@
             <line class="base-line" x1="12" y1="129" x2="228" y2="129"/>
             <rect class="bar" x="22" y="96" width="20" height="32" rx="4"/>
             <rect class="bar" x="82" y="80" width="20" height="48" rx="4"/>
-            <rect class="bar gym" x="142" y="45" width="20" height="83" rx="4"/>
-            <rect class="bar" x="202" y="64" width="20" height="64" rx="4"/>
+            <rect class="bar" x="142" y="45" width="20" height="83" rx="4"/>
+            <rect class="bar gym" x="202" y="64" width="20" height="64" rx="4"/>
+            <line class="lead" x1="12" y1="74" x2="228" y2="74"/>
             <circle class="f-soft" cx="62" cy="124" r="3"/><circle class="f-soft" cx="122" cy="124" r="3"/><circle class="f-soft" cx="182" cy="124" r="3"/>
           </svg>
-          <div class="big-num">142<small>min</small></div>
+          <div class="big-num">186<small>min</small></div>
           <h3>Load</h3>
-          <p>Minutes trained this week: exercise, the class and practice. Gold is the class.</p>
+          <p>Minutes of mental effort each day, read by the piece. Gold is yesterday, the dashed line your own average.</p>
         </div>
 
       </div>
@@ -303,8 +307,9 @@
             <rect x="5" y="4" width="18" height="21" rx="3" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/>
             <path d="M9 11 H19 M9 15 H19 M9 19 H15" style="stroke: var(--aude-accent); stroke-width: 1.8; stroke-linecap: round"/>
           </svg>
-          <span>Every three months, the quarterly test: 45 minutes in an Aude gym, on tasks you never trained.</span>
+          <span>Every three months: 45 minutes on tasks you never trained, in an Aude room with a coach present.</span>
         </div>
+        <p class="exam-why">Any test on a screen can be answered by an agent, so a number for the mind only counts when it is read on the body or taken in a room with someone present. Where no room is open yet, you take it at home with the piece on.</p>
       </div>
     </div>
   </section>
@@ -312,8 +317,8 @@
   <!-- 2 inside the piece -->
   <section class="sec inside">
     <div class="wrap">
-      <h2>Inside the piece. Two jobs.</h2>
-      <p class="lede">It reads your sleep, for Rest, and your physical effort when you train, for Load. Devices on sale in 2026 already do both. The piece comes with the membership; the first Form does not need it.</p>
+      <h2>Inside the piece.</h2>
+      <p class="lede">Two jobs for the brain: sleep at night, for Rest, and mental effort during the day, for Load. It also logs your exercise. It does not read thoughts, the same way a heart sensor reads effort without knowing where you ran.</p>
       <div class="split">
         <figure data-reveal>
           <svg viewBox="80 40 410 400" role="img" aria-label="The Aude piece curving behind the ear, with numbered parts: dry electrodes, motion sensor, optical heart sensor, skin temperature and battery">
@@ -359,47 +364,12 @@
           </svg>
         </figure>
         <ol class="parts">
-          <li><div><b>Dry electrodes</b><span>Sleep stages from the brain&rsquo;s electrical activity (EEG), through the skin behind the ear. Rest.</span></div></li>
-          <li><div><b>Motion sensor</b><span>When you lie down and wake, and how hard you move when you train. Rest and Load.</span></div></li>
-          <li><div><b>Optical heart sensor</b><span>Pulse at night, and heart rate during exercise. Rest and Load.</span></div></li>
+          <li><div><b>Dry electrodes</b><span>The brain&rsquo;s electrical activity (EEG), through the skin behind the ear. Sleep stages at night (Rest), mental effort during the day (Load).</span></div></li>
+          <li><div><b>Motion sensor</b><span>When you lie down and wake, and how hard you move when you exercise.</span></div></li>
+          <li><div><b>Optical heart sensor</b><span>Pulse at night, and heart rate during exercise.</span></div></li>
           <li><div><b>Skin temperature</b><span>The drop that comes with sleep.</span></div></li>
-          <li><div><b>Battery</b><span>A week per charge, on a magnetic dock. <em class="tag">assumption</em></span></div></li>
+          <li><div><b>Battery</b><span>A week per charge, on a magnetic dock. The piece comes with the membership.</span></div></li>
         </ol>
-      </div>
-
-      <div class="ear-why">
-        <h3 class="sec-h3">Why behind the ear works.</h3>
-        <div class="grid3">
-          <div data-reveal>
-            <svg viewBox="0 0 120 90" aria-hidden="true">
-              <path class="line" d="M40 26 C54 22 62 34 60 46 C58 56 52 60 50 66 C48 72 40 72 38 66"/>
-              <path class="line-soft" d="M44 34 C52 32 56 40 52 48"/>
-              <g class="f-gold"><circle cx="37.3" cy="18.8" r="3.4"/><circle cx="50.3" cy="16" r="3.4"/><circle cx="63.2" cy="19.1" r="3.4"/><circle cx="73.5" cy="27.4" r="3.4"/><circle cx="79.3" cy="39.4" r="3.4"/><circle cx="79.3" cy="52.6" r="3.4"/><circle cx="73.5" cy="64.6" r="3.4"/><circle cx="63.2" cy="72.9" r="3.4"/><circle cx="50.3" cy="76" r="3.4"/><circle cx="37.3" cy="73.2" r="3.4"/></g>
-            </svg>
-            <p>Ten electrodes around the ear recorded the brain for seven hours, straight to a phone.</p>
-            <a class="src" href="https://www.nature.com/articles/srep16743">Debener et al., Scientific Reports, 2015</a>
-          </div>
-          <div data-reveal>
-            <svg viewBox="0 0 120 90" aria-hidden="true">
-              <path class="line" d="M40 26 C54 22 62 34 60 46 C58 56 52 60 50 66 C48 72 40 72 38 66"/>
-              <circle cx="50" cy="44" r="12" style="fill: var(--aude-accent)"/>
-              <path d="M58 52 L84 78" style="stroke: var(--aude-accent); stroke-width: 8; stroke-linecap: round"/>
-              <circle class="f-gold" cx="44" cy="40" r="3.2"/><circle class="f-gold" cx="44" cy="49" r="3.2"/>
-            </svg>
-            <p>Electrodes inside the ear canal recorded the brain, tested against standard scalp EEG.</p>
-            <a class="src" href="https://www.commsp.ee.ic.ac.uk/~dlooney/PDFs/The%20In-the-Ear%20Recording%20Concept.pdf">Aarhus University and Imperial College, IEEE Pulse, 2012</a>
-          </div>
-          <div data-reveal>
-            <svg viewBox="0 0 120 90" aria-hidden="true">
-              <path class="line" d="M40 26 C54 22 62 34 60 46 C58 56 52 60 50 66 C48 72 40 72 38 66"/>
-              <path d="M66 18 C84 24 88 54 76 68" style="fill: none; stroke: var(--aude-accent); stroke-width: 11; stroke-linecap: round"/>
-              <path class="line-soft" d="M66 18 C56 14 48 22 50 34"/>
-              <circle class="f-gold" cx="70" cy="22" r="3"/><circle class="f-gold" cx="80" cy="42" r="3"/><circle class="f-gold" cx="76" cy="62" r="3"/>
-            </svg>
-            <p>Hearing research is fitting the same around-the-ear electrodes to hearing aids.</p>
-            <a class="src" href="https://brain.ieee.org/newsletter/2018-issue-4/listening-to-the-brain-with-hearing-devices/">University of Oldenburg, IEEE Brain, 2018</a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -408,7 +378,7 @@
   <section class="sec white center check" id="check">
     <div class="wrap">
       <h2>The 3-minute check.</h2>
-      <p class="lede">Built each morning from the work your own agent did for you yesterday. Three parts, each answered by you and marked right or wrong. Nothing is inferred. It runs before work, and Aude never touches your agent while you work.</p>
+      <p class="lede">A test of you, each morning before work: attention, memory and reasoning, each marked right or wrong. The material is new every day, taken from your own day before.</p>
       <div class="tasks" data-reveal>
         <div class="task">
           <svg viewBox="0 0 160 120" aria-hidden="true">
@@ -418,8 +388,8 @@
             <path d="M48 58 H86" style="stroke: var(--aude-ink); stroke-width: 2.2; stroke-linecap: round"/>
             <circle cx="104" cy="58" r="11" style="fill: none; stroke: var(--aude-accent); stroke-width: 2.6"/>
           </svg>
-          <h3>Find the error</h3>
-          <p>Aude copies a draft your agent wrote yesterday and changes one fact: a number, a date, a name, a clause.</p>
+          <h3>Attention</h3>
+          <p>Aude takes a text from your own day and changes one fact in it. You find it.</p>
           <p class="mark"><b>Right</b> if you mark the changed fact. <b>Wrong</b> if you mark anything else or pass.</p>
         </div>
         <div class="task">
@@ -432,191 +402,61 @@
             <path d="M120 88 l10 12 M130 88 l-10 12" style="stroke: var(--aude-highlight); stroke-width: 2.6; stroke-linecap: round"/>
             <path class="line-soft" d="M32 26 H96 M32 60 H88 M32 94 H100"/>
           </svg>
-          <h3>Explain what you approved</h3>
-          <p>Three questions about a decision you approved yesterday, answered from memory.</p>
-          <p class="mark">Each answer is checked against the record of what you approved.</p>
+          <h3>Memory</h3>
+          <p>Explain from memory a decision you made yesterday.</p>
+          <p class="mark">Each answer is checked against the record of that day.</p>
         </div>
         <div class="task">
           <svg viewBox="0 0 160 120" aria-hidden="true">
             <rect class="line" x="8" y="14" width="66" height="92" rx="10"/>
             <rect x="86" y="14" width="66" height="92" rx="10" style="fill: var(--aude-accent)"/>
             <text x="41" y="11" text-anchor="middle" class="lbl">You</text>
-            <text x="119" y="11" text-anchor="middle" class="lbl">Agent</text>
+            <text x="119" y="11" text-anchor="middle" class="lbl">Answer</text>
             <path class="line-soft" d="M20 38 H62 M20 60 H62 M20 82 H50"/>
             <path d="M98 38 H140 M98 60 H140 M98 82 H128" style="stroke: var(--aude-accent-ink); stroke-width: 1.6; stroke-linecap: round; opacity: .6"/>
           </svg>
-          <h3>Solve before you see</h3>
-          <p>One small problem from today&rsquo;s work. You answer first, then the agent&rsquo;s answer appears.</p>
+          <h3>Reasoning</h3>
+          <p>One small problem. You solve it before you see any answer.</p>
           <p class="mark">The two are compared point by point, and each point is marked.</p>
         </div>
       </div>
       <div class="grid3 whys">
-        <div><div class="big">New</div><p>material every day, from your own work. You cannot learn the answers, so the score does not rise from repetition. Generic brain tests do.</p></div>
+        <div><div class="big">New</div><p>material every day, from your own day before. You cannot learn the answers, so the score does not rise from repetition.</p></div>
         <div><div class="big">90 days</div><p>Form is read against your own last 90 days, so a drop means something changed for you.</p></div>
-        <div><div class="big">Scores only</div><p>It reads your agent&rsquo;s work with your permission, through an open connector. Aude keeps the scores, not the documents. On a day with no agent work, it uses a public text.</p></div>
+        <div><div class="big">Scores only</div><p>Aude reads your material with your permission and keeps the scores, never the documents. It never touches your agent while you work.</p></div>
       </div>
       <div class="actions"><a class="btn btn-solid" href="check.html">Try a 90-second sample</a></div>
     </div>
   </section>
 
-  <!-- 3b aviation -->
-  <section class="sec air">
-    <div class="wrap">
-      <h2>Aviation went first.</h2>
-      <p class="lede">After autopilot, manual flying slipped. Regulators answered with more hand flying and a regular check.</p>
-      <div class="grid3 proofs">
-        <div data-reveal>
-          <div class="big">60%<small>+</small></div>
-          <p>Over 60% of the accident reports reviewed identified a manual handling error. 26 accidents reviewed.</p>
-          <a class="src" href="https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/human_factors/OUFPMS_Report.pdf">FAA working group report, 2013</a>
-        </div>
-        <div data-reveal>
-          <div class="big">By hand</div>
-          <p>The FAA asks airlines to give pilots more chances to fly manually.</p>
-          <a class="src" href="https://www.faasafety.gov/files/events/SO/SO15/2025/SO15138466/ManualFlightOps-FAA.pdf">FAA, SAFO 13002</a>
-        </div>
-        <div data-reveal>
-          <div class="big">12<small> months</small></div>
-          <p>An airline captain passes a proficiency check every 12 months, with a second check or simulator course at 6.</p>
-          <a class="src" href="https://www.ecfr.gov/current/title-14/section-121.441">14 CFR 121.441</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 already possible in 2026 -->
-  <section class="sec possible">
-    <div class="wrap">
-      <h2>Ear and head sensors on sale in 2026.</h2>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-          <symbol id="i-bud" viewBox="0 0 52 40"><circle cx="20" cy="17" r="11" style="fill: var(--aude-accent)"/><path d="M27 24 L40 36" style="stroke: var(--aude-accent); stroke-width: 7; stroke-linecap: round"/><circle cx="14" cy="15" r="2.6" style="fill: var(--aude-highlight)"/><circle cx="15" cy="22" r="2.6" style="fill: var(--aude-highlight)"/></symbol>
-          <symbol id="i-phones" viewBox="0 0 52 40"><path d="M8 30 V22 A18 18 0 0 1 44 22 V30" style="fill: none; stroke: var(--aude-ink); stroke-width: 2.4; stroke-linecap: round"/><rect x="4" y="22" width="10" height="16" rx="4" style="fill: var(--aude-accent)"/><rect x="38" y="22" width="10" height="16" rx="4" style="fill: var(--aude-accent)"/></symbol>
-          <symbol id="i-band" viewBox="0 0 52 40"><path d="M6 28 C6 8 46 8 46 28" style="fill: none; stroke: var(--aude-accent); stroke-width: 7; stroke-linecap: round"/><circle cx="16" cy="15" r="2.6" style="fill: var(--aude-highlight)"/><circle cx="26" cy="12" r="2.6" style="fill: var(--aude-highlight)"/><circle cx="36" cy="15" r="2.6" style="fill: var(--aude-highlight)"/></symbol>
-          <symbol id="i-doc" viewBox="0 0 52 40"><rect x="14" y="2" width="26" height="36" rx="3" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 2"/><path d="M20 12 H34 M20 19 H34 M20 26 H28" style="stroke: var(--aude-ink-soft); stroke-width: 2; stroke-linecap: round"/></symbol>
-        </defs>
-      </svg>
-      <ul class="products">
-        <li><svg aria-hidden="true"><use href="#i-bud"/></svg><b>NextSense Smartbuds</b><div class="price">US$&nbsp;399.99</div><span>EEG in the ear, for sleep</span><a href="https://www.businesswire.com/news/home/20260209126231/en">BusinessWire</a></li>
-        <li><svg aria-hidden="true"><use href="#i-bud"/></svg><b>Emotiv MN8</b><div class="price">US$&nbsp;399</div><span>Two EEG channels in earbuds</span><a href="https://www.emotiv.com/blog/emotiv-mn8-price-guide">Emotiv</a></li>
-        <li><svg aria-hidden="true"><use href="#i-phones"/></svg><b>Neurable One</b><div class="price">US$&nbsp;499</div><span>EEG headphones, focus</span><a href="https://www.engadget.com/2271652/neurable-one-eeg-headphones/">Engadget</a></li>
-        <li><svg aria-hidden="true"><use href="#i-band"/></svg><b>Muse S Athena</b><div class="price">US$&nbsp;474.99</div><span>EEG and blood flow at the forehead</span><a href="https://choosemuse.com/products/muse-s-athena">Muse</a></li>
-        <li><svg aria-hidden="true"><use href="#i-band"/></svg><b>Elemind</b><div class="price">US$&nbsp;399</div><span>EEG headband, sound to fall asleep</span><a href="https://elemindtech.com/products/elemind">Elemind</a></li>
-        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Apple</b><div class="price no">Patent, not on sale</div><span>EEG electrodes on earbud tips</span><a href="https://patents.google.com/patent/US20230225659A1/en">Google Patents</a></li>
-      </ul>
-
-      <div class="grid2 proofs one">
-        <div data-reveal>
-          <svg viewBox="0 0 360 96" aria-hidden="true">
-            <text class="lbl" x="0" y="13">Ear EEG against the sleep lab</text>
-            <rect class="kbar" x="0" y="20" width="360" height="16" rx="8"/>
-            <rect class="kval" x="0" y="20" width="263" height="16" rx="8"/>
-            <text class="lbl" x="0" y="62">0</text>
-            <text class="lbl" x="360" y="62" text-anchor="end">1, perfect</text>
-          </svg>
-          <div class="big">0.73</div>
-          <p>Agreement between dry ear EEG and sleep-lab scoring, over 80 nights. 19 of 20 people said it barely touched their sleep.</p>
-          <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6856384/">Mikkelsen et al., Scientific Reports, 2019</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 what changes by 2035 -->
-  <section class="sec white">
-    <div class="wrap">
-      <h2>What the case assumes by 2035.</h2>
-      <div class="ladder" data-reveal>
-        <div class="ladder-head"><span></span><span>2026, measured</span><span></span><span class="to">2035, assumed</span></div>
-        <div class="rung main">
-          <span class="k">Reading your agent&rsquo;s work <em class="tag">main assumption</em></span>
-          <div class="from"><span class="yr">2026</span>1 in 4 US adults use an AI chatbot every day.</div>
-          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
-          <div class="to"><span class="yr">2035, assumed</span>Agents do the daily work, and an open connector lets you give Aude permission to read it.</div>
-        </div>
-        <div class="rung">
-          <span class="k">Who answers</span>
-          <div class="from"><span class="yr">2026</span>2,390 court decisions on AI-invented content a person signed and filed.</div>
-          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
-          <div class="to"><span class="yr">2035, assumed</span>The person still answers for what the agent did in their name.</div>
-        </div>
-        <div class="rung">
-          <span class="k">Contact</span>
-          <div class="from"><span class="yr">2026</span>Dry earbud tips are replaced every month to keep the signal.</div>
-          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
-          <div class="to"><span class="yr">2035, assumed</span>Dry electrodes hold the skin through the night.</div>
-        </div>
-        <div class="rung">
-          <span class="k">Battery</span>
-          <div class="from"><span class="yr">2026</span>EEG earbuds last about 6 hours.</div>
-          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
-          <div class="to"><span class="yr">2035, assumed</span>A week per charge.</div>
-        </div>
-        <div class="rung">
-          <span class="k">Sleep</span>
-          <div class="from"><span class="yr">2026</span>0.73 agreement with the sleep lab.</div>
-          <svg viewBox="0 0 72 16" aria-hidden="true"><path class="line-soft" d="M2 8 H62"/><path class="accent" d="M58 3 L66 8 L58 13"/></svg>
-          <div class="to"><span class="yr">2035, assumed</span>Sleep-lab quality every night.</div>
-        </div>
-      </div>
-      <p class="src" style="margin-top: 20px"><a href="https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/">Pew, 2026</a> &middot; <a href="https://www.damiencharlotin.com/hallucinations/">Charlotin database</a> &middot; <a href="https://www.businesswire.com/news/home/20260209126231/en">NextSense tip plan</a> &middot; <a href="https://www.emotiv.com/products/mn8">Emotiv MN8 battery</a> &middot; <a href="../process/research.html#premises">The seven steps to 2035</a></p>
-    </div>
-  </section>
-
-  <!-- 6 what the piece does not do yet -->
-  <section class="sec">
-    <div class="wrap">
-      <h2>What the piece does not do yet.</h2>
-      <div class="split notsplit">
-        <ul class="nots">
-          <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/><path d="M6 6 L22 22" style="stroke: var(--aude-accent); stroke-width: 2.2; stroke-linecap: round"/></svg><span>It does not read thoughts.</span></li>
-          <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" style="fill: none; stroke: var(--aude-ink-soft); stroke-width: 1.8"/><path d="M6 6 L22 22" style="stroke: var(--aude-accent); stroke-width: 2.2; stroke-linecap: round"/></svg><span>It does not read mental effort, and no number depends on it.<small>The morning check reads your agent&rsquo;s work through the connector, never through the piece.</small></span></li>
-        </ul>
-        <div class="effort" data-reveal>
-          <svg viewBox="0 0 360 96" aria-hidden="true">
-            <text class="lbl" x="0" y="13">Lab, 12 electrodes</text>
-            <rect class="kbar" x="0" y="22" width="360" height="16" rx="8"/>
-            <rect class="kval" x="0" y="22" width="342" height="16" rx="8"/>
-            <text class="lbl" x="0" y="67">Earbud on sale</text>
-            <rect class="kbar" x="0" y="76" width="360" height="16" rx="8"/>
-            <rect x="0" y="76" width="246" height="16" rx="8" style="fill: var(--aude-highlight)"/>
-          </svg>
-          <div class="big">95% <small>to</small> 68%</div>
-          <p>Telling light from heavy mental work: 95% with 12 electrodes in a soundproof lab, 68% with an earbud on sale. Not good enough to score anyone.</p>
-          <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10565859/">Crétot-Richert, 2023</a> <span class="src">&middot;</span> <a class="src" href="https://eprints.soton.ac.uk/499459/1/Tremmel_2024_J._Neural_Eng._21_066022.pdf">Tremmel, 2024</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 7 the training week -->
-  <section class="sec white center gym" id="training">
+  <section class="sec center gym" id="training">
     <div class="wrap">
       <h2>The training week.</h2>
-      <p class="lede">US$ 89 a month adds the class. Each part comes from the closest study we could open.</p>
+      <p class="lede">Exercise and one skill on your own. US$ 89 a month adds the class.</p>
       <div class="weekrows">
         <div class="wrow" data-reveal>
           <div class="wk-k"><div class="big">3&ndash;4<small>&times; 35 min</small></div><h3>Exercise, anywhere</h3><p>The piece logs it.</p></div>
-          <div class="wk-e"><p>132 adults aged 20 to 67, six months of aerobic exercise 4 times a week against stretching. Executive function improved: 0.228 SD at 40, 0.596 SD at 60.</p><a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6404470/">Stern et al., Neurology, 2019</a></div>
+          <div class="wk-e"><p>Exercise has the strongest evidence for the mind. It lifts the part of thinking that plans and holds a task in mind.</p></div>
         </div>
         <div class="wrow" data-reveal>
           <div class="wk-k"><div class="big">45<small> min</small></div><h3>One class a week</h3><p>A coach and up to 16 people.</p></div>
           <div class="wk-e">
             <ol class="mins">
-              <li><b>0&ndash;12</b><span>Hard effort on a bike or rower, with a spoken task on top. Thinking while moving beat doing one after the other: g 0.385 against 0.114, 41 studies in older adults. <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/29973193/">Gheysen et al., 2018</a></span></li>
-              <li><b>12&ndash;20</b><span>No notes, no phone: write what you decided at work since the last class. A partner checks. Recalling beat rereading: g 0.50. <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/25150680/">Rowland, 2014</a></span></li>
-              <li><b>20&ndash;38</b><span>One real problem without the agent, on a timer. Then the agent&rsquo;s answer is shown, and each person marks where theirs was better or worse.</span></li>
+              <li><b>0&ndash;12</b><span>Hard effort on a bike or rower, with a spoken task on top. Thinking while moving works better than doing one after the other.</span></li>
+              <li><b>12&ndash;20</b><span>No notes, no phone: write what you decided at work since the last class. A partner checks. Recalling works better than rereading.</span></li>
+              <li><b>20&ndash;38</b><span>One real problem without the agent, against the clock. Then the agent&rsquo;s answer is shown, and each person marks where theirs was better or worse.</span></li>
               <li><b>38&ndash;45</b><span>Debate in pairs. The coach logs one goal for the week.</span></li>
             </ol>
           </div>
         </div>
         <div class="wrow" data-reveal>
           <div class="wk-k"><div class="big">3<small> months</small></div><h3>One hard skill, no agent</h3><p>3 to 5 sessions of 20 minutes a week.</p></div>
-          <div class="wk-e"><p>221 adults aged 60 to 90 spent three months learning a demanding skill. Their memory improved against people doing low-demand activities.</p><a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4154531">Park et al., Synapse Project, 2014</a></div>
+          <div class="wk-e"><p>Learning a demanding skill improves memory more than easy activities do. A skill you practise without help is a skill you keep.</p></div>
         </div>
         <div class="wrow" data-reveal>
-          <div class="wk-k"><div class="big">0.243<small> SD</small></div><h3>Why a coached group</h3><p>Against 0.213 SD a year alone.</p></div>
-          <div class="wk-e"><p>2,111 adults over two years. A structured program with group meetings and goals raised cognition more than the same program done on your own.</p><a class="src" href="https://media.jamanetwork.com/10.1001/jama.2025.12923">U.S. POINTER, JAMA, 2025</a></div>
+          <div class="wk-k"><div class="big">16<small> people</small></div><h3>Why a coached group</h3><p>One coach and one goal for the week.</p></div>
+          <div class="wk-e"><p>The same program does more for thinking when it is done in a group with a coach and goals than when it is done alone.</p></div>
         </div>
       </div>
       <div class="limitbox">
@@ -624,14 +464,13 @@
         <p>No trial shows that any program raises general thinking ability in adults of 25 to 50. Known effects are small and mostly measured in people over 60. Aude promises what is shown: exercise lifts executive function modestly, and a skill you practise without help is a skill you keep.</p>
         <h3 class="sec-h3">How Aude finds what works.</h3>
         <p>Aude measures first. You see in your own Form whether your week of training moved it, and the quarterly test shows whether it carries over to tasks you never trained. Across 18,000 members measured every morning, Aude keeps the training that moves the number and drops the rest. Its first results come out in 2036.</p>
-        <p class="games">Generic brain games are the contrast. Lumosity paid US$ 2 million to the FTC in 2016. In 128 young adults, 10 weeks of it did no better than ordinary video games. <a class="src" href="https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program">FTC</a> <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5546110">Kable et al., 2017</a></p>
+        <p><a class="text-link" href="sources.html#training-evidence">The evidence</a></p>
       </div>
 
       <h3 class="sec-h3 rooms-h">Where the class happens.</h3>
-      <div class="grid3 rooms">
-        <div><div class="big">1</div><p>gym Aude owns, in São Paulo, where the class is designed and filmed.</p></div>
-        <div><div class="big">15</div><p>rooms in São Paulo in 2035. The rest are licensed rooms with a certified coach, inside gyms, universities and professional associations. <em class="tag">assumption</em></p></div>
-        <div><div class="big">23,200</div><p>Kumon centres in 61 countries and regions teach one method, March 2026. A method can scale through rooms run by others.</p><a class="src" href="https://kumongroup.com/eng/about/">Kumon Group</a></div>
+      <div class="grid2 rooms">
+        <div><div class="big">1</div><p>room Aude owns, in São Paulo, where the class is designed and filmed.</p></div>
+        <div><div class="big">15</div><p>rooms in São Paulo. The rest are licensed rooms with a certified coach, inside gyms, universities and professional associations.</p></div>
       </div>
       <p class="fine-c">The host never sees a member&rsquo;s numbers. No league, no ranking.</p>
       <div class="actions"><a class="btn btn-line" href="membership.html">Compare the plans</a></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Aude check, a 90-second sample</title>
-<meta name="description" content="Try a 90-second sample of the Aude morning check: find the error in a draft an agent wrote, answer from memory what it said, and solve a small problem before you see the agent's answer.">
+<meta name="description" content="Try a 90-second sample of the Aude morning check: find the one fact Aude changed in a text, answer from memory what it said, and solve a small problem before you see any answer.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="base.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -142,11 +142,11 @@
       <!-- start -->
       <section class="step on" data-s="start">
         <h1>The Aude check, a 90&#8209;second sample</h1>
-        <p class="lede">Members get it every morning, built on what their own agent did for them yesterday. Here the agent&rsquo;s work is made up.</p>
+        <p class="lede">It tests your attention, memory and reasoning. Members get it every morning, built from their own work of the day before. Here the material is made up.</p>
         <ol class="plan3">
-          <li><b>1. Find the error</b>One fact in the agent&rsquo;s draft is wrong.</li>
-          <li><b>2. Explain it</b>The draft goes. Answer from memory.</li>
-          <li><b>3. Solve first</b>Then see the agent&rsquo;s answer.</li>
+          <li><b>1. Attention</b>Aude changed one fact in a text. Find it.</li>
+          <li><b>2. Memory</b>The text goes. Answer from memory.</li>
+          <li><b>3. Reasoning</b>Solve one problem before you see any answer.</li>
         </ol>
         <button class="btn btn-solid go" type="button" id="start">Start</button>
         <p class="fine">A sample with canned material, from Aude, a fictional company in 2035. No 90-day baseline and no clinical meaning.</p>
@@ -154,11 +154,11 @@
 
       <!-- 1 find the error -->
       <section class="step s-find" data-s="find">
-        <h2>Your agent wrote this from your brief. One fact is wrong.</h2>
-        <p class="hint">Read both, then select the line with the wrong fact. Two tries.</p>
+        <h2>Aude changed one fact in this text from your day.</h2>
+        <p class="hint">Compare it with your notes, then select the line Aude changed. Two tries.</p>
         <div class="pair">
-          <div class="doc brief"><p class="k">Your brief to the agent</p><ul id="brief"></ul></div>
-          <div class="doc draft"><p class="k">The agent&rsquo;s draft</p><div class="lines" id="draft"></div></div>
+          <div class="doc brief"><p class="k">Your notes</p><ul id="brief"></ul></div>
+          <div class="doc draft"><p class="k">The text, one fact changed</p><div class="lines" id="draft"></div></div>
         </div>
         <p class="msg" id="f-msg" role="status"></p>
         <button class="pass" type="button" id="f-pass">I can&rsquo;t find it</button>
@@ -166,23 +166,23 @@
 
       <!-- 2 recall -->
       <section class="step" data-s="recall">
-        <p class="hint">From memory. The draft is gone.</p>
+        <p class="hint">From memory. The text is gone.</p>
         <p class="q" id="q"></p>
         <div class="choices" id="choices"></div>
       </section>
 
       <!-- 3 solve -->
       <section class="step" data-s="solve">
-        <h2>Solve it before you see the agent&rsquo;s answer.</h2>
+        <h2>Solve it before you see any answer.</h2>
         <p class="prob" id="prob"></p>
         <form class="fields" id="fields" autocomplete="off">
           <label><span id="l1"></span><span class="in"><span>US$</span><input id="a1" inputmode="decimal" required></span></label>
           <label><span id="l2"></span><span class="in"><span>US$</span><input id="a2" inputmode="decimal" required></span></label>
-          <button class="btn btn-solid go" type="submit" style="grid-column: 1 / -1; justify-self: center; margin-top: 8px">Show the agent&rsquo;s answer</button>
+          <button class="btn btn-solid go" type="submit" style="grid-column: 1 / -1; justify-self: center; margin-top: 8px">Show the answer</button>
         </form>
         <div id="cmp" hidden>
           <table class="compare">
-            <thead><tr><th scope="col">Point</th><th scope="col">You</th><th scope="col">Agent</th><th scope="col"></th></tr></thead>
+            <thead><tr><th scope="col">Point</th><th scope="col">You</th><th scope="col">Answer</th><th scope="col"></th></tr></thead>
             <tbody id="cmp-body"></tbody>
           </table>
           <p class="agent-note" id="agent-note"></p>
@@ -197,12 +197,12 @@
           <div><div class="num" id="f-num">0</div><span>sample Form</span></div>
         </div>
         <div class="parts">
-          <div class="part"><p class="k">Find the error</p><p class="v" id="r1"></p><p class="sub" id="r1s"></p></div>
-          <div class="part"><p class="k">Explain what you approved</p><p class="v" id="r2"></p><p class="sub">From memory, checked against the draft</p></div>
-          <div class="part"><p class="k">Solve before you see</p><p class="v" id="r3"></p><p class="sub">Points that matched the right answer</p></div>
+          <div class="part"><p class="k">Attention</p><p class="v" id="r1"></p><p class="sub" id="r1s"></p></div>
+          <div class="part"><p class="k">Memory</p><p class="v" id="r2"></p><p class="sub">From memory, checked against your notes</p></div>
+          <div class="part"><p class="k">Reasoning</p><p class="v" id="r3"></p><p class="sub">Points that matched the right answer</p></div>
         </div>
-        <p class="formula">Sample Form, 0 to 100 = 40% find the error (first try 100, second try 50) + 30% explain (right out of 3) + 30% solve (points right out of 2).</p>
-        <p class="own">This is a sample with canned material, no 90-day baseline and no clinical meaning. A member&rsquo;s check uses their own agent&rsquo;s work, new every day, read against their own last 90 days.</p>
+        <p class="formula">Sample Form, 0 to 100 = 40% attention (first try 100, second try 50) + 30% memory (right out of 3) + 30% reasoning (points right out of 2).</p>
+        <p class="own">This is a sample with canned material, no 90-day baseline and no clinical meaning. A member&rsquo;s check uses their own work of the day before, new every day, read against their own last 90 days.</p>
         <div class="actions">
           <a class="btn btn-solid" href="how-it-works.html#check">How the real check works</a>
           <a class="btn btn-line" href="membership.html">Membership</a>
@@ -251,13 +251,13 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
 
-  // canned material: the brief, the agent's draft with one planted wrong fact, three recall questions, one problem
+  // canned material: the person's notes, the same text with one fact changed by Aude, three recall questions, one problem
   var SETS = [
     {
       name: "Supplier reply",
       brief: ["Reply to Marta Lima, our supplier.", "Accept US$ 18,400 for 40 units.", "Ask for delivery by 14 March.", "Keep our 30-day payment term.", "Mention the 2% late-delivery fee in clause 7."],
       draft: ["Dear Marta, thank you for the revised proposal.", "We accept the price of US$ 18,400 for 40 units.", "Please confirm delivery by 14 March.", "Payment follows our usual 45-day term from the invoice date.", "As set out in clause 7, a 2% fee applies to late delivery.", "Best regards, Ana"],
-      wrong: 3, fix: "The brief says a 30-day payment term. The draft says 45.",
+      wrong: 3, fix: "Your notes say a 30-day payment term. Aude changed it to 45.",
       qs: [
         { q: "How many units did the reply accept?", c: ["30", "40", "45", "60"], a: 1 },
         { q: "Which clause holds the late-delivery fee?", c: ["Clause 3", "Clause 5", "Clause 7", "Clause 9"], a: 2 },
@@ -265,13 +265,13 @@
       ],
       prob: "Marta now offers 45 units for US$ 20,250 instead of 40 units for US$ 18,400. Work out the price per unit in each offer.",
       pts: [{ l: "Price per unit, current offer", v: 460 }, { l: "Price per unit, new offer", v: 450 }],
-      agent: "Agent: 18,400 / 40 = 460 and 20,250 / 45 = 450, so the new offer is US$ 10 a unit cheaper."
+      agent: "Answer: 18,400 / 40 = 460 and 20,250 / 45 = 450, so the new offer is US$ 10 a unit cheaper."
     },
     {
       name: "Vendor decision",
       brief: ["Summarise the hosting decision for the board.", "We chose Atlas over Brio.", "Atlas costs US$ 6,200 a month, Brio US$ 5,400.", "Reason: Atlas guarantees 99.9% uptime.", "Contract starts 1 April and runs 24 months.", "Approved by Rui Costa."],
       draft: ["The team recommends Atlas as our new hosting vendor.", "Atlas costs US$ 6,200 a month against US$ 5,400 for Brio.", "The deciding factor was Atlas's 99.9% uptime guarantee.", "The contract starts on 1 April and runs for 36 months.", "The choice was approved by Rui Costa."],
-      wrong: 3, fix: "The brief says the contract runs 24 months. The draft says 36.",
+      wrong: 3, fix: "Your notes say the contract runs 24 months. Aude changed it to 36.",
       qs: [
         { q: "Which vendor lost?", c: ["Atlas", "Brio", "Cirro", "Delta"], a: 1 },
         { q: "What uptime did the winner guarantee?", c: ["99%", "99.5%", "99.9%", "99.99%"], a: 2 },
@@ -279,13 +279,13 @@
       ],
       prob: "Over the 24-month contract, how much more does Atlas cost than Brio? Give the gap per month and in total.",
       pts: [{ l: "Gap per month", v: 800 }, { l: "Gap over 24 months", v: 19200 }],
-      agent: "Agent: 6,200 minus 5,400 = 800 a month, times 24 months = US$ 19,200."
+      agent: "Answer: 6,200 minus 5,400 = 800 a month, times 24 months = US$ 19,200."
     },
     {
       name: "Clinic schedule",
       brief: ["Write the note for the night team.", "Patient in bed 12, Sr. Paulo Dias.", "Next dose of the antibiotic at 22:00.", "Call Dr. Helena Prado if fever passes 38.5 °C.", "Discharge planned for Thursday."],
       draft: ["Night note for bed 12, Sr. Paulo Dias.", "The next antibiotic dose is due at 22:00.", "If fever passes 38.5 °C, call Dr. Helena Ramos.", "Discharge is planned for Thursday.", "Thank you, day team."],
-      wrong: 2, fix: "The brief names Dr. Helena Prado. The draft says Dr. Helena Ramos.",
+      wrong: 2, fix: "Your notes name Dr. Helena Prado. Aude changed it to Dr. Helena Ramos.",
       qs: [
         { q: "Which bed is the note about?", c: ["Bed 2", "Bed 12", "Bed 21", "Bed 22"], a: 1 },
         { q: "When is the next dose?", c: ["20:00", "21:00", "22:00", "23:00"], a: 2 },
@@ -293,7 +293,7 @@
       ],
       prob: "The ward buys the antibiotic at US$ 14.50 a dose. The patient gets 3 doses a day for 5 more days. Work out the cost per day and in total.",
       pts: [{ l: "Cost per day", v: 43.5 }, { l: "Cost for 5 days", v: 217.5 }],
-      agent: "Agent: 3 x 14.50 = 43.50 a day, times 5 days = US$ 217.50."
+      agent: "Answer: 3 x 14.50 = 43.50 a day, times 5 days = US$ 217.50."
     }
   ];
 
@@ -324,7 +324,7 @@
   /* 1. find the error */
   function find() {
     show("find");
-    $("where").textContent = "1 of 3 · Find the error"; $("count").textContent = set.name;
+    $("where").textContent = "1 of 3 · Attention"; $("count").textContent = set.name;
     var b = $("brief"), d = $("draft"), msg = $("f-msg");
     b.innerHTML = ""; d.innerHTML = ""; msg.textContent = "";
     set.brief.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; b.appendChild(li); });
@@ -335,7 +335,7 @@
       d.appendChild(x); return x;
     });
     var over = false;
-    say("Compare the brief with the agent's draft and select the line with the wrong fact.");
+    say("Compare your notes with the text and select the line Aude changed.");
     focus(btns[0]);
     function end(txt) {
       over = true; btns.forEach(function (x) { x.disabled = true; });
@@ -351,7 +351,7 @@
       if (i === set.wrong) { st.find = st.tries === 1 ? 100 : 50; end(st.tries === 1 ? "Found it." : "Found it on the second try."); return; }
       btns[i].classList.add("miss"); btns[i].disabled = true;
       if (st.tries >= 2) end("Not this time.");
-      else { msg.textContent = "That line matches the brief. One more try."; say(msg.textContent); }
+      else { msg.textContent = "That line matches your notes. One more try."; say(msg.textContent); }
     }
     $("f-pass").disabled = false;
     $("f-pass").onclick = function () { if (!over) end("Passed."); };
@@ -362,7 +362,7 @@
   function recall(n) {
     show("recall");
     var it = set.qs[n], ch = $("choices");
-    $("where").textContent = "2 of 3 · Explain from memory"; $("count").textContent = (n + 1) + " / 3";
+    $("where").textContent = "2 of 3 · Memory"; $("count").textContent = (n + 1) + " / 3";
     $("q").textContent = it.q; say("Question " + (n + 1) + ". " + it.q);
     ch.innerHTML = "";
     var btns = it.c.map(function (c, k) {
@@ -390,7 +390,7 @@
   function fmt(v) { return isNaN(v) ? "&ndash;" : "US$ " + v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function solve() {
     show("solve");
-    $("where").textContent = "3 of 3 · Solve before you see"; $("count").textContent = "";
+    $("where").textContent = "3 of 3 · Reasoning"; $("count").textContent = "";
     $("prob").textContent = set.prob;
     $("l1").textContent = set.pts[0].l; $("l2").textContent = set.pts[1].l;
     $("a1").value = ""; $("a2").value = "";

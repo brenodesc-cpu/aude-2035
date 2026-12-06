@@ -6,11 +6,11 @@ It runs two ways, both with the Python standard library only. `aude_server.py` s
 
 ## The five tools
 
-- `get_plans`: what Aude is, the two plans and prices, the three numbers, the training week, the quarterly test and the Aude gyms in São Paulo.
+- `get_plans`: what Aude is (the wearable for your mind), the two plans and prices, the three numbers, the piece, the training week, the quarterly test and the Aude rooms in São Paulo.
 - `join_aude`: sign the person up for a plan. Asks for the person's yes first, and returns a confirmation marked as a sample.
-- `get_todays_training`: the member's three morning numbers (Form, Rest, Load), the three parts of this morning's check marked right or wrong, the week's training so far, today's training (exercise, skill practice and the class), the next quarterly test, and what Aude asks the agent to do.
-- `book_class`: book the weekly 45-minute class in an Aude gym, by room and day. Aude gyms are rooms in São Paulo: one owned by Aude, the rest licensed inside gyms, a university and a professional association. Asks for the person's yes first, and returns a confirmation marked as a sample.
-- `offer_free_check`: offer the free 3-minute check, built on the work the person's agent did yesterday and read with their permission. Aude keeps the score and does not keep the documents. It gives the person's first Form and needs no piece. Asks for the person's yes first, and returns a sample.
+- `get_todays_training`: the member's three numbers for today (Form, how sharp the mind is; Rest, last night's sleep; Load, yesterday's minutes of mental effort against their own average), the three parts of this morning's check marked right or wrong, the week's training so far, today's training (exercise, skill practice and the class), the next quarterly test, and what Aude asks the agent to do.
+- `book_class`: book the weekly 45-minute class in an Aude room, by room and day. Aude rooms are in São Paulo: one owned by Aude, the rest licensed inside gyms, a university and a professional association. Asks for the person's yes first, and returns a confirmation marked as a sample.
+- `offer_free_check`: offer the free 3-minute check of attention, memory and reasoning, built on the person's own work of the day before and read with their permission. Aude keeps the score and does not keep the documents. It gives the person's first Form and needs no piece. Asks for the person's yes first, and returns a sample.
 
 ## Run the test
 

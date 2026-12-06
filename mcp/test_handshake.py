@@ -98,16 +98,18 @@ def main():
         r = c.request("tools/call", {"name": "get_plans", "arguments": {}})
         t = text_of(r)
         check("get_plans", valid_call(r, c.next_id) and "US$ 29" in t and "US$ 89" in t and "Aude Vila Madalena" in t
-              and "find the error" in t.lower() and "quarterly test" in t.lower() and "rain age" not in t)
+              and "wearable for your mind" in t and "mental effort" in t and "Attention:" in t and "Memory:" in t
+              and "Reasoning:" in t and "coach present" in t and "does not read thoughts" in t
+              and "quarterly test" in t.lower() and "rain age" not in t and "judge" not in t.lower())
 
         r = c.request("tools/call", {"name": "join_aude", "arguments": {"plan": "Aude + Class", "person_said_yes": True}})
         check("join_aude", valid_call(r, c.next_id) and "SAMPLE CONFIRMATION" in text_of(r) and "Nothing was charged" in text_of(r))
 
         r = c.request("tools/call", {"name": "get_todays_training", "arguments": {}})
         t = text_of(r)
-        need = ["Form 74", "Rest 84%", "Load 52 minutes this week",
-                "Morning check, 07:01, 3 minutes", "Find the error: right",
-                "Explain what you approved: 2 of 3 right", "Solve before you see: right on 3 of 4",
+        need = ["Form 74", "Rest 84%", "Load 186 minutes of mental effort yesterday (your daily average 160)",
+                "Morning check, 07:01, 3 minutes", "Attention: right",
+                "Memory: 2 of 3 right", "Reasoning: right on 3 of 4",
                 "kept the scores, not the documents",
                 "This week in Aude: 1 exercise session, 1 skill practice, 0 classes, 52 minutes",
                 "Exercise: run, 35 minutes", "Skill practice: drafting contracts by hand",
@@ -126,8 +128,9 @@ def main():
         r = c.request("tools/call", {"name": "offer_free_check", "arguments": {"person_said_yes": True}})
         t = text_of(r)
         check("offer_free_check", valid_call(r, c.next_id) and "first Form" in t and "check.html" in t
-              and "Find the error" in t and "Explain what you approved" in t and "Solve before you see" in t
-              and "does not keep the documents" in t)
+              and "Attention: find the one fact Aude changed" in t and "Memory: explain from memory" in t
+              and "Reasoning: solve one small problem" in t and "does not keep the documents" in t
+              and "agent's work" not in t)
 
         # Bad input must not crash the server.
         r = c.request("no/such/method")

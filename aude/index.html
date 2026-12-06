@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aude, a morning check on your agent&rsquo;s work</title>
+<title>Aude, the wearable for your mind</title>
+<meta name="description" content="Aude is a wearable for your mind. A piece behind your ear reads how much your mind worked and how well it rested, a 3-minute check shows how sharp it is, and you train it outside work.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../brand/tokens.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -99,6 +100,7 @@
   .hero .piece .body { width: 100%; height: 100%; transform: rotate(var(--tilt)); animation: land 1.5s var(--ease) both, float 7s ease-in-out 1.5s infinite; }
   .hero .piece .shadow { animation: shadow-in 1.5s var(--ease) both, shadow 7s ease-in-out 1.5s infinite; }
   .hero h1 { font-size: clamp(46px, 7vw, 100px); max-width: 15ch; margin: 0 auto; }
+  .hero-sub { font-size: clamp(18px, 1.8vw, 22px); color: var(--aude-ink-soft); max-width: 36ch; margin: 22px auto 0; text-wrap: balance; }
   .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
   @keyframes land { from { opacity: 0; transform: translateY(-36px) rotate(calc(var(--tilt) - 10deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--tilt)); } }
   @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--tilt)); } 50% { transform: translateY(-12px) rotate(calc(var(--tilt) - 1deg)); } }
@@ -429,7 +431,8 @@
         <div class="body"><svg viewBox="0 0 120 240"><use href="#piece" width="120" height="240"/></svg></div>
         <div class="shadow"></div>
       </div>
-      <h1>Aude checks you can still judge your agent&rsquo;s work.</h1>
+      <h1>The wearable for your mind.</h1>
+      <p class="hero-sub">It shows how much your mind worked today and how sharp it is, and gives you a way to train it outside work.</p>
       <div class="actions">
         <a class="btn btn-solid" href="how-it-works.html">See how it works</a>
         <a class="btn btn-line" href="check.html">Try the check</a>
@@ -472,7 +475,7 @@
       </figure>
       <div>
         <h2>One piece, behind your ear.</h2>
-        <p class="lede">It reads your sleep and your effort when you train. It does not read thoughts. The morning check runs on your phone.</p>
+        <p class="lede">It reads how hard your mind works during the day and how you sleep at night. It does not read thoughts. The morning check runs on your phone.</p>
       </div>
     </div>
   </section>
@@ -520,9 +523,9 @@
       </div>
       <div class="tabs" aria-hidden="true"><span class="on">Form</span><span>Rest</span><span>Load</span></div>
       <div class="captions">
-        <p class="on">3 minutes on yesterday&rsquo;s agent work: find the error, explain what you approved, solve before you see. Against your last 90 days. It runs before work, and Aude never touches your agent while you work.</p>
+        <p class="on">How sharp your mind is today. A 3-minute check of attention, memory and reasoning, against your last 90 days.</p>
         <p>Last night&rsquo;s sleep, read by the piece.</p>
-        <p>Minutes trained this week: exercise, the class, practice.</p>
+        <p>Minutes of mental effort yesterday, read by the piece, against your own average.</p>
       </div>
     </div>
   </section>
@@ -562,7 +565,7 @@
         </div>
       </div>
       <p class="limit"><b>The limit.</b> No trial shows that any program raises general thinking ability in adults of 25 to 50. Known effects are small and mostly measured after 60. So Aude measures first. You see in your own Form whether your week of training moved it, and Aude keeps the training that moves the number across its members and drops the rest. Its first results come out in 2036, on tasks never trained.</p>
-      <a class="text-link" href="how-it-works.html#training">The evidence for each part</a>
+      <a class="text-link" href="how-it-works.html#training">How the week works</a>
     </div>
   </section>
 
@@ -575,13 +578,13 @@
         <li>
           <svg viewBox="0 0 180 130" aria-hidden="true">
             <rect class="s-bub2" x="58" y="14" width="114" height="40" rx="20"/>
-            <text class="s-txt2" x="115" y="40" text-anchor="middle">Did I check it?</text>
+            <text class="s-txt2" x="115" y="40" text-anchor="middle">How sharp am I?</text>
             <rect class="s-bub" x="0" y="66" width="164" height="48" rx="24"/>
             <text class="s-txt" x="82" y="96" text-anchor="middle">3-minute check</text>
           </svg>
           <div class="no">1</div>
           <b>Your agent offers it</b>
-          <span>A free check, built on what it did for you yesterday.</span>
+          <span>A free check, built on your own day before.</span>
         </li>
         <li>
           <svg viewBox="0 0 180 130" aria-hidden="true">
@@ -603,7 +606,7 @@
           </svg>
           <div class="no">3</div>
           <b>The membership</b>
-          <span>US$ 29 a month: the piece, the daily check, the quarterly test.</span>
+          <span>US$ 29 a month: the piece, the daily check, the test every three months.</span>
         </li>
       </ol>
       <a class="btn btn-solid" href="check.html">Try a 90-second sample</a>
@@ -623,7 +626,7 @@
       <div class="card" data-reveal>
         <h2><span class="amount">US$ 29</span> a month. The piece is included.</h2>
         <div class="rule"></div>
-        <p>The piece, the app, the morning check and the quarterly test. The first Form is free.</p>
+        <p>The piece, the app, the morning check and a test every three months in an Aude room, with a coach present. The first Form is free.</p>
         <a class="text-link" href="business.html">See the business</a>
       </div>
     </div>
@@ -633,14 +636,14 @@
   <section class="gym">
     <div class="wrap">
       <h2>Add the class.</h2>
-      <p class="lede">US$ 89 a month. One 45-minute class a week, a certified coach and up to 16 people.</p>
+      <p class="lede">US$ 89 a month adds one 45-minute class a week, with a certified coach and up to 16 people.</p>
       <div class="rooms">
-        <div><div class="big">1</div><p>gym Aude owns, in São Paulo, where the class is designed and filmed.</p></div>
+        <div><div class="big">1</div><p>room Aude owns, in São Paulo, where the class is designed and filmed.</p></div>
         <div><div class="big">14</div><p>licensed rooms in São Paulo, inside gyms, universities and professional associations.</p></div>
       </div>
       <p class="fine">The host never sees a member&rsquo;s numbers. No ranking, no league.</p>
       <figure class="plan" data-reveal>
-        <svg viewBox="0 0 720 560" role="img" aria-label="Floor plan of the Aude gym in São Paulo: deep work rooms, long tables, a class room, and the agent dock at the entrance">
+        <svg viewBox="0 0 720 560" role="img" aria-label="Floor plan of the Aude room in São Paulo: deep work rooms, long tables, a class room, and the agent dock at the entrance">
           <rect class="p-floor" x="20" y="20" width="680" height="480"/>
 
           <!-- deep work rooms -->
@@ -735,7 +738,7 @@
           <path class="p-door" d="M334 500 V466 A34 34 0 0 1 368 500 M406 500 V466 A34 34 0 0 0 372 500"/>
           <path class="p-arrow" d="M370 548 V516 M360 526 L370 516 L380 526"/>
         </svg>
-        <figcaption class="fine">The one gym Aude owns, in São Paulo.</figcaption>
+        <figcaption class="fine">The one room Aude owns, in São Paulo.</figcaption>
       </figure>
     </div>
   </section>
